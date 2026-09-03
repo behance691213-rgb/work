@@ -71,10 +71,14 @@ export default function AdOpsConsole() {
   const platformPlan = useMemo(() => {
     const platforms = selectedPlatforms.length ? selectedPlatforms : [marketMode === "china" ? "小红书" : "Google Ads"];
     const totalWeight = platforms.reduce((sum, platform) => sum + (casePlan.weights[platform] || 10), 0);
-    let allocated = 0;
     return platforms.map((platform, index) => {
-      const amount = index === platforms.length - 1 ? executionBudget - allocated : Math.round(executionBudget * (casePlan.weights[platform] || 10) / totalWeight);
-      allocated += amount;
+      const allocatedBefore = platforms.slice(0, index).reduce(
+        (sum, previousPlatform) => sum + Math.round(executionBudget * (casePlan.weights[previousPlatform] || 10) / totalWeight),
+        0,
+      );
+      const amount = index === platforms.length - 1
+        ? executionBudget - allocatedBefore
+        : Math.round(executionBudget * (casePlan.weights[platform] || 10) / totalWeight);
       const unitCost = casePlan.unitCosts[platform] ?? Math.max(1, Number(targetCost) || 1);
       const forecast = casePlan.unitLabel === "CPM" ? Math.round(amount / unitCost * 1000 / Math.max(1, safeGoal)) : Math.max(1, Math.round(amount / unitCost));
       return {
@@ -194,8 +198,8 @@ export default function AdOpsConsole() {
 
   return <main className="adops-shell">
     <header className="adops-topbar"><a href={`${basePath}/#agent`}><ArrowLeft />返回在线简历</a><div><span>YH</span><strong>ADPILOT</strong></div><small>DEMO · 模拟数据</small></header>
-    <section className="adops-console adops-console-v2">
-      <div className="adops-heading"><div><span>GLOBAL ADOPS ORCHESTRATION / LIVE DEMO</span><h1>一个Supervisor，编排全球广告投放决策。</h1><p>覆盖中国与海外市场：Supervisor负责任务拆解与路由，Audience、Analytics并行分析，Strategy生成渠道组合，Budget完成多币种分配，最后由Human Review批准。</p></div><div className="adops-safety"><Globe2 /><strong>全球市场模式</strong><p>支持国内、海外和全球联动演示；不登录真实广告账户，不创建计划，不修改出价，也不会消耗预算。</p></div></div>
+      <section className="adops-console adops-console-v2">
+      <div className="adops-heading"><div><span>GLOBAL ADOPS ORCHESTRATION / INTERACTIVE PROTOTYPE</span><h1>一个Supervisor，编排全球广告投放决策。</h1><p>覆盖中国与海外市场：Supervisor负责任务拆解与路由，Audience、Analytics并行分析，Strategy生成渠道组合，Budget完成多币种分配，最后由Human Review批准。</p></div><div className="adops-safety"><Globe2 /><strong>全球市场模式</strong><p>当前使用预设案例和模拟数据验证流程；不调用真实模型，不登录真实广告账户，不创建计划，不修改出价，也不会消耗预算。</p></div></div>
 
       <section className="adops-task-card adops-brief-card">
         <div className="adops-task-title"><span>01 / BUSINESS BRIEF</span><h2>创建投放任务</h2></div>

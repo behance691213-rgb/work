@@ -51,7 +51,7 @@ const aboutTags = ["Agent设计", "复杂业务建模", "数据与规则系统",
 const projects = [
   {
     number: "01",
-    status: "个人独立项目 · 可在线体验",
+    status: "交互原型 · 可在线体验",
     category: "内容生成 / 工作流编排 / 小红书",
     title: "小红书笔记生成 Agent",
     company: "个人独立项目",
@@ -69,7 +69,7 @@ const projects = [
     ],
     achievements: ["6步内容工作流", "7类结构化输出", "发布前人工审核", "数据驱动复盘"],
     agent: {
-      label: "AGENT 已接入 DEEPSEEK V4",
+      label: "当前状态 · 模拟数据",
       title: "内容运营 Agent",
       workflow:
         "接收主题、账号定位和运营数据，先判断目标受众与内容目标，再生成标题、正文、视觉提示和发布策略；发布后读取表现数据，形成复盘结论与下一轮选题建议。",
@@ -84,7 +84,7 @@ const projects = [
   },
   {
     number: "02",
-    status: "个人独立项目 · 可在线体验",
+    status: "交互原型 · 可在线体验",
     category: "多智能体 / AdTech / 预算优化",
     title: "AdPilot AI 多智能体广告投放与预算优化平台",
     company: "个人独立项目",
@@ -96,13 +96,13 @@ const projects = [
       "广告策略、受众、预算和效果数据分散在不同环节，自动化建议如果缺少规则边界、审批机制和可观测性，难以安全进入真实投放流程。",
     responsibilities: [
       "定义 Supervisor、Strategy、Audience、Budget、Analytics 五类 Agent 的职责、状态和协作边界。",
-      "使用 Next.js 构建交互前端，通过 Cloudflare Worker 安全调用 DeepSeek V4 Pro，并以 JSON Schema 约束结构化输出。",
+      "使用 Next.js 构建交互前端；已完成 DeepSeek API、Cloudflare Worker 密钥托管与 JSON Schema 结构化输出的接入方案，当前在线版使用模拟数据。",
       "设计模拟广告平台适配器、预算规则、人工审批、异常诊断和运行日志，为后续真实 API 接入预留边界。",
       "以工作流完成率、规则违规率、人工介入率、延迟、Token 成本和模拟 ROAS 回测作为验证指标。",
     ],
-    achievements: ["5类核心 Agent", "跨渠道模拟投放", "人工审批闭环", "ROI / ROAS 验证"],
+    achievements: ["5类核心 Agent", "跨渠道模拟投放", "人工审批闭环", "ROI / ROAS 验证方案"],
     agent: {
-      label: "AGENT 已接入 DEEPSEEK V4",
+      label: "当前状态 · 模拟数据",
       title: "多 Agent 广告投放协作",
       workflow:
         "由 Supervisor 编排 Strategy、Audience、Budget 与 Analytics Agent，完成从简报理解、策略生成、受众分析到预算分配和异常诊断的协作流程。",
@@ -117,7 +117,7 @@ const projects = [
   },
   {
     number: "03",
-    status: "任职项目",
+    status: "真实业务 · 任职期间交付",
     category: "数据治理 / 规则引擎",
     title: "LIMS 环境检测系统",
     company: "重庆华天云测科技有限公司",
@@ -134,7 +134,7 @@ const projects = [
     ],
     achievements: ["流程自动化率 +70%", "报告效率 +50%", "异常覆盖 95%", "处理周期 -50%"],
     agent: {
-      label: "AGENT 升级构想",
+      label: "规划能力 · 未上线",
       title: "检测配置 Agent",
       workflow:
         "解析客户的自然语言检测需求，召回适用的标准与方法版本，生成检项、分瓶、仪器、耗材与任务配置建议。",
@@ -149,7 +149,7 @@ const projects = [
   },
   {
     number: "04",
-    status: "任职项目",
+    status: "真实业务 · 任职期间交付",
     category: "风险模型 / 渠道分润",
     title: "灵工服务与交易风控平台",
     company: "北京惠通智云科技有限公司",
@@ -167,7 +167,7 @@ const projects = [
     ],
     achievements: ["年交易 18亿+", "累计结算 10亿+", "渠道增长 13倍", "迁移准确率 99.8%"],
     agent: {
-      label: "AGENT 升级构想",
+      label: "规划能力 · 未上线",
       title: "风险审核 Agent",
       workflow:
         "汇总合同流、业务流、资金流与发票流，结合评分模型和相似案例，生成风险等级、证据摘要、触发原因与处置建议。",
@@ -182,7 +182,7 @@ const projects = [
   },
   {
     number: "05",
-    status: "任职项目",
+    status: "真实业务 · 任职期间交付",
     category: "用工合规 / 三端协同",
     title: "企业用工全生命周期平台",
     company: "重庆新科讯人力资源信息咨询有限公司",
@@ -200,7 +200,7 @@ const projects = [
     ],
     achievements: ["17个业务环节", "67个风险点", "预警准确率 92%", "处理人效 +40%"],
     agent: {
-      label: "AGENT 升级构想",
+      label: "规划能力 · 未上线",
       title: "用工合规顾问 Agent",
       workflow:
         "根据员工阶段与业务事件识别风险，匹配法规、内部规则和历史案例，输出触发原因、处置步骤与文书模板。",
@@ -262,6 +262,14 @@ const productThoughts = [
     summary:
       "需求不是用户说出的功能，也不是一份静态文档，而是一张需要在偏见、因果与变化中持续校准的问题地图。",
     href: `${basePath}/thinking/defining-needs/`,
+  },
+  {
+    index: "03",
+    topic: "从提问到任务协议",
+    title: "Prompt 提示词应该如何写？",
+    summary:
+      "Prompt 不是一句更聪明的问题，而是一份明确目标、背景、输入、边界、输出与校验方式的任务协议。",
+    href: `${basePath}/thinking/prompt-writing/`,
   },
 ];
 
@@ -539,6 +547,11 @@ export default function Home() {
             title="五个重点项目，展开看完整判断"
             description="任职项目展示真实业务成果与本人职责；个人独立项目展示正在建设的 Agent 架构、验证方法与技术判断。"
           />
+          <div className="project-state-legend" aria-label="项目状态说明">
+            <div><span>真实业务</span><p>任职期间已实际交付，结果来自真实业务项目。</p></div>
+            <div><span>交互原型</span><p>使用模拟数据验证流程、交互与产品方案。</p></div>
+            <div><span>规划能力</span><p>Agent 升级设计，尚未在生产环境上线。</p></div>
+          </div>
           <div className="project-list">
             {projects.map((project) => (
               <article className={`project-card ${project.color}`} key={project.number}>
@@ -724,7 +737,7 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="lab-disclaimer">当前展示两个个人项目的产品方案与模拟运行：小红书项目不直接登录账号或自动发布，AdPilot 尚未连接真实广告平台；页面指标为验证目标，不代表已经达成的生产数据。</p>
+          <p className="lab-disclaimer">当前展示两个个人项目的交互原型与模拟运行：页面中的结果、运行日志和置信度均为模拟内容，尚未调用真实模型；小红书项目不直接登录账号或自动发布，AdPilot 尚未连接真实广告平台。页面指标为验证目标，不代表已经达成的生产数据。</p>
         </div>
       </section>
 

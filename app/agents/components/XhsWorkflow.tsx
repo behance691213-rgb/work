@@ -5,7 +5,7 @@ import {
   AlertTriangle, ArrowLeft, ArrowRight, BarChart3, Bot, Brain, Check,
   CheckCircle2, ClipboardCheck, Copy, FileSpreadsheet, ImageIcon, LayoutList,
   LoaderCircle, MessageSquareText, PenLine, RefreshCw, Route, Send, ShieldCheck,
-  Sparkles, Target, Upload, Users, WandSparkles, X,
+  Sparkles, Upload, WandSparkles, X,
 } from "lucide-react";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -153,7 +153,7 @@ export default function XhsWorkflow() {
   async function copyPlan() { const payload = { brief: form, selectedTopic: topic, titles: TITLES, body: BODY_SECTIONS, visualPages: VISUALS }; await navigator.clipboard.writeText(JSON.stringify(payload, null, 2)); setCopied(true); window.setTimeout(() => setCopied(false), 1400); }
 
   return <main className="agent-studio studio-coral xflow-page">
-    <header className="studio-header"><a href={`${basePath}/#agent`}><ArrowLeft />返回在线简历</a><div className="studio-brand"><span>YH</span><strong>CONTENT LAB</strong></div><div className="model-chip"><i />DeepSeek V4 · DEMO</div></header>
+    <header className="studio-header"><a href={`${basePath}/#agent`}><ArrowLeft />返回在线简历</a><div className="studio-brand"><span>YH</span><strong>CONTENT LAB</strong></div><div className="model-chip"><i />WORKFLOW PROTOTYPE · 模拟数据</div></header>
     <section className="studio-hero xflow-hero"><div><span className="studio-eyebrow">XHS MULTI-AGENT WORKFLOW</span><h1>从模糊需求，到一篇可发布、可复盘的小红书笔记。</h1><p>Brief解析需求，Planner策划选题，Writer与Visual完成内容，Publisher制定发布策略，Review负责审核和数据复盘。</p></div><aside><ShieldCheck /><span>运行边界</span><p>当前为安全演示，不登录小红书、不自动发布；所有内容和发布动作必须人工确认。</p></aside></section>
 
     <section className="xflow-container">
@@ -185,7 +185,7 @@ export default function XhsWorkflow() {
       </section>
 
       {stage === "complete" ? <section className="xflow-results" ref={resultRef}>
-        <div className="xflow-result-head"><div className="xflow-title"><span>03 / COMPLETE OUTPUT</span><h2>完整内容方案</h2><p>演示模式 · 配置后端后可切换真实模型生成</p></div><button type="button" onClick={copyPlan}>{copied ? <Check /> : <Copy />}{copied ? "已复制" : "复制JSON"}</button></div>
+        <div className="xflow-result-head"><div className="xflow-title"><span>03 / COMPLETE OUTPUT</span><h2>完整内容方案</h2><p>模拟生成 · 结果来自预设案例，尚未调用真实模型</p></div><button type="button" onClick={copyPlan}>{copied ? <Check /> : <Copy />}{copied ? "已复制" : "复制JSON"}</button></div>
         <div className="xflow-result-tabs">{([['note','Writer笔记'],['visual','Visual图文'],['publish','Publisher发布'],['review','Review审核复盘']] as [ResultTab,string][]).map(([id,label]) => <button type="button" className={tab === id ? "is-active" : ""} onClick={() => setTab(id)} key={id}>{label}</button>)}</div>
 
         {tab === "note" ? <div className="xflow-tab"><div className="xflow-brief-summary"><article><span>Brief解析</span><strong>{form.accountStage} · {form.goal}</strong><p>{form.audience}</p></article><article><span>Planner选题</span><strong>{topic.title}</strong><p>{topic.reason}</p></article></div><h3 className="xflow-section-label">标题多维评价</h3><div className="xflow-title-table"><div><span>标题</span><span>用户</span><span>清晰</span><span>新鲜</span><span>系列</span><span>风险</span></div>{TITLES.map((item, index) => <article key={item.text}><strong><i>0{index + 1}</i>{item.text}</strong><span>{item.match}</span><span>{item.clarity}</span><span>{item.novelty}</span><span>{item.series}</span><span>{item.risk}</span></article>)}</div><h3 className="xflow-section-label">结构化正文</h3><div className="xflow-body-sections">{BODY_SECTIONS.map(([label, content]) => <article key={label}><span>{label}</span><p>{content}</p><button type="button" onClick={() => { setRouteFeedback(`已路由至Writer Agent：只重写“${label}”段落。`); }}><RefreshCw />局部重写</button></article>)}</div></div> : null}
