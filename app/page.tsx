@@ -11,7 +11,7 @@ const navigation = [
 ];
 const capabilities: Card[] = [
   ["产品设计与业务分析", "从业务目标出发，进行需求梳理、产品方案设计与价值落地。", Layers, "/about/product-design/"],
-  ["AI 应用与 Agent 设计", "结合业务场景，探索 AI 应用落地与多智能体（Agent）协同方案。", Bot],
+  ["AI 应用与 Agent 设计", "结合业务场景，探索 AI 应用落地与多智能体（Agent）协同方案。", Bot, "/about/ai-agent-design/"],
   ["新媒体运营与内容策略", "构建内容策略与运营机制，提升内容质量与账号持续表现。", Activity],
 ];
 const projects: Card[] = [
