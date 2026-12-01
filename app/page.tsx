@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { Activity, ArrowRight, Bot, Database, FlaskConical, Layers, Menu, Network, ShieldCheck, Users, X, type LucideIcon } from "lucide-react";
 
-type Card = [title: string, description: string, Icon: LucideIcon];
+type Card = [title: string, description: string, Icon: LucideIcon, href?: string];
 
 const navigation = [
   ["首页", "top"], ["关于我", "about"], ["代表项目", "projects"],
   ["新媒体运营", "operations"], ["联系与合作", "contact"],
 ];
 const capabilities: Card[] = [
-  ["产品设计与业务分析", "从业务目标出发，进行需求梳理、产品方案设计与价值落地。", Layers],
+  ["产品设计与业务分析", "从业务目标出发，进行需求梳理、产品方案设计与价值落地。", Layers, "/about/product-design/"],
   ["AI 应用与 Agent 设计", "结合业务场景，探索 AI 应用落地与多智能体（Agent）协同方案。", Bot],
   ["新媒体运营与内容策略", "构建内容策略与运营机制，提升内容质量与账号持续表现。", Activity],
 ];
@@ -35,14 +35,16 @@ const action = "inline-flex min-h-12 items-center justify-center rounded-xl bord
 function Cards({ items, wideLast = false }: { items: Card[]; wideLast?: boolean }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {items.map(([title, description, Icon]) => (
-        <article key={title} className={panel + (wideLast ? " md:last:col-span-2 lg:last:col-span-1" : "")}>
+      {items.map(([title, description, Icon, href]) => (
+        <article key={title} className={panel + (href ? " relative" : "") + (wideLast ? " md:last:col-span-2 lg:last:col-span-1" : "")}>
           <div className="flex items-start gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#235de5]">
               <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <h3 className="text-lg leading-7 font-semibold">{title}</h3>
+              <h3 className="text-lg leading-7 font-semibold">
+                {href ? <a href={`${basePath}${href}`} className={"after:absolute after:inset-0 after:rounded-2xl " + focus}>{title}</a> : title}
+              </h3>
               <p className="mt-1 text-base leading-[27px] text-[#485a73]">{description}</p>
             </div>
           </div>
