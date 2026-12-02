@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIMS 环境检测系统｜杨浩</title>
+<style>*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:#f6f8fc;color:#132645;font:16px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #e3e8ef}
+header div,main{max-width:1160px;margin:auto;padding:0 24px}
+header div{height:57px;display:flex;align-items:center;font-size:19px;font-weight:700}
+main{padding:40px 24px 72px}
+a{color:inherit;text-decoration:none}
+.back,.link{color:#485a73;font-size:14px;font-weight:600}
+.link{color:#245bc2}
+h1{font-size:46px;line-height:1.24;margin:20px 0 12px;letter-spacing:-.035em}
+h2{font-size:25px;margin:0 0 17px;line-height:36px}
+p,td{color:#485a73;line-height:27px}
+p{margin:9px 0 14px}
+.lead{max-width:864px}
+section{margin:36px 0}
+article,.sheet,.launch{border:1px solid #dfe5ef;background:#fff;border-radius:16px;box-shadow:0 2px 12px #183d6a0d}
+article,.launch{padding:23px}
+h3{font-size:18px;margin:0 0 8px;line-height:28px}
+article h3:before{content:"";display:inline-block;width:4px;height:16px;background:#3569de;border-radius:2px;vertical-align:-1px;margin-right:8px}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.grid article:first-child{background:linear-gradient(115deg,#fff 35%,#f1f5ff)}
+.sub{margin:24px 0 12px}
+.sheet{overflow:hidden}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:13px 20px;font-size:15px}
+th{background:#edf3fd;color:#485a73;font-size:14px}
+td{border-top:1px solid #e5e9f0}
+td:first-child{font-weight:650;color:#18345a}
+.muted{font-size:13px}
+.demo,details{margin:18px 0}
+.tabs,aside{display:flex;flex-wrap:wrap;gap:6px}
+.tabs label,aside a{border-radius:8px;padding:7px 11px;cursor:pointer;color:#465c79}
+.tabs label{background:#f2f5fa}
+.pane,.version{display:none}
+.version:target,.pane.active{display:block}
+main:has(.version:target) #projects{display:none}
+aside{align-items:center;font-size:13px;margin:20px 0 25px;padding:8px 12px;background:#eaf0f9;border-radius:10px}
+aside b{margin-right:4px}
+aside a[aria-current]{background:#fff;color:#245bc2;box-shadow:0 1px 4px #172e501a}
+fieldset{border:0;margin:16px 0 0;padding:0}
+legend{font-size:14px;font-weight:600;margin-bottom:6px}
+fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+.pane{padding:16px 0 0}
+.item{margin-top:6px;padding:9px 13px;background:#f4f7fc;border-left:3px solid #739be1}
+.launch{display:flex;align-items:center;gap:15px;max-width:570px;margin-top:20px}
+.launch:hover,.launch:focus-visible{border-color:#789cdb}
+.launch p{margin:0}
+.launch em{margin-left:auto;color:#45638a}
+.icon{border-radius:12px;padding:12px;background:#edf3fe;color:#356bd5}
+.icon svg{display:block;width:24px;height:24px}
+summary{cursor:pointer;color:#30588c;font-weight:600;padding:12px 0}
+.caption{color:#60728c;font-size:14px}
+a:focus-visible,summary:focus-visible{outline:2px solid #3569de}
+fieldset input:nth-of-type(1):checked~.p1{display:block}
+fieldset input:nth-of-type(1):checked~.tabs label:nth-child(1){background:#285ed0;color:white}
+fieldset input:nth-of-type(1):focus-visible~.tabs label:nth-child(1){outline:3px solid #90aff0}
+fieldset input:nth-of-type(2):checked~.p2{display:block}
+fieldset input:nth-of-type(2):checked~.tabs label:nth-child(2){background:#285ed0;color:white}
+fieldset input:nth-of-type(2):focus-visible~.tabs label:nth-child(2){outline:3px solid #90aff0}
+fieldset input:nth-of-type(3):checked~.p3{display:block}
+fieldset input:nth-of-type(3):checked~.tabs label:nth-child(3){background:#285ed0;color:white}
+fieldset input:nth-of-type(3):focus-visible~.tabs label:nth-child(3){outline:3px solid #90aff0}
+fieldset input:nth-of-type(4):checked~.p4{display:block}
+fieldset input:nth-of-type(4):checked~.tabs label:nth-child(4){background:#285ed0;color:white}
+fieldset input:nth-of-type(4):focus-visible~.tabs label:nth-child(4){outline:3px solid #90aff0}
+fieldset input:nth-of-type(5):checked~.p5{display:block}
+fieldset input:nth-of-type(5):checked~.tabs label:nth-child(5){background:#285ed0;color:white}
+fieldset input:nth-of-type(5):focus-visible~.tabs label:nth-child(5){outline:3px solid #90aff0}
+@media(max-width:700px){main{padding:24px 16px 52px}
+header div{padding:0 16px}
+h1{font-size:32px}
+.grid{grid-template-columns:1fr}
+article,.launch{padding:16px}
+aside{gap:2px;padding:7px}
+aside b{width:100%}
+aside a{padding:6px}
+thead{display:none}
+tbody,tr,td{display:block}
+tr{padding:12px 16px;border-top:1px solid #e3e8ef}
+td{padding:3px 0;border:0;display:grid;grid-template-columns:6em 1fr;gap:8px}
+td:before{content:attr(data-label);font-size:13px;color:#63748b}
+section{margin:26px 0}
+}
+section{margin:38px 0}
+.kicker{display:block;color:#2859a1;font-size:13px;font-weight:650;letter-spacing:.025em}
+.subline{font-size:20px;color:#385271;margin:0 0 14px}
+.lead{max-width:850px}
+.case{background:linear-gradient(112deg,#fff 40%,#edf4ff);border-color:#dce5f3}
+.reportline{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
+.reportline span{display:block}
+.reportline strong{display:block;font-size:22px;line-height:1.4;color:#173560}
+.reportline small{color:#536881}
+.source a,.references a{color:#245bc2;text-decoration:underline;text-underline-offset:3px}
+.source,.note{font-size:14px;color:#526780}
+.grid{align-items:stretch}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.process article{padding:16px}
+.process h3{font-size:16px}
+h4{margin:16px 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tabs label{border:1px solid #dce4f0;text-align:center;padding:12px 4px;line-height:1.45}
+.tabs label span{display:block;font-size:12px;opacity:.85}
+.pane{padding-top:18px}
+.pane .sheet{box-shadow:none}
+.mini{color:#48617c;font-size:14px}
+.delta{padding:10px 14px;border-left:3px solid #5885d7;background:#f3f7ff}
+.totals{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.totals b{font-size:22px;color:#214f9e}
+.references{padding-left:20px;line-height:1.9}
+.sheet td{vertical-align:top}
+.navrow{display:flex;gap:15px;flex-wrap:wrap}
+.navrow a{font-size:14px;font-weight:600;color:#285da6}
+.version:has(:target){display:block}
+main:has(.version :target) #projects{display:none}
+section[id]{scroll-margin-top:16px}
+@media(max-width:700px){.process{grid-template-columns:1fr}
+.tabs{grid-template-columns:repeat(3,1fr)}
+.tabs label{font-size:14px}
+.demo{padding:14px}
+.subline{font-size:17px}
+.sheet td{grid-template-columns:5.8em minmax(0,1fr);overflow-wrap:anywhere}
+.sheet td:first-child{color:#1b416e}
+.reportline strong{font-size:20px}
+}
+.scope{padding:12px 16px;border-left:3px solid #3a6cca;background:#edf3fd}
+.reading{margin-top:18px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks div{border:1px solid #dce5f2;padding:14px;border-radius:10px;background:#f5f8fe}
+.checks small,.checks b{display:block}
+.checks small{color:#526580;margin-bottom:6px}
+@media(max-width:700px){.checks{grid-template-columns:1fr}
+}
+@media(min-width:701px){#govern td:first-child{width:15%}
+#govern td:nth-child(2){width:49%}
+}
+</style>
+</head>
+<body>
+<header>
+<div>
+<a href="../../">杨浩</a>
+</div>
+</header>
+<main>
+<div>
+<a class="back" href="../../#projects">← 返回代表项目</a>
+<h1>LIMS 环境检测系统</h1>
+<h2 class="subline">从检测标准治理到样品清单自动生成</h2>
+<p class="lead">我与行业专家共同建立覆盖检测全流程的行业标准库，再从中提取分瓶规则。检测机构下达任务后，系统读取点位、检项与频次，为每一次采样自动分组。</p>
+<div class="navrow">
+<a href="#govern">基础数据治理 ↓</a>
+<a href="#rules">自动化规则设计 ↓</a>
+</div>
+<section id="govern">
+<h2>基础数据治理</h2>
+<h3 class="sub">同一口井、同一个检项，怎样形成统一的执行口径？</h3>
+<p>对同一份地下水苯样，现场人员需要确定用什么泵、何时结束洗井；接样人员需要核对容器；实验室和报告人员还要分别确定分析方法和评价基准。</p>
+<p>我与行业专家逐项比对要求，把适用条件、业务环节、判断参数、标准条款和执行口径关联起来。可以合并的要求形成一条业务规则；存在差异的要求保留各自的适用条件和判断结果。</p>
+<h3 class="sub">行业标准库样例 · 地下水苯检测</h3>
+<p class="scope">北京市污染地块 · 同一口监测井 · 同一次地下水苯检测 · 低速泵采样</p>
+<div class="sheet">
+<table>
+<thead>
+<tr>
+<th scope="col">业务环节</th>
+<th scope="col">国家、行业和地方标准怎样对应</th>
+<th scope="col">统一后的系统执行口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="业务环节">采样准备</td>
+<td data-label="国家、行业和地方标准怎样对应">HJ 1019—2019 列出气囊泵、专用不锈钢潜水泵等设备，一般优先低速采样。北京 DB11/T 1278—2015 第 7.8.3 条进一步明确，挥发性有机物水样不应使用蠕动泵。</td>
+<td data-label="统一后的系统执行口径">按地区、介质、检项和采样方式生成准备单。本例推荐气囊泵等适用设备，并标明蠕动泵禁用。</td>
+</tr>
+<tr>
+<td data-label="业务环节">现场采样</td>
+<td data-label="国家、行业和地方标准怎样对应">对低速洗井的电导率稳定性，HJ 1019—2019 表 1 给出的变化范围为 ±10%；北京 DB11/T 1278—2015 第 7.8.10 条给出的建议范围为 ±3%。两者还分别规定了其他参数及结束洗井的条件。</td>
+<td data-label="统一后的系统执行口径">现场读数录入一次，系统分别核对各条款，再结合连续测量结果、其他指标和现场条件判断能否进入采样。</td>
+</tr>
+<tr>
+<td data-label="业务环节">保存与交接</td>
+<td data-label="国家、行业和地方标准怎样对应">HJ 1019—2019 规定地下水样品瓶为 40 mL 棕色玻璃瓶，螺旋盖带聚四氟乙烯－硅胶衬垫。北京地方标准也对瓶体、密闭方式和衬垫提出要求。</td>
+<td data-label="统一后的系统执行口径">把对应要求归入同一条容器规格。现场人员据此备瓶，接样人员对照同一规格核验实物。</td>
+</tr>
+<tr>
+<td data-label="业务环节">实验室分析</td>
+<td data-label="国家、行业和地方标准怎样对应">HJ 639—2012 适用于地下水中包括苯在内的挥发性有机物测定，采用吹扫捕集／气相色谱－质谱法。</td>
+<td data-label="统一后的系统执行口径">分别保存采样依据和实际分析方法。分析记录关联方法版本、检测结果及单位。</td>
+</tr>
+<tr>
+<td data-label="业务环节">判断与报告</td>
+<td data-label="国家、行业和地方标准怎样对应">任务明确对照 GB/T 14848—2017 地下水Ⅲ类基准时，苯的对应限值为 10.0 μg/L。北京 DB11/T 1278—2015 还涉及污染场地调查与风险评估，两类评价目的需分别识别。</td>
+<td data-label="统一后的系统执行口径">选择“地下水Ⅲ类质量对照”时，报告草稿带出实测浓度、单位、限值和单项对照结果，再进入审核与签发。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<article class="reading">
+<h3>同一次电导率变化 6%，现场怎样读取结果？</h3>
+<p>苯是目标检项，电导率是采集苯样前用于判断洗井是否稳定的现场参数。</p>
+<div class="checks">
+<div>
+<small>HJ 1019—2019 · 电导率项</small>
+<b>6% 落在 ±10% 范围内</b>
+</div>
+<div>
+<small>DB11/T 1278—2015 · 电导率项</small>
+<b>6% 超出 ±3% 建议范围</b>
+</div>
+</div>
+<p>同一组读数保留两条判断。现场人员结合其他参数和连续测量结果，再判断能否结束洗井。</p>
+</article>
+</section>
+<section id="rules">
+<h2>自动化规则设计</h2>
+<h3 class="sub">从行业标准库提取分瓶规则</h3>
+<p>我与行业专家从标准库中提取检项、分析方法、样品用量、容器、保存要求和检项间的兼容条件，整理出单独采样、可混装、现场测定等处理规则。</p>
+<p>计划按期组织任务，每一期再按点位安排采样轮次。系统先确定本轮仍需执行的检项，再应用分瓶规则自动生成清单。</p>
+<h3 class="sub">FQ4 废气点位 · 演示任务</h3>
+<div class="sheet">
+<table>
+<thead>
+<tr>
+<th scope="col">本期检项</th>
+<th scope="col">检测频次</th>
+<th scope="col">演示分瓶规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="本期检项">非甲烷总烃</td>
+<td data-label="检测频次">3 次</td>
+<td data-label="演示分瓶规则">混装 1</td>
+</tr>
+<tr>
+<td data-label="本期检项">苯</td>
+<td data-label="检测频次">4 次</td>
+<td data-label="演示分瓶规则">单独采样 1</td>
+</tr>
+<tr>
+<td data-label="本期检项">甲苯</td>
+<td data-label="检测频次">5 次</td>
+<td data-label="演示分瓶规则">混装 1</td>
+</tr>
+<tr>
+<td data-label="本期检项">酚类</td>
+<td data-label="检测频次">2 次</td>
+<td data-label="演示分瓶规则">现场测定 1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<article class="demo">
+<h3>逐次采样清单</h3>
+<p>本点位最高频次为 5 次。每次先确定参与检测的项目，再对同组项目生成一条记录。</p>
+<fieldset>
+<legend>选择采样轮次</legend>
+<input type="radio" name="round" id="r1" checked>
+<input type="radio" name="round" id="r2" >
+<input type="radio" name="round" id="r3" >
+<input type="radio" name="round" id="r4" >
+<input type="radio" name="round" id="r5" >
+<div class="tabs">
+<label for="r1">第一次采样<span>3 条记录</span>
+</label>
+<label for="r2">第二次采样<span>3 条记录</span>
+</label>
+<label for="r3">第三次采样<span>2 条记录</span>
+</label>
+<label for="r4">第四次采样<span>2 条记录</span>
+</label>
+<label for="r5">第五次采样<span>1 条记录</span>
+</label>
+</div>
+<div class="pane p1">
+<h4>第一次采样 · 4 个检项 → 3 条记录</h4>
+<p class="mini">点位 FQ4　·　类别 废气　·　点位轮次 1/5　·　执行状态 待执行</p>
+<div class="sheet">
+<table>
+<thead>
+<tr>
+<th scope="col">分组依据</th>
+<th scope="col">清单所含检项</th>
+<th scope="col">各检项本期进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分组依据">混装 1</td>
+<td data-label="清单所含检项">非甲烷总烃 ＋ 甲苯</td>
+<td data-label="各检项本期进度">非甲烷总烃 1/3、甲苯 1/5</td>
+</tr>
+<tr>
+<td data-label="分组依据">单独采样 1</td>
+<td data-label="清单所含检项">苯</td>
+<td data-label="各检项本期进度">苯 1/4</td>
+</tr>
+<tr>
+<td data-label="分组依据">现场测定 1</td>
+<td data-label="清单所含检项">酚类</td>
+<td data-label="各检项本期进度">酚类 1/2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="delta">四个检项首次参与。非甲烷总烃和甲苯匹配同一混装组，共用一条清单记录。</p>
+</div>
+<div class="pane p2">
+<h4>第二次采样 · 4 个检项 → 3 条记录</h4>
+<p class="mini">点位 FQ4　·　类别 废气　·　点位轮次 2/5　·　执行状态 待执行</p>
+<div class="sheet">
+<table>
+<thead>
+<tr>
+<th scope="col">分组依据</th>
+<th scope="col">清单所含检项</th>
+<th scope="col">各检项本期进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分组依据">混装 1</td>
+<td data-label="清单所含检项">非甲烷总烃 ＋ 甲苯</td>
+<td data-label="各检项本期进度">非甲烷总烃 2/3、甲苯 2/5</td>
+</tr>
+<tr>
+<td data-label="分组依据">单独采样 1</td>
+<td data-label="清单所含检项">苯</td>
+<td data-label="各检项本期进度">苯 2/4</td>
+</tr>
+<tr>
+<td data-label="分组依据">现场测定 1</td>
+<td data-label="清单所含检项">酚类</td>
+<td data-label="各检项本期进度">酚类 2/2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="delta">分组与上一次相同。酚类排至 2/2，此后的轮次无需再列现场测定记录。</p>
+</div>
+<div class="pane p3">
+<h4>第三次采样 · 3 个检项 → 2 条记录</h4>
+<p class="mini">点位 FQ4　·　类别 废气　·　点位轮次 3/5　·　执行状态 待执行</p>
+<div class="sheet">
+<table>
+<thead>
+<tr>
+<th scope="col">分组依据</th>
+<th scope="col">清单所含检项</th>
+<th scope="col">各检项本期进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分组依据">混装 1</td>
+<td data-label="清单所含检项">非甲烷总烃 ＋ 甲苯</td>
+<td data-label="各检项本期进度">非甲烷总烃 3/3、甲苯 3/5</td>
+</tr>
+<tr>
+<td data-label="分组依据">单独采样 1</td>
+<td data-label="清单所含检项">苯</td>
+<td data-label="各检项本期进度">苯 3/4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="delta">酚类已达到计划频次。非甲烷总烃本次排至 3/3，与甲苯最后一次合列。</p>
+</div>
+<div class="pane p4">
+<h4>第四次采样 · 2 个检项 → 2 条记录</h4>
+<p class="mini">点位 FQ4　·　类别 废气　·　点位轮次 4/5　·　执行状态 待执行</p>
+<div class="sheet">
+<table>
+<thead>
+<tr>
+<th scope="col">分组依据</th>
+<th scope="col">清单所含检项</th>
+<th scope="col">各检项本期进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分组依据">混装 1</td>
+<td data-label="清单所含检项">甲苯</td>
+<td data-label="各检项本期进度">甲苯 4/5</td>
+</tr>
+<tr>
+<td data-label="分组依据">单独采样 1</td>
+<td data-label="清单所含检项">苯</td>
+<td data-label="各检项本期进度">苯 4/4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="delta">本轮与上轮都是两条记录。甲苯仍匹配“混装 1”，但同组的非甲烷总烃已排满，因此甲苯单列。</p>
+</div>
+<div class="pane p5">
+<h4>第五次采样 · 1 个检项 → 1 条记录</h4>
+<p class="mini">点位 FQ4　·　类别 废气　·　点位轮次 5/5　·　执行状态 待执行</p>
+<div class="sheet">
+<table>
+<thead>
+<tr>
+<th scope="col">分组依据</th>
+<th scope="col">清单所含检项</th>
+<th scope="col">各检项本期进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分组依据">混装 1</td>
+<td data-label="清单所含检项">甲苯</td>
+<td data-label="各检项本期进度">甲苯 5/5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="delta">苯已排满四次。仅甲苯排至 5/5，本点位五轮清单全部生成。</p>
+</div>
+</fieldset>
+</article>
+<p class="delta">
+<b>第三次与第四次对照</b>　两次都生成两条记录。第三次采样时，非甲烷总烃和甲苯同组；第四次，非甲烷总烃已排满三次，甲苯仍匹配“混装 1”，在本轮单列。</p>
+<h3 class="sub">生成结果核对</h3>
+<div class="sheet">
+<table>
+<thead>
+<tr>
+<th scope="col">演示点位</th>
+<th scope="col">检项数</th>
+<th scope="col">检测项次</th>
+<th scope="col">各次清单记录</th>
+<th scope="col">总记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="演示点位">PS1 · 废水</td>
+<td data-label="检项数">5</td>
+<td data-label="检测项次">12</td>
+<td data-label="各次清单记录">4、4、2、1</td>
+<td data-label="总记录">11</td>
+</tr>
+<tr>
+<td data-label="演示点位">FQ4 · 废气</td>
+<td data-label="检项数">4</td>
+<td data-label="检测项次">14</td>
+<td data-label="各次清单记录">3、3、2、2、1</td>
+<td data-label="总记录">11</td>
+</tr>
+<tr>
+<td data-label="演示点位">本期合计</td>
+<td data-label="检项数">9</td>
+<td data-label="检测项次">26</td>
+<td data-label="各次清单记录">按点位分别展开</td>
+<td data-label="总记录">22</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>FQ4 前三次采样各合并一条记录，因此 14 个检测项次生成 11 条清单记录。清单包含现场测定项，实际采样瓶数另行统计。</p>
+</section>
+<a class="back" href="../../#projects">← 返回代表项目</a>
+</div>
+</main>
+</body>
+</html>

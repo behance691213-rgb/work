@@ -15,7 +15,7 @@ const capabilities: Card[] = [
   ["新媒体运营与内容策略", "构建内容策略与运营机制，提升内容质量与账号持续表现。", Activity],
 ];
 const projects: Card[] = [
-  ["LIMS 环境检测系统", "基础数据治理 · 自动化规则设计", FlaskConical],
+  ["LIMS 环境检测系统", "基础数据治理 · 自动化规则设计", FlaskConical, "/projects/lims/"],
   ["灵活用工交易风控系统", "设计渠道分润体系，建立风控模型", ShieldCheck],
   ["用工风险把控系统", "风险识别 · 预警 · 跟踪处理", Users],
 ];
