@@ -16,7 +16,7 @@ const capabilities: Card[] = [
 ];
 const projects: Card[] = [
   ["LIMS 环境检测系统", "基础数据治理 · 自动化规则设计", FlaskConical, "/projects/lims/"],
-  ["灵活用工交易风控系统", "设计渠道分润体系，建立风控模型", ShieldCheck],
+  ["灵活用工交易风控系统", "设计渠道分润体系，建立风控模型", ShieldCheck, "/projects/flexible-work/"],
   ["用工风险把控系统", "风险识别 · 预警 · 跟踪处理", Users],
 ];
 const operations: Card[] = [
