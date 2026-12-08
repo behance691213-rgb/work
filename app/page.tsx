@@ -101,9 +101,14 @@ export default function Home() {
                   <li key={step} className="grid min-h-10 place-items-center rounded-lg bg-white px-2 text-center text-sm font-medium">{step}</li>
                 ))}
               </ol>
-              <a className={"mt-3 inline-flex min-h-11 items-center gap-2 !text-blue-700 hover:underline " + focus} href={basePath + "/agents/adpilot/"}>
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
+                <a className={"inline-flex min-h-11 items-center gap-2 !text-blue-700 hover:underline " + focus} href={basePath + "/projects/adpilot/"}>
+                  查看项目详情 <ArrowRight size={16} aria-hidden="true" />
+                </a>
+                <a className={"inline-flex min-h-11 items-center gap-2 !text-blue-700 hover:underline " + focus} href={basePath + "/agents/adpilot/"}>
                 体验广告投放模拟原型 <ArrowRight size={16} aria-hidden="true" />
-              </a>
+                </a>
+              </div>
             </article>
             <Cards items={projects} wideLast />
           </section>
