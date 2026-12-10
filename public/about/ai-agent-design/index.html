@@ -1,29 +1,788 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 应用与 Agent 设计｜杨浩</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 产品设计与工程化方法论 · 杨浩作品集</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#132645;font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}header{background:white;border-bottom:1px solid #dce6f3}header div,main{width:min(1120px,calc(100% - 48px));margin:auto}header div{padding:15px 0;font-size:18px;font-weight:750}main{padding:32px 0 64px}a{color:#235de5;text-underline-offset:4px}header a,nav a,.back{text-decoration:none}.back{font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,46px);line-height:1.24;margin:14px 0}h2{font-size:clamp(22px,3vw,28px);margin-bottom:12px}h2 b,small{color:#235de5}h3{font-size:18px}p,li,td{color:#485a73}p+p{margin-top:8px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}nav a{background:#eaf2ff;border-radius:8px;padding:9px 13px;font-weight:600}a:focus-visible,summary:focus-visible{outline:3px solid #235de5;outline-offset:3px}section{margin-top:36px;scroll-margin-top:16px}.box,.card,.item{background:white;border:1px solid #dce6f3;border-radius:16px;box-shadow:0 3px 14px #214b870b}.box{overflow:hidden}.card,.item{padding:20px}.grid{display:grid;gap:14px}.two{grid-template-columns:1.4fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.card h3{margin:3px 0 8px}.card small{font-size:13px;font-weight:700}ul{margin:8px 0;padding-left:22px}.sub{margin:20px 0 10px}.intro{margin-bottom:16px}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:15px;vertical-align:top;border-bottom:1px solid #e8edf4;font-size:15px}thead{background:#edf3fd}tbody th{width:15%}td b{color:#235de5}summary{cursor:pointer;color:#194997;font-weight:650}.item[open]>summary{margin-bottom:14px}.mobile{display:none}.case{margin-top:16px}.case p{margin:8px 0}.case ol{padding-left:24px}.case li{margin:10px 0}footer{margin-top:34px;font-size:14px}footer a{margin-right:18px}
-@media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}.desktop{display:none}.mobile{display:grid;gap:10px}.mobile h4{margin:14px 0 2px}}
-@media(max-width:650px){main,header div{width:calc(100% - 32px)}main{padding-top:20px}.two,.three,.four{grid-template-columns:1fr}nav{display:grid;grid-template-columns:auto auto}nav a{font-size:14px}.card,.item{padding:16px}section{margin-top:28px}}
-</style></head><body>
-<header><div><a href="../../">杨浩 · 作品集</a></div></header>
-<main><a class="back" href="../../#about">← 关于我</a><h1>AI 应用与 Agent 设计</h1><p>我从业务任务出发，判断哪些工作可以按规则自动完成，哪些需要人与 AI 共同判断，哪些适合交给 Agent 自主推进。确定协作方式后，我会设计数据、工具、校验和人工接管，再用业务样例验证结果。</p>
-<nav aria-label="章节导航"><a href="#basics">01 AI 是什么</a><a href="#limits">02 AI 的局限</a><a href="#collaboration">03 人机协作的三种方式</a><a href="#architecture">04 AI 架构</a></nav>
-<section id="basics"><h2><b>01</b> AI 是什么</h2><div class="grid two"><article class="card"><h3>生成式AI - generative</h3><p>生成式AI是指能够创造新内容的人工智能系统而不仅是分析现有数据</p><p>大语言模型或者LLM是生成式AI的代表，被称为大型是因为包含十亿个参数</p><p>大语言模型一次性可以处理的信息量存在限制，这被称为上下文窗口，可以把它称为AI的内存，上下文窗口包括你的提示词和AI的响应以及你在交谈中分享的任何其它信息</p></article><article class="card"><h3>现代生成式AI的优势</h3><ul><li>处理海量信息的能力</li><li>脱离语境自主学习能力</li><li>模型规模扩大而增强产生新能力</li></ul></article></div></section>
-<section id="limits"><h2><b>02</b> AI 的局限</h2><p class="intro">工具可以缓解具体问题。MCP 提供数据查询通道，RAG 提供参考依据，结构化输出约束格式。数据是否最新、证据是否支持结论、字段值是否正确，仍需结合业务样例验证。</p><div class="box desktop"><table><thead><tr><th scope="col">局限</th><th scope="col">原理</th><th scope="col">我在产品里如何处理</th><th scope="col">工具与能力边界</th></tr></thead><tbody>
-<tr><th scope="row">知识截止日期</th><td>AI模型受限于训练数据的限制，语言模型的知识截止日期基于其训练时间</td><td>遇到实时业务信息，查询源系统，并随结果展示数据来源和更新时间。</td><td><b>MCP / API</b><p>提供查询通道。数据是否最新取决于源系统的更新和同步。</p></td></tr>
-<tr><th scope="row">幻觉</th><td>训练过程不会验证训练数据中的每一个细节，这意味着模型有时会学习和复制其训练数据中存在的数据，当试图整合所学信息时，它们也可能出错，这导致了通常我们所说的”幻觉“</td><td>关键事实附上证据。依据不足时，标明待核实项或向用户追问。</td><td><b>RAG＋原文引用</b><p>提供核对依据。检索可能漏掉关键信息，模型也可能误读原文。</p></td></tr>
-<tr><th scope="row">非确定性输出</th><td><details><summary>展开原文</summary>大语言模型本质上具有不可预测性，也就是所谓的“不可预测性特征”。如果重复一问题同一个问题两次，每次得到的回答可能略有不同，这种可变性源于这些模型生成文本的方式，它们在做关于接下来应该生成什么人的概率性决策，这是基于它们训练数据中的模式以及开发者可以调整的某些设置。对于一致性或准确性要求极高的情况下，则需要格外注意。这些大型语言模型界面提供了相应的设置，以便在需要时控制这种随机性。这个参数通常被称为“温度”。</details></td><td>固定必填字段与允许的分类，用同一批样例重复测试。金额计算和阈值判断交给程序。</td><td><b>JSON Schema / 规则引擎</b><p>约束输出结构、执行明确规则。事实和分类是否正确仍需验证。</p></td></tr>
-<tr><th scope="row">复杂推理挑战</th><td>大语言模型处理复杂的推理任务存在局限性，尤其是那种需要运用多种思维方式来解决的数据或逻辑问题。</td><td>把任务拆成可核查的步骤。核对查询对象、适用规则与关键中间结果，遇到例外时交由业务人员确认。</td><td><b>工作流、SQL、规则引擎</b><p>分别承担编排、查询和规则计算。选错查询对象或规则版本仍会影响结论。</p></td></tr>
-<tr><th scope="row">上下文窗口限制</th><td><details><summary>展开原文</summary>在一些特定场景下，大语言模型无法访问特点的数据源或专业所需的工具，而这些对于某些任务来是必须的，这就像一个非常聪明的人，但是它无法访问你公司的内部数据库，无论它们有多聪明，它们提供帮助的能力都是有限的</details></td><td>按任务筛选资料，单独记录已查事实和待补信息。需要读取内部数据时，先定义授权范围。</td><td><b>分块、检索和摘要</b><p>管理窗口内的信息量，筛选时可能遗漏细节。数据访问问题由 MCP / API 和业务授权处理。</p></td></tr></tbody></table></div><div class="mobile"><details class="item" open><summary>知识截止日期</summary><h4>原理</h4><p>AI模型受限于训练数据的限制，语言模型的知识截止日期基于其训练时间</p><h4>我在产品里如何处理</h4><p>遇到实时业务信息，查询源系统，并随结果展示数据来源和更新时间。</p><h4>工具与能力边界</h4><p><strong>MCP / API</strong> · 提供查询通道。数据是否最新取决于源系统的更新和同步。</p></details>
-<details class="item"><summary>幻觉</summary><h4>原理</h4><p>训练过程不会验证训练数据中的每一个细节，这意味着模型有时会学习和复制其训练数据中存在的数据，当试图整合所学信息时，它们也可能出错，这导致了通常我们所说的”幻觉“</p><h4>我在产品里如何处理</h4><p>关键事实附上证据。依据不足时，标明待核实项或向用户追问。</p><h4>工具与能力边界</h4><p><strong>RAG＋原文引用</strong> · 提供核对依据。检索可能漏掉关键信息，模型也可能误读原文。</p></details>
-<details class="item"><summary>非确定性输出</summary><h4>原理</h4><p>大语言模型本质上具有不可预测性，也就是所谓的“不可预测性特征”。如果重复一问题同一个问题两次，每次得到的回答可能略有不同，这种可变性源于这些模型生成文本的方式，它们在做关于接下来应该生成什么人的概率性决策，这是基于它们训练数据中的模式以及开发者可以调整的某些设置。对于一致性或准确性要求极高的情况下，则需要格外注意。这些大型语言模型界面提供了相应的设置，以便在需要时控制这种随机性。这个参数通常被称为“温度”。</p><h4>我在产品里如何处理</h4><p>固定必填字段与允许的分类，用同一批样例重复测试。金额计算和阈值判断交给程序。</p><h4>工具与能力边界</h4><p><strong>JSON Schema / 规则引擎</strong> · 约束输出结构、执行明确规则。事实和分类是否正确仍需验证。</p></details>
-<details class="item"><summary>复杂推理挑战</summary><h4>原理</h4><p>大语言模型处理复杂的推理任务存在局限性，尤其是那种需要运用多种思维方式来解决的数据或逻辑问题。</p><h4>我在产品里如何处理</h4><p>把任务拆成可核查的步骤。核对查询对象、适用规则与关键中间结果，遇到例外时交由业务人员确认。</p><h4>工具与能力边界</h4><p><strong>工作流、SQL、规则引擎</strong> · 分别承担编排、查询和规则计算。选错查询对象或规则版本仍会影响结论。</p></details>
-<details class="item"><summary>上下文窗口限制</summary><h4>原理</h4><p>在一些特定场景下，大语言模型无法访问特点的数据源或专业所需的工具，而这些对于某些任务来是必须的，这就像一个非常聪明的人，但是它无法访问你公司的内部数据库，无论它们有多聪明，它们提供帮助的能力都是有限的</p><h4>我在产品里如何处理</h4><p>按任务筛选资料，单独记录已查事实和待补信息。需要读取内部数据时，先定义授权范围。</p><h4>工具与能力边界</h4><p><strong>分块、检索和摘要</strong> · 管理窗口内的信息量，筛选时可能遗漏细节。数据访问问题由 MCP / API 和业务授权处理。</p></details></div></section>
-<section id="collaboration"><h2><b>03</b> 人机协作的三种方式</h2><div class="grid three"><article class="card"><small>automation</small><h3>自动化</h3><p>有清晰明了的目标时AI按照明确的指令完成工作</p></article><article class="card"><small>augmentation</small><h3>增强</h3><p>没有明确目标时与AI进行协作</p></article><article class="card"><small>agency</small><h3>自主代理</h3><p>AI独立开展工作适合一些重复性强的工作</p></article></div><h3 class="sub">示例 · 处理物流投诉</h3><div class="grid three"><article class="card"><h3>自动化</h3><p>每天从投诉记录中提取订单号、问题类型和用户诉求，并分发到对应队列。</p><p><strong>谁决定下一步</strong> · 系统按预设步骤和分发规则执行。</p></article><article class="card"><h3>增强</h3><p>投诉突然增加，客服主管还没确定从哪里查起。AI 按地区、承运商和订单时间整理线索，提出排查方向。</p><p><strong>谁决定下一步</strong> · 客服主管决定先验证哪个原因。</p></article><article class="card"><h3>自主代理</h3><p>用户问「包裹三天没动，能帮我查一下吗？」Agent 有订单号就查物流，缺订单号就追问，记录冲突时转人工。</p><p><strong>谁决定下一步</strong> · Agent 根据当前信息和查询结果，在授权范围内选择下一步。</p></article></div></section>
-<section id="architecture"><h2><b>04</b> AI 架构</h2><p>我用 4D 框架确定人和 AI 的分工、任务要求、验收标准与责任边界，再把这些决定落实到产品的输入输出、工具权限、执行流程和人工接管中。</p><h3 class="sub">4D 框架</h3><div class="grid four"><article class="card"><small>Delegation</small><h3>任务分配</h3><p><strong>哪些工作由人完成，哪些可以交给 AI，哪些适合共同完成？</strong></p><p>明确任务边界和协作方式。步骤固定的任务用工作流，需要根据结果动态选择下一步的任务，可交给 Agent 在授权范围内执行。</p></article><article class="card"><small>Description</small><h3>描述</h3><p><strong>如何让 AI 理解任务、约束和交付要求？</strong></p><p>写清目标、输入材料、业务规则、工具用途、输出格式和完成条件。</p></article><article class="card"><small>Discernment</small><h3>辨别力</h3><p><strong>如何判断 AI 的输出和行动符合要求？</strong></p><p>核对事实是否有依据、字段是否正确、动作是否符合业务规则，并用正常与异常样例检查结果和执行过程。</p></article><article class="card"><small>Diligence</small><h3>审慎</h3><p><strong>哪些操作需要限制，什么时候要停下，谁负责接手？</strong></p><p>明确数据权限、工具权限、调用上限、人工确认点和异常交接方式。</p></article></div><details class="item case"><summary>示例 · 物流异常查询 Agent</summary><p>用户想知道包裹为什么一直没更新。Agent 的交付条件是给出有来源的最新物流状态和可确认的下一步。遇到信息不足或记录冲突时，任务可以暂停补问，也可以带着已核实的信息转给客服。</p><ol><li><strong>任务与权限</strong><p>Agent 只能查询用户有权访问的订单。退款和赔付申请由授权人员处理。</p><p>任务分配、审慎 · 定义委托范围与操作权限。</p></li>
-<li><strong>数据与工具</strong><p>通过 MCP 或 API 查询订单和物流，保留数据来源和事件时间。需要解释售后政策时，检索适用版本并附上条款。</p><p>描述、辨别力 · 用源系统核对实时信息，用原文核对政策判断，对应知识截止日期与幻觉。</p></li>
-<li><strong>上下文与任务状态</strong><p>记录订单号、已查来源、最近物流事件和待补信息。用户补齐订单号后，从当前步骤继续。</p><p>描述 · 单独记录任务状态，缓解上下文窗口限制。</p></li>
-<li><strong>执行与校验</strong><p>Agent 根据工具结果选择查询、追问、交付或转人工。系统校验订单归属、必填字段与动作权限，确定的业务规则由程序执行。</p><p>任务分配、辨别力 · 校验结构、事实和动作，分别应对非确定性输出与复杂推理错误。</p></li>
-<li><strong>停止与人工接管</strong><p>查到有效状态后交付。缺少必要信息时暂停并追问。记录冲突、查询持续失败或达到调用上限时，携带已查证据转人工。</p><p>审慎 · 明确停止条件和接手人需要的信息。</p></li>
-<li><strong>评估与迭代</strong><p>用正常订单、数据过期、信息缺失、物流记录冲突和无权访问等样例测试。检查事实正确率、任务完成率、人工转交正确率和整体处理耗时。</p><p>辨别力 · 用业务样例验证工具是否带来了实际改善。</p></li></ol></details></section>
-<footer><a href="https://share.imubu.com/doc/4m4rvtGM8s">《AI 架构师》笔记</a><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></footer></main></body></html>
+:root{color-scheme:light;--ink:#132645;--muted:#51647e;--paper:#f6f8fc;--white:#fff;--line:#dce6f3;--accent:#235de5;--accent-light:#eaf2ff;--soft:#eff5ff;--header:61px;--radius:8px;--shadow:0 3px 14px rgba(33,75,135,.043)}
+*{box-sizing:border-box}html{scroll-padding-top:calc(var(--header) + 18px)}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit;text-underline-offset:4px} .anchor-alias{display:block;height:0}button,input,select{font:inherit;color:inherit}button,a,summary,input{touch-action:manipulation}button,summary{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button,.button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius);padding:8px 15px;background:var(--white);color:var(--accent);font-size:14px;font-weight:600;line-height:1.4;text-decoration:none}button:hover,.button:hover{background:var(--accent-light)}.button.primary{background:var(--accent);border-color:var(--accent);color:var(--white)}.button.primary:hover{background:#194cc7}button[disabled]{opacity:.45;cursor:default}
+.shell{width:min(1108px,100% - 64px);margin-inline:auto}.top{height:var(--header);position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}.top .shell{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:18px;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap}.top-actions{display:flex;gap:8px}.top button{min-height:38px}.progress{position:absolute;bottom:-2px;left:0;height:3px;background:var(--accent);width:0}
+.hero{border-bottom:1px solid var(--line)}.hero-inner{padding:32px 0 28px}.crumb{font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center}.crumb a{color:var(--accent);text-decoration:none}.crumb a:hover{text-decoration:underline}.hero-main{margin-top:16px}.hero h1{font-size:clamp(32px,5vw,46px);line-height:1.24;margin:0 0 14px;font-weight:700;white-space:pre-wrap;text-wrap:balance}.hero p{color:var(--muted);margin:0;font-size:16px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.blueprint{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.blueprint a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 12px;background:var(--accent-light);border-radius:8px;color:var(--accent);text-decoration:none;font-size:15px;font-weight:600}.blueprint a:hover{background:#dceaff}.blueprint b{font-weight:700;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:222px minmax(0,1fr);gap:24px;align-items:start;padding-block:32px 70px}.sidebar{position:sticky;top:calc(var(--header) + 18px);max-height:calc(100dvh - var(--header) - 35px);overflow:auto;scrollbar-width:thin;padding-right:4px}.side-title,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px} .side-title{border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:6px;font-weight:850}.toc-link{display:block;font-size:14px;font-weight:650;line-height:1.45;padding:9px 8px;text-decoration:none;border-left:2px solid transparent;overflow-wrap:anywhere}.toc-link:hover,.toc-link[aria-current]{background:var(--accent-light);border-left-color:var(--accent);color:var(--accent)}.children{margin:0 0 5px 15px;border-left:1px solid var(--line)}.children a{font-size:13px;font-weight:550}.toolbar{margin-bottom:12px;justify-content:flex-end;flex-wrap:wrap}.toolbar button{font-size:13px;min-height:38px}
+.part{background:var(--white);border:1px solid var(--line);margin-bottom:14px;border-radius:16px;box-shadow:var(--shadow)}.part[open]{border-color:var(--line)}.part summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 21px;list-style:none;min-height:63px}.part summary::-webkit-details-marker{display:none}.part summary{border-radius:15px}.part summary:hover{background:var(--soft)}.part[open] summary{border-radius:15px 15px 0 0;border-bottom:1px solid var(--line);background:var(--accent-light)}.part h2{font-size:clamp(18px,2.2vw,25px);line-height:1.4;margin:0}.toggle{color:var(--accent);width:28px;flex:0 0 28px;height:28px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:18px/1 sans-serif}.toggle::before{content:"+"}.part[open] .toggle::before{content:"−"}.part-body{padding:10px clamp(15px,3.4vw,39px) 32px}.topic{padding-top:1px}.topic+.topic{border-top:1px solid var(--line);margin-top:30px}.topic h3{margin:22px 0 12px;font-size:24px;line-height:1.35}.subhead{font-size:19px;line-height:1.5;margin:26px 0 10px}.minor{font-size:16px;margin:20px 0 8px}.part p{margin:11px 0;white-space:pre-wrap;overflow-wrap:anywhere}.separator{height:0;overflow:hidden;margin:0!important}.callout,.formula,.sequence{background:var(--soft);padding:12px 15px;border-left:3px solid var(--accent)}.formula{font-weight:650}.sequence{color:var(--ink)}.literal-list{list-style:none;padding:0 0 0 9px;margin:12px 0}.literal-list li+li{margin-top:4px}.table-wrap{overflow:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:var(--radius)}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #e8edf4;overflow-wrap:anywhere}th{background:var(--accent-light);color:var(--ink);font-weight:700}tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f8faff}tbody td:first-child{font-weight:720}table a:hover{background:var(--accent-light)}[data-line]:target,.jump-focus{outline:2px solid var(--accent);outline-offset:3px}
+.workflow,.calculator{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:16px;margin:18px 0}.workflow h4,.calculator h5{margin:0 0 10px;font-size:16px}.workflow-tabs{display:flex;flex-wrap:wrap;gap:6px}.workflow-tabs button[aria-pressed=true]{background:var(--accent);color:white}.workflow-panel{display:grid;gap:7px;margin-top:12px}.workflow-panel a{display:block;padding:8px 10px;background:var(--white);border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:14px;font-weight:700}.calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px 12px}.calc-inputs label{display:grid;gap:3px;font-size:14px;font-weight:650}.calc-inputs input{width:100%;border:1px solid var(--line);min-height:42px;background:var(--white);padding:6px 9px}.calculator output{display:block;margin-top:12px;padding:9px 10px;background:var(--accent-light);font-size:14px;font-weight:800}
+dialog{color:var(--ink);background:var(--white);width:min(660px,100% - 28px);max-height:80dvh;border:1px solid var(--line);padding:20px;border-radius:16px;box-shadow:0 14px 40px rgba(19,38,69,.14)}dialog::backdrop{background:rgba(19,38,69,.48)}.dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.dialog-heading h2{font-size:23px;margin:0}#query{width:100%;padding:11px 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px}#matches{display:grid;gap:6px;margin-top:10px}#matches a{padding:8px;background:var(--paper);text-decoration:none;display:grid;line-height:1.5;gap:3px;font-size:14px;overflow-wrap:anywhere}#matches a:hover{background:var(--accent-light)}#matches small,#search-status{color:var(--muted)}mark{background:var(--accent-light);color:inherit} .bottom{border-top:1px solid var(--line);padding:22px 0}.bottom .shell{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px}.mobile-toc{display:none}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1050px){.shell{width:calc(100% - 44px)}.layout{grid-template-columns:200px minmax(0,1fr);gap:21px}}
+@media(max-width:900px){.shell{width:calc(100% - 36px)}.layout{display:block;padding-top:21px}.sidebar{display:none}.mobile-toc{display:inline-flex}.hero-inner{padding:22px 0 29px}.part-body{padding-inline:20px}}
+@media(max-width:560px){:root{--header:56px}.shell{width:calc(100% - 28px)}.top button{padding:5px 10px}.hero-main{display:block;margin-top:18px}.hero h1{font-size:clamp(30px,7.5vw,44px)}.hero p{line-height:1.65}.hero-actions{margin-top:18px}.blueprint{margin-top:16px}.blueprint a{padding-inline:10px;font-size:14px}.part summary{padding:13px 13px}.part-body{padding-inline:12px}.topic h3{font-size:21px}.table-wrap table[data-columns="4"]{min-width:490px}th,td{padding:8px;line-height:1.55}.part p{line-height:1.85}}
+@media print{.top,.sidebar,.toolbar,.hero-actions,.blueprint,.bottom,.workflow,.calculator{display:none!important}.shell{width:100%}.layout,.hero-main{display:block}.part{break-before:page}.part:first-child{break-before:auto}.part::details-content{content-visibility:visible!important;display:block!important}.part-body{padding-inline:0}.part,.part summary{border:0;background:white!important}.table-wrap{overflow:visible}tr{break-inside:avoid}.hero h1{font-size:32px}}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="shell"><a class="brand" href="../../">杨浩 · 作品集</a><div class="top-actions"><button class="mobile-toc" id="show-toc" type="button">目录</button><button id="show-search" type="button">搜索全文</button></div></div><div class="progress" aria-hidden="true"></div></header>
+<section class="hero"><div class="shell hero-inner">
+<div class="crumb"><a href="../../#about">← 关于我</a></div>
+<div class="hero-main"><div><h1 data-line="0">AI 产品设计与工程化方法论 </h1><p data-line="2">五大知识层级 · 十二大知识体系 · 十八步产品工作流程</p>
+<div class="hero-actions"><a class="button primary" href="#part-1">阅读全文</a><a class="button" href="#part-7">查看十八步流程</a></div></div>
+<nav class="blueprint" aria-label="快速入口"><a href="#overview-levels"><b>05</b><span>知识层级</span></a><a href="#overview-topics"><b>12</b><span>知识体系</span></a><a href="#part-7"><b>18</b><span>工作步骤</span></a><a href="#part-8"><b>40</b><span>标准交付物</span></a></nav>
+</div></div></section>
+<main class="shell layout"><nav class="sidebar" aria-label="文章目录"><div class="side-title">文章目录</div><div id="toc-links"><div><a class="toc-link" href="#part-1">第一篇：AI 产品知识体系总纲</a><div class="children">
+<a class="toc-link" href="#overview-levels">1. 五大知识层级</a>
+<a class="toc-link" href="#overview-topics">2. 十二大知识体系</a>
+</div></div>
+<div><a class="toc-link" href="#part-2">第二篇：L1 基础与决策层</a><div class="children">
+<a class="toc-link" href="#topic-01">01. AI 基础认知</a>
+<a class="toc-link" href="#topic-02">02. 人机协作设计</a>
+<a class="toc-link" href="#topic-03">03. AI 平台与模型选型工程</a>
+</div></div>
+<div><a class="toc-link" href="#part-3">第三篇：L2 产品设计层</a><div class="children">
+<a class="toc-link" href="#topic-04">04. 提示词工程</a>
+<a class="toc-link" href="#topic-05">05. 上下文工程</a>
+<a class="toc-link" href="#topic-06">06. 智能体架构</a>
+<a class="toc-link" href="#topic-07">07. AI 能力扩展体系</a>
+</div></div>
+<div><a class="toc-link" href="#part-4">第四篇：L3 工程实现层</a><div class="children">
+<a class="toc-link" href="#topic-08">08. Harness Engineering</a>
+<a class="toc-link" href="#topic-09">09. AI 原生软件开发工程</a>
+</div></div>
+<div><a class="toc-link" href="#part-5">第五篇：L4 质量治理层</a><div class="children">
+<a class="toc-link" href="#topic-10">10. Evaluation Engineering</a>
+</div></div>
+<div><a class="toc-link" href="#part-6">第六篇：L5 交付与商业价值层</a><div class="children">
+<a class="toc-link" href="#topic-11">11. AI 解决方案与客户交付</a>
+<a class="toc-link" href="#topic-12">12. 企业 AI 推广与商业价值</a>
+</div></div>
+<div><a class="toc-link" href="#part-7">第七篇：完整的 AI 产品工作流程</a><div class="children">
+<a class="toc-link" href="#heading-1427">13. AI 产品十八步标准工作流程</a>
+</div></div>
+<div><a class="toc-link" href="#part-8">第八篇：AI 产品标准交付物体系</a><div class="children">
+<a class="toc-link" href="#heading-1485">14. AI 产品经理交付物清单</a>
+</div></div>
+<div><a class="toc-link" href="#part-9">第九篇：AI 产品成熟度模型</a><div class="children">
+<a class="toc-link" href="#heading-1535">15. AI 产品五级成熟度</a>
+</div></div>
+<div><a class="toc-link" href="#part-10">第十篇：AI 产品设计核心原则</a><div class="children">
+<a class="toc-link" href="#heading-1567">16. 十二条核心设计原则</a>
+</div></div>
+<div><a class="toc-link" href="#part-11">总结</a><div class="children">
+</div></div></div></nav>
+<article id="document" aria-label="方法论全文"><div class="toolbar"><button type="button" id="open-all">展开全部</button><button type="button" id="close-all">收起全部</button><button type="button" id="original-copy">复制原文</button></div><div id="copy-status" class="visually-hidden" aria-live="polite"></div>
+<p data-line="4" class="separator" aria-hidden="true">⸻</p>
+<details class="part" id="part-1" open><summary><h2 data-line="6">第一篇：AI 产品知识体系总纲</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="8" id=overview-levels>1. 五大知识层级</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="知识层级 / 核心解决的问题 / 知识体系"><table data-columns="3"><thead><tr data-line="10"><th scope="col">知识层级</th><th scope="col">核心解决的问题</th><th scope="col">知识体系</th></tr></thead><tbody><tr data-line="11"><td>L1 基础与决策层</td><td>为什么做、是否应该做</td><td>AI 基础认知、人机协作、平台与模型选型</td></tr><tr data-line="12"><td>L2 产品设计层</td><td>AI 产品应该如何设计</td><td>Prompt、Context、Agent、能力扩展</td></tr><tr data-line="13"><td>L3 工程实现层</td><td>AI 产品如何实现并可靠运行</td><td>Harness、AI 原生软件开发</td></tr><tr data-line="14"><td>L4 质量治理层</td><td>如何证明 AI 产品有效、可靠</td><td>Evaluation</td></tr><tr data-line="15"><td>L5 交付与商业价值层</td><td>如何交付、推广并创造价值</td><td>AI 解决方案交付、企业 AI 推广</td></tr></tbody></table></div>
+</section>
+<section class="topic"><h3 data-line="17" id=overview-topics>2. 十二大知识体系</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="编号 / 知识体系 / 英文名称 / 核心问题"><table data-columns="4"><thead><tr data-line="19"><th scope="col">编号</th><th scope="col">知识体系</th><th scope="col">英文名称</th><th scope="col">核心问题</th></tr></thead><tbody><tr data-line="20"><td>01</td><td>AI 基础认知</td><td>AI Foundations</td><td>AI 能不能做？</td></tr><tr data-line="21"><td>02</td><td>人机协作设计</td><td>Human-AI Collaboration</td><td>人与 AI 分别做什么？</td></tr><tr data-line="22"><td>03</td><td>平台与模型选型工程</td><td>AI Platform &amp; Model Engineering</td><td>使用什么平台和模型？</td></tr><tr data-line="23"><td>04</td><td>提示词工程</td><td>Prompt Engineering</td><td>按照什么要求做？</td></tr><tr data-line="24"><td>05</td><td>上下文工程</td><td>Context Engineering</td><td>依据什么信息做？</td></tr><tr data-line="25"><td>06</td><td>智能体架构</td><td>Agent Architecture</td><td>按照什么流程做？</td></tr><tr data-line="26"><td>07</td><td>AI 能力扩展体系</td><td>Tool Use / MCP / Skills</td><td>使用什么工具和技能做？</td></tr><tr data-line="27"><td>08</td><td>智能体运行工程</td><td>Harness Engineering</td><td>如何持续、可靠地做？</td></tr><tr data-line="28"><td>09</td><td>AI 原生软件开发工程</td><td>AI-native Software Engineering</td><td>如何实现产品？</td></tr><tr data-line="29"><td>10</td><td>AI 评估工程</td><td>Evaluation Engineering</td><td>做得怎么样？</td></tr><tr data-line="30"><td>11</td><td>AI 解决方案与客户交付</td><td>AI Solution Delivery</td><td>是否解决了真实业务问题？</td></tr><tr data-line="31"><td>12</td><td>企业 AI 推广与商业价值</td><td>Enterprise AI Adoption</td><td>如何持续扩大商业价值？</td></tr></tbody></table></div>
+<p data-line="33" class="">这十二个体系并非独立存在，而是共同组成 AI 产品的完整生命周期。</p>
+<p data-line="35" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-2" ><summary><h2 data-line="37">第二篇：L1 基础与决策层</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="39" id=topic-01>01. AI 基础认知</h3>
+<span id="basics" class="anchor-alias" aria-hidden="true"></span><h4 data-line="41" id="section-1-1" class="subhead">1.1 现代生成式 AI 是什么</h4>
+<p data-line="43" class="">现代生成式 AI 是通过训练学习数据中的规律、知识关联及其他模式，并根据输入信息生成相应内容的人工智能系统。</p>
+<p data-line="45" class="">大语言模型是现代生成式 AI 的重要组成部分，被称为大模型是因为包含十亿个参数，其基本工作机制是根据当前上下文预测后续 Token，逐步形成文本、代码、分析结果或工具调用指令。</p>
+<p data-line="47" class="">模型生成的内容并不天然等于真实事实。</p>
+<p data-line="49" class="">完整的 AI 应用通常包含：</p>
+<ul class="literal-list"><li data-line="51" >* 大语言模型：理解、生成、分析与推理。</li><li data-line="52" >* 上下文系统：提供任务所需要的信息。</li><li data-line="53" >* 工具系统：执行模型自身无法完成的操作。</li><li data-line="54" >* 业务规则：约束模型行为。</li><li data-line="55" >* 评估系统：验证任务执行质量。</li><li data-line="56" >* 运行环境：支持任务执行与状态管理。</li></ul>
+<h4 data-line="58" id="section-1-2" class="subhead">1.2 AI 的核心能力</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="能力 / 说明 / 应用场景"><table data-columns="3"><thead><tr data-line="60"><th scope="col">能力</th><th scope="col">说明</th><th scope="col">应用场景</th></tr></thead><tbody><tr data-line="61"><td>信息理解</td><td>理解自然语言及非结构化信息</td><td>合同、制度、用户需求</td></tr><tr data-line="62"><td>信息提取</td><td>提取指定字段与关键事实</td><td>发票、简历、业务单据</td></tr><tr data-line="63"><td>信息分类</td><td>根据标准识别信息类别</td><td>工单、风险、用户意图</td></tr><tr data-line="64"><td>信息生成</td><td>根据要求生成内容</td><td>报告、文案、代码</td></tr><tr data-line="65"><td>信息转换</td><td>改变信息语言、形式或结构</td><td>翻译、摘要、格式转换</td></tr><tr data-line="66"><td>分析推理</td><td>根据已有信息分析问题</td><td>异常分析、策略制定</td></tr><tr data-line="67"><td>任务规划</td><td>将目标拆解为执行步骤</td><td>项目计划、复杂任务</td></tr><tr data-line="68"><td>工具调用</td><td>通过运行环境使用外部能力</td><td>查询、计算、系统操作</td></tr><tr data-line="69"><td>多模态理解</td><td>处理文本以外的输入</td><td>图片、音频、文档</td></tr><tr data-line="70"><td>反馈优化</td><td>根据执行结果重新调整方案</td><td>策略迭代、错误修复</td></tr></tbody></table></div>
+<span id="limits" class="anchor-alias" aria-hidden="true"></span><h4 data-line="72" id="section-1-3" class="subhead">1.3 现代生成式 AI 的局限与产品处置</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="AI 局限 / 可能产生的问题 / 产品处置方式 / 对应技术"><table data-columns="4"><thead><tr data-line="74"><th scope="col">AI 局限</th><th scope="col">可能产生的问题</th><th scope="col">产品处置方式</th><th scope="col">对应技术</th></tr></thead><tbody><tr data-line="75"><td>知识时效限制</td><td>使用过期信息</td><td>获取最新数据</td><td>Search、API、RAG、MCP</td></tr><tr data-line="76"><td>知识覆盖不足</td><td>缺少专业行业知识</td><td>建立专业知识库</td><td>RAG、Skills</td></tr><tr data-line="77"><td>模型幻觉</td><td>生成不存在的事实</td><td>证据约束与事实核验</td><td>Grounding、Evals</td></tr><tr data-line="78"><td>计算不可靠</td><td>金额、公式计算错误</td><td>交由确定性程序</td><td>Code、Calculator</td></tr><tr data-line="79"><td>上下文容量有限</td><td>遗漏历史信息</td><td>筛选、压缩与检索</td><td>Context Engineering</td></tr><tr data-line="80"><td>缺少持久记忆</td><td>无法持续保存任务状态</td><td>外部记忆与持久化</td><td>Memory、Database</td></tr><tr data-line="81"><td>输出不确定</td><td>相同输入产生不同结果</td><td>结构化输出与重复测试</td><td>Schema、Evals</td></tr><tr data-line="82"><td>外部操作受限</td><td>无法直接执行业务</td><td>接入业务操作能力</td><td>Tool Use、API、MCP</td></tr><tr data-line="83"><td>长任务不稳定</td><td>中断、遗忘、重复执行</td><td>状态保存与任务恢复</td><td>Harness</td></tr><tr data-line="84"><td>自主判断存在风险</td><td>产生错误决策</td><td>权限控制与人工审核</td><td>Human-in-the-loop</td></tr><tr data-line="85"><td>容易受到恶意指令影响</td><td>越权、信息泄露</td><td>指令隔离与安全治理</td><td>Guardrails、Sandbox</td></tr><tr data-line="86"><td>缺少责任主体</td><td>错误决策责任不明确</td><td>建立责任与审批机制</td><td>Governance</td></tr></tbody></table></div>
+<p data-line="88" class="">需要注意：上述技术只能缓解对应局限，不能保证完全消除模型错误。</p>
+<h4 data-line="90" id="section-1-4" class="subhead">1.4 业务问题的定义方法</h4>
+<p data-line="92" class="">AI 产品设计首先需要定义业务问题，而不是首先选择 AI 技术。</p>
+<p data-line="94" class="">可以从三个维度分析问题：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="维度 / 分析内容"><table data-columns="2"><thead><tr data-line="96"><th scope="col">维度</th><th scope="col">分析内容</th></tr></thead><tbody><tr data-line="97"><td>数据</td><td>当前问题的发生频率、影响范围、成本与损失</td></tr><tr data-line="98"><td>历史</td><td>问题如何产生、如何演变、此前采用过什么方案</td></tr><tr data-line="99"><td>对比</td><td>不同人员、流程、系统及行业方案之间的差异</td></tr></tbody></table></div>
+<p data-line="101" class="">定义问题时需要明确：问题发生在哪里、影响哪些用户、为什么产生、造成什么损失，以及现有解决方案为什么不足。</p>
+<h4 data-line="103" id="section-1-5" class="subhead">1.5 AI 需求适用性评估</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="评估维度 / 参考权重"><table data-columns="2"><thead><tr data-line="105"><th scope="col">评估维度</th><th scope="col">参考权重</th></tr></thead><tbody><tr data-line="106"><td>非结构化信息处理需求</td><td>15%</td></tr><tr data-line="107"><td>业务规则难以完全穷举</td><td>15%</td></tr><tr data-line="108"><td>人工重复工作量</td><td>15%</td></tr><tr data-line="109"><td>结果可验证性</td><td>20%</td></tr><tr data-line="110"><td>数据准备程度</td><td>15%</td></tr><tr data-line="111"><td>错误风险可控性</td><td>10%</td></tr><tr data-line="112"><td>潜在商业价值</td><td>10%</td></tr></tbody></table></div>
+<p data-line="114" class="">每项按照1—5分进行评估。</p>
+<p data-line="116" class="formula">综合评分 = Σ（维度评分 ÷ 5 × 权重）× 100。</p>
+<p data-line="118" class="">参考判断标准：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="综合评分 / 建议方案"><table data-columns="2"><thead><tr data-line="120"><th scope="col">综合评分</th><th scope="col">建议方案</th></tr></thead><tbody><tr data-line="121"><td>80—100</td><td>优先探索 AI 解决方案</td></tr><tr data-line="122"><td>60—79</td><td>建议采用人机协作或混合方案</td></tr><tr data-line="123"><td>40—59</td><td>补充数据与实施条件后重新评估</td></tr><tr data-line="124"><td>低于40</td><td>优先考虑传统软件或人工处理</td></tr></tbody></table></div>
+<p data-line="126" class="">重大安全风险、法律限制和数据授权问题应作为独立否决条件，不能仅依赖加权评分。</p>
+<h4 data-line="128" id="section-1-6" class="subhead">1.6 AI 与传统软件的职责边界</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="业务特点 / 推荐实现方式"><table data-columns="2"><thead><tr data-line="130"><th scope="col">业务特点</th><th scope="col">推荐实现方式</th></tr></thead><tbody><tr data-line="131"><td>规则明确、计算确定</td><td>程序、规则引擎</td></tr><tr data-line="132"><td>大规模结构化数据处理</td><td>数据库、数据处理程序</td></tr><tr data-line="133"><td>非结构化信息理解</td><td>大语言模型</td></tr><tr data-line="134"><td>复杂业务分析与建议</td><td>大语言模型＋专业知识</td></tr><tr data-line="135"><td>高风险业务决策</td><td>人工＋规则＋AI 辅助</td></tr><tr data-line="136"><td>复杂动态任务执行</td><td>Agent＋工具＋运行环境</td></tr></tbody></table></div>
+<p data-line="138" class="callout">核心原则：不是所有需求都应该使用 AI，而是应该选择最适合解决问题的技术。</p>
+<p data-line="140" class="callout">标准产出物：业务问题定义、AI 适用性评估表、能力与局限矩阵、技术方案对比表。</p>
+<p data-line="142" class="separator" aria-hidden="true">⸻</p>
+</section>
+<section class="topic"><h3 data-line="144" id=topic-02>02. 人机协作设计</h3>
+<h4 data-line="146" id="section-2-1" class="subhead">2.1 人机协作的4D框架</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="能力 / 含义 / 产品设计重点"><table data-columns="3"><thead><tr data-line="148"><th scope="col">能力</th><th scope="col">含义</th><th scope="col">产品设计重点</th></tr></thead><tbody><tr data-line="149"><td>Delegation 委派</td><td>判断哪些任务适合交给 AI</td><td>任务分工、授权范围</td></tr><tr data-line="150"><td>Description 描述</td><td>清楚表达目标和执行要求</td><td>需求、Prompt、验收标准</td></tr><tr data-line="151"><td>Discernment 辨别</td><td>判断 AI 的结果和行为是否正确</td><td>评估、事实校验、人工审核</td></tr><tr data-line="152"><td>Diligence 尽责</td><td>对 AI 使用及结果承担责任</td><td>权限、安全、责任主体</td></tr></tbody></table></div>
+<p data-line="154" class="">Delegation：任务委派</p>
+<p data-line="156" class="">明确任务目标、复杂程度、AI 能力、风险及是否需要人工参与。</p>
+<p data-line="158" class="">Description：任务描述</p>
+<p data-line="160" class="">不仅描述需要什么结果，还需要描述业务背景、执行过程、约束条件和交付标准。</p>
+<p data-line="162" class="">Discernment：结果辨别</p>
+<p data-line="164" class="">从事实准确性、专业合理性、执行行为、业务价值等维度判断结果。</p>
+<p data-line="166" class="">Diligence：责任治理</p>
+<p data-line="168" class="">明确谁授权、谁审核、谁执行、谁对最终结果负责。</p>
+<span id="collaboration" class="anchor-alias" aria-hidden="true"></span><h4 data-line="170" id="section-2-2" class="subhead">2.2 人机协作的三种方式</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="模式 / 定义 / 示例"><table data-columns="3"><thead><tr data-line="172"><th scope="col">模式</th><th scope="col">定义</th><th scope="col">示例</th></tr></thead><tbody><tr data-line="173"><td>Automation 自动化</td><td>AI 执行被明确委派的任务</td><td>自动整理业务日报</td></tr><tr data-line="174"><td>Augmentation 增强</td><td>人与 AI 共同完成工作</td><td>共同分析经营异常</td></tr><tr data-line="175"><td>Agency 自主代理</td><td>AI 在授权范围内规划并执行</td><td>自动监控并处理低风险异常</td></tr></tbody></table></div>
+<p data-line="177" class="">三种方式可以同时存在于同一个业务系统中。</p>
+<h4 data-line="179" id="section-2-3" class="subhead">2.3 AI 自主程度设计</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="等级 / 人机协作方式 / AI 权限"><table data-columns="3"><thead><tr data-line="181"><th scope="col">等级</th><th scope="col">人机协作方式</th><th scope="col">AI 权限</th></tr></thead><tbody><tr data-line="182"><td>A0</td><td>人工独立完成</td><td>不参与</td></tr><tr data-line="183"><td>A1</td><td>AI 提供信息</td><td>只读</td></tr><tr data-line="184"><td>A2</td><td>AI 提供建议</td><td>分析与生成</td></tr><tr data-line="185"><td>A3</td><td>AI 制定方案，人工确认</td><td>待审批执行</td></tr><tr data-line="186"><td>A4</td><td>AI 在授权范围内自主处理</td><td>受限执行</td></tr><tr data-line="187"><td>A5</td><td>AI 持续执行复杂任务</td><td>动态规划、受控操作、异常升级</td></tr></tbody></table></div>
+<p data-line="189" class="">自主程度越高，对评估、安全、运行环境和授权机制的要求越高。</p>
+<p data-line="191" class="">自主程度并不等于产品成熟度，高风险场景长期保留人工决策可能是最合理的设计。</p>
+<h4 data-line="193" id="section-2-4" class="subhead">2.4 人机职责矩阵</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="工作内容 / 人的职责 / AI 的职责"><table data-columns="3"><thead><tr data-line="195"><th scope="col">工作内容</th><th scope="col">人的职责</th><th scope="col">AI 的职责</th></tr></thead><tbody><tr data-line="196"><td>业务目标</td><td>确定目标</td><td>提供参考</td></tr><tr data-line="197"><td>任务规划</td><td>制定约束</td><td>拆解任务</td></tr><tr data-line="198"><td>数据分析</td><td>监督质量</td><td>执行分析</td></tr><tr data-line="199"><td>方案制定</td><td>判断方向</td><td>生成方案</td></tr><tr data-line="200"><td>业务决策</td><td>承担责任</td><td>提供决策支持</td></tr><tr data-line="201"><td>任务执行</td><td>授权与监督</td><td>授权内执行</td></tr><tr data-line="202"><td>异常处理</td><td>重大异常决策</td><td>识别及初步处理</td></tr><tr data-line="203"><td>结果验收</td><td>最终确认</td><td>自动评估</td></tr></tbody></table></div>
+<h4 data-line="205" id="section-2-5" class="subhead">2.5 人工介入触发机制</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="触发条件 / 处理方式"><table data-columns="2"><thead><tr data-line="207"><th scope="col">触发条件</th><th scope="col">处理方式</th></tr></thead><tbody><tr data-line="208"><td>缺少关键业务信息</td><td>请求补充</td></tr><tr data-line="209"><td>超出权限范围</td><td>拦截</td></tr><tr data-line="210"><td>结果低于质量阈值</td><td>优化或人工审核</td></tr><tr data-line="211"><td>多个智能体结论冲突</td><td>补充证据或人工决策</td></tr><tr data-line="212"><td>命中重大风险规则</td><td>强制暂停</td></tr><tr data-line="213"><td>涉及重要资金操作</td><td>人工审批</td></tr><tr data-line="214"><td>涉及不可逆操作</td><td>二次确认</td></tr><tr data-line="215"><td>重复执行仍然失败</td><td>终止并升级</td></tr></tbody></table></div>
+<p data-line="217" class="">人工审核页面应包含任务目标、数据依据、建议方案、风险信息、预计影响、操作范围和审批结果。</p>
+<p data-line="219" class="callout">核心原则：AI 负责能够被有效委派的工作，人负责目标、授权、关键决策及最终责任。</p>
+<p data-line="221" class="callout">标准产出物：人机职责矩阵、自主程度定义、人工审批流程、权限规则表、异常升级机制。</p>
+<p data-line="223" class="separator" aria-hidden="true">⸻</p>
+</section>
+<section class="topic"><h3 data-line="225" id=topic-03>03. AI 平台与模型选型工程</h3>
+<h4 data-line="227" id="section-3-1" class="subhead">3.1 AI 应用设计的前置决策</h4>
+<p data-line="229" class="">在编写 Prompt 或设计 Agent 之前，需要明确四项决策。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="决策 / 核心问题"><table data-columns="2"><thead><tr data-line="231"><th scope="col">决策</th><th scope="col">核心问题</th></tr></thead><tbody><tr data-line="232"><td>Entry Point 应用入口</td><td>用户通过什么方式使用 AI？</td></tr><tr data-line="233"><td>Capability 能力</td><td>AI 需要具备哪些功能？</td></tr><tr data-line="234"><td>Model 模型</td><td>什么模型适合当前任务？</td></tr><tr data-line="235"><td>Context 上下文</td><td>模型需要获取哪些信息？</td></tr></tbody></table></div>
+<h4 data-line="237" id="section-3-2" class="subhead">3.2 AI 应用形态</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="应用形态 / 适用场景 / 建设复杂度"><table data-columns="3"><thead><tr data-line="239"><th scope="col">应用形态</th><th scope="col">适用场景</th><th scope="col">建设复杂度</th></tr></thead><tbody><tr data-line="240"><td>Chat</td><td>临时问答、信息分析</td><td>低</td></tr><tr data-line="241"><td>Workspace</td><td>持续性专业工作</td><td>较低</td></tr><tr data-line="242"><td>API Application</td><td>AI 能力嵌入现有产品</td><td>中</td></tr><tr data-line="243"><td>AI Workflow</td><td>标准化业务自动化</td><td>中</td></tr><tr data-line="244"><td>Custom Agent</td><td>动态任务规划与执行</td><td>较高</td></tr><tr data-line="245"><td>Managed Agent</td><td>使用托管智能体基础设施</td><td>视需求而定</td></tr><tr data-line="246"><td>Multi-Agent</td><td>多任务、多专业能力协作</td><td>高</td></tr></tbody></table></div>
+<p data-line="248" class="">应优先选择能够满足业务需求的最简单应用形态。</p>
+<h4 data-line="250" id="section-3-3" class="subhead">3.3 模型选型评估体系</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="评估维度 / 具体内容"><table data-columns="2"><thead><tr data-line="252"><th scope="col">评估维度</th><th scope="col">具体内容</th></tr></thead><tbody><tr data-line="253"><td>Intelligence</td><td>理解、分析、推理及规划能力</td></tr><tr data-line="254"><td>Accuracy</td><td>事实准确性与任务通过率</td></tr><tr data-line="255"><td>Latency</td><td>响应速度与任务执行耗时</td></tr><tr data-line="256"><td>Cost</td><td>输入、输出及缓存成本</td></tr><tr data-line="257"><td>Context Window</td><td>上下文容量与长文本理解</td></tr><tr data-line="258"><td>Tool Capability</td><td>工具选择与参数生成能力</td></tr><tr data-line="259"><td>Multimodal</td><td>图片、文档、音频等处理能力</td></tr><tr data-line="260"><td>Reliability</td><td>多次执行结果的稳定性</td></tr><tr data-line="261"><td>Rate Limit</td><td>并发请求与吞吐量限制</td></tr><tr data-line="262"><td>Security</td><td>数据安全、隐私及部署要求</td></tr><tr data-line="263"><td>Availability</td><td>服务可用性与故障恢复</td></tr><tr data-line="264"><td>Compatibility</td><td>API、SDK及工具生态兼容性</td></tr></tbody></table></div>
+<p data-line="266" class="">模型选型需要使用真实业务测试集进行对比，不能只依赖公开排行榜。</p>
+<h4 data-line="268" id="section-3-4" class="subhead">3.4 Model Routing 模型路由</h4>
+<p data-line="270" class="">根据任务复杂度、风险、时效及成本动态分配模型。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="任务类型 / 推荐能力"><table data-columns="2"><thead><tr data-line="272"><th scope="col">任务类型</th><th scope="col">推荐能力</th></tr></thead><tbody><tr data-line="273"><td>简单分类、意图识别</td><td>轻量模型</td></tr><tr data-line="274"><td>字段提取、格式转换</td><td>轻量模型或确定性程序</td></tr><tr data-line="275"><td>常规分析、内容生成</td><td>均衡模型</td></tr><tr data-line="276"><td>复杂业务分析</td><td>高能力模型</td></tr><tr data-line="277"><td>多步骤任务规划</td><td>高能力模型</td></tr><tr data-line="278"><td>金额及公式计算</td><td>确定性程序</td></tr><tr data-line="279"><td>高风险决策</td><td>模型＋规则＋人工</td></tr></tbody></table></div>
+<p data-line="281" class="">模型路由还应考虑失败后的模型升级、服务降级及替代模型。</p>
+<h4 data-line="283" id="section-3-5" class="subhead">3.5 Token 与成本管理</h4>
+<p data-line="285" class="">模型调用成本通常由输入、输出、缓存以及其他收费项组成。</p>
+<p data-line="287" class="">基础计算公式：</p>
+<ul class="literal-list"><li data-line="289" >* 输入成本 = 输入 Token 数 ÷ 1,000,000 × 输入单价。</li><li data-line="290" >* 输出成本 = 输出 Token 数 ÷ 1,000,000 × 输出单价。</li><li data-line="291" >* 任务总成本 = 模型费用＋工具费用＋计算资源费用＋人工审核费用。</li></ul>
+<p data-line="293" class="">更有业务价值的指标是：</p>
+<p data-line="295" class="formula">单位成功任务成本 = 总执行成本 ÷ 成功完成的任务数量。</p>
+<h4 data-line="297" id="section-3-6" class="subhead">3.6 成本优化方法</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="方法 / 作用"><table data-columns="2"><thead><tr data-line="299"><th scope="col">方法</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="300"><td>Prompt Caching</td><td>降低重复处理上下文的成本</td></tr><tr data-line="301"><td>Batch Processing</td><td>优化非实时批量任务</td></tr><tr data-line="302"><td>Model Routing</td><td>不同任务分配不同模型</td></tr><tr data-line="303"><td>Context Pruning</td><td>删除无关上下文</td></tr><tr data-line="304"><td>Output Control</td><td>控制不必要的输出</td></tr><tr data-line="305"><td>Deterministic Code</td><td>使用程序替代简单推理</td></tr><tr data-line="306"><td>Rate Limiting</td><td>控制并发与请求量</td></tr><tr data-line="307"><td>Budget Control</td><td>限制任务及账户成本</td></tr><tr data-line="308"><td>Failure Control</td><td>减少无效重试及重复执行</td></tr></tbody></table></div>
+<p data-line="310" class="callout">核心原则：模型选型追求的是质量、速度、稳定性和单位成功任务成本的综合最优。</p>
+<p data-line="312" class="callout">标准产出物：应用形态选型报告、模型评估矩阵、模型路由策略、成本测算模型、服务降级方案。</p>
+<p data-line="314" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-3" ><summary><h2 data-line="316">第三篇：L2 产品设计层</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="318" id=topic-04>04. 提示词工程</h3>
+<h4 data-line="320" id="section-4-1" class="subhead">4.1 Prompt Engineering 的定义</h4>
+<p data-line="322" class="">提示词工程是通过设计、测试、管理和优化任务指令，使模型能够更加准确地理解目标，并在业务约束下完成任务的过程。</p>
+<p data-line="324" class="">产品级 Prompt 应具备可配置、可复用、可测试、可追溯和可迭代的特点。</p>
+<h4 data-line="326" id="section-4-2" class="subhead">4.2 标准 Prompt 结构</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="模块 / 作用"><table data-columns="2"><thead><tr data-line="328"><th scope="col">模块</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="329"><td>Role</td><td>定义模型角色与职责</td></tr><tr data-line="330"><td>Objective</td><td>明确任务目标</td></tr><tr data-line="331"><td>Context</td><td>提供业务背景</td></tr><tr data-line="332"><td>Input</td><td>定义输入数据</td></tr><tr data-line="333"><td>Workflow</td><td>描述执行步骤</td></tr><tr data-line="334"><td>Rules</td><td>定义业务约束</td></tr><tr data-line="335"><td>Tools</td><td>说明允许使用的工具</td></tr><tr data-line="336"><td>Examples</td><td>提供参考示例</td></tr><tr data-line="337"><td>Output</td><td>规定输出结构</td></tr><tr data-line="338"><td>Evaluation</td><td>定义验收标准</td></tr><tr data-line="339"><td>Exception</td><td>定义异常处置方法</td></tr></tbody></table></div>
+<h4 data-line="341" id="section-4-3" class="subhead">4.3 常见提示词设计方法</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="方法 / 核心思想 / 适用场景"><table data-columns="3"><thead><tr data-line="343"><th scope="col">方法</th><th scope="col">核心思想</th><th scope="col">适用场景</th></tr></thead><tbody><tr data-line="344"><td>Zero-shot</td><td>直接提供任务指令</td><td>简单任务</td></tr><tr data-line="345"><td>Few-shot</td><td>提供多个标准示例</td><td>复杂分类与输出规范</td></tr><tr data-line="346"><td>Role Prompting</td><td>定义专业职责</td><td>行业分析</td></tr><tr data-line="347"><td>Task Decomposition</td><td>拆分复杂任务</td><td>多阶段执行</td></tr><tr data-line="348"><td>Prompt Chaining</td><td>串联多个提示词</td><td>标准化业务流程</td></tr><tr data-line="349"><td>Structured Prompt</td><td>结构化组织指令</td><td>复杂任务</td></tr><tr data-line="350"><td>Structured Output</td><td>定义输出字段及类型</td><td>系统集成</td></tr><tr data-line="351"><td>Grounding</td><td>根据指定证据生成结果</td><td>知识问答</td></tr><tr data-line="352"><td>Self-critique</td><td>检查并修改生成结果</td><td>报告与方案优化</td></tr><tr data-line="353"><td>Evaluator Feedback</td><td>根据独立评估反馈优化</td><td>高质量内容生成</td></tr></tbody></table></div>
+<p data-line="355" class="">模型自检不能替代独立的事实验证与确定性规则校验。</p>
+<h4 data-line="357" id="section-4-4" class="subhead">4.4 Prompt 与业务规则分离</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="规则类型 / 推荐实现方式"><table data-columns="2"><thead><tr data-line="359"><th scope="col">规则类型</th><th scope="col">推荐实现方式</th></tr></thead><tbody><tr data-line="360"><td>角色定义</td><td>Prompt</td></tr><tr data-line="361"><td>任务说明</td><td>Prompt</td></tr><tr data-line="362"><td>专业操作方法</td><td>Skills</td></tr><tr data-line="363"><td>金额限制</td><td>规则引擎</td></tr><tr data-line="364"><td>权限限制</td><td>权限系统</td></tr><tr data-line="365"><td>强制审批</td><td>工作流系统</td></tr><tr data-line="366"><td>输出格式</td><td>Schema</td></tr><tr data-line="367"><td>事实验证</td><td>检索与校验工具</td></tr><tr data-line="368"><td>执行限制</td><td>Harness</td></tr></tbody></table></div>
+<p data-line="370" class="">不能仅通过 Prompt 实现必须严格遵守的强制规则。</p>
+<h4 data-line="372" id="section-4-5" class="subhead">4.5 Prompt 生命周期</h4>
+<p data-line="374" class="sequence">业务需求 → Prompt 设计 → 测试集验证 → 失败分析 → Prompt 优化 → 版本发布 → 线上监控 → 回归测试。</p>
+<p data-line="376" class="">Prompt 应与代码和业务规则一样进行版本管理。</p>
+<h4 data-line="378" id="section-4-6" class="subhead">4.6 Prompt 配置库</h4>
+<p data-line="380" class="">建议包含以下字段：</p>
+<p data-line="382" class="">Prompt 编号、名称、业务场景、所属 Agent、模板内容、输入变量、输出结构、关联工具、业务规则、测试集、评估结果、版本号、发布状态、修改人、修改时间及变更记录。</p>
+<h4 data-line="384" id="section-4-7" class="subhead">4.7 标准任务模板</h4>
+<p data-line="386" class="">Role： 你负责执行指定业务任务。</p>
+<p data-line="388" class="">Objective： 根据用户需求和授权范围完成任务。</p>
+<p data-line="390" class="">Input： 业务数据、任务目标、相关规则、授权范围。</p>
+<p data-line="392" class="">Workflow：</p>
+<ul class="literal-list"><li data-line="394" >1. 检查输入信息是否完整。</li><li data-line="395" >2. 获取需要的业务数据。</li><li data-line="396" >3. 根据规则分析问题。</li><li data-line="397" >4. 调用适当的工具。</li><li data-line="398" >5. 校验执行结果。</li><li data-line="399" >6. 输出结果和依据。</li></ul>
+<p data-line="401" class="">Rules： 不得编造数据，不得越权，不得绕过审核，不确定时明确说明。</p>
+<p data-line="403" class="">Output： 任务结果、数据来源、风险等级、异常说明、后续建议。</p>
+<p data-line="405" class="">Evaluation： 结果准确、数据可追溯、符合规则、输出完整。</p>
+<p data-line="407" class="callout">核心原则：Prompt 应成为可以持续管理的业务配置资产，而不是一次性的自然语言指令。</p>
+<p data-line="409" class="callout">标准产出物：Prompt 模板库、输入输出规范、版本记录、Prompt 评估报告。</p>
+<p data-line="411" class="separator" aria-hidden="true">⸻</p>
+</section>
+<section class="topic"><h3 data-line="413" id=topic-05>05. 上下文工程</h3>
+<h4 data-line="415" id="section-5-1" class="subhead">5.1 Context Engineering 的定义</h4>
+<p data-line="417" class="">上下文工程是对模型执行任务时所需要的信息进行获取、筛选、组织、压缩、更新和管理的过程。</p>
+<p data-line="419" class="">Prompt 工程关注如何表达任务要求，上下文工程关注模型依据什么信息处理任务。</p>
+<h4 data-line="421" id="section-5-2" class="subhead">5.2 上下文组成</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="上下文类型 / 主要内容"><table data-columns="2"><thead><tr data-line="423"><th scope="col">上下文类型</th><th scope="col">主要内容</th></tr></thead><tbody><tr data-line="424"><td>System Context</td><td>系统级指令、权限、规则</td></tr><tr data-line="425"><td>User Context</td><td>用户目标、偏好、背景</td></tr><tr data-line="426"><td>Business Context</td><td>业务规则、专业知识、SOP</td></tr><tr data-line="427"><td>Real-time Context</td><td>API、数据库、实时信息</td></tr><tr data-line="428"><td>Historical Context</td><td>历史记录及历史决策</td></tr><tr data-line="429"><td>Memory Context</td><td>长期有效的记忆</td></tr><tr data-line="430"><td>Task Context</td><td>当前任务目标、状态、进度</td></tr><tr data-line="431"><td>Agent Context</td><td>智能体职责、专属规则</td></tr><tr data-line="432"><td>Tool Context</td><td>工具定义、调用方法</td></tr><tr data-line="433"><td>Environment Context</td><td>当前运行环境及资源状态</td></tr></tbody></table></div>
+<h4 data-line="435" id="section-5-3" class="subhead">5.3 Context、Memory、RAG、MCP 的区别</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="技术 / 核心作用"><table data-columns="2"><thead><tr data-line="437"><th scope="col">技术</th><th scope="col">核心作用</th></tr></thead><tbody><tr data-line="438"><td>Context</td><td>当前推理所使用的信息</td></tr><tr data-line="439"><td>Memory</td><td>跨任务、跨会话保存信息</td></tr><tr data-line="440"><td>RAG</td><td>检索相关知识供模型使用</td></tr><tr data-line="441"><td>MCP</td><td>标准化连接外部资源和工具</td></tr><tr data-line="442"><td>Prompt</td><td>定义任务处理要求</td></tr><tr data-line="443"><td>Database</td><td>持久化存储业务事实及状态</td></tr></tbody></table></div>
+<p data-line="445" class="">这些能力共同构成 AI 的信息体系，但不能相互完全替代。</p>
+<h4 data-line="447" id="section-5-4" class="subhead">5.4 RAG 检索增强生成</h4>
+<p data-line="449" class="">RAG 的典型流程：</p>
+<p data-line="451" class="sequence">原始知识 → 文档解析 → 内容切分 → 元数据标注 → 建立索引 → 用户任务 → 相关知识检索 → 重排序 → 上下文构建 → 模型生成 → 证据校验。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="关键环节 / 设计重点"><table data-columns="2"><thead><tr data-line="453"><th scope="col">关键环节</th><th scope="col">设计重点</th></tr></thead><tbody><tr data-line="454"><td>Document Parsing</td><td>文档结构与内容解析</td></tr><tr data-line="455"><td>Chunking</td><td>文档切分方式与粒度</td></tr><tr data-line="456"><td>Metadata</td><td>时间、来源、版本、权限</td></tr><tr data-line="457"><td>Embedding</td><td>语义向量表示</td></tr><tr data-line="458"><td>Index</td><td>建立检索索引</td></tr><tr data-line="459"><td>Retrieval</td><td>召回相关知识</td></tr><tr data-line="460"><td>Reranking</td><td>对检索结果进行重排序</td></tr><tr data-line="461"><td>Contextual Retrieval</td><td>为片段补充必要背景</td></tr><tr data-line="462"><td>Generation</td><td>依据检索结果生成内容</td></tr><tr data-line="463"><td>Verification</td><td>核查答案与引用依据</td></tr></tbody></table></div>
+<h4 data-line="465" id="section-5-5" class="subhead">5.5 知识库质量治理</h4>
+<p data-line="467" class="">知识库并不是导入文档越多越好。</p>
+<p data-line="469" class="">应重点管理知识来源、真实性、完整性、时效性、适用范围、版本冲突、访问权限和更新周期。</p>
+<p data-line="471" class="">当不同来源的信息发生冲突时，需要建立来源优先级、适用范围判断和人工确认机制。</p>
+<h4 data-line="473" id="section-5-6" class="subhead">5.6 Memory 记忆管理</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="记忆类型 / 内容"><table data-columns="2"><thead><tr data-line="475"><th scope="col">记忆类型</th><th scope="col">内容</th></tr></thead><tbody><tr data-line="476"><td>Working Memory</td><td>当前任务临时信息</td></tr><tr data-line="477"><td>Semantic Memory</td><td>长期事实与知识</td></tr><tr data-line="478"><td>Episodic Memory</td><td>历史事件与执行经历</td></tr><tr data-line="479"><td>Procedural Memory</td><td>可复用的操作方法</td></tr></tbody></table></div>
+<p data-line="481" class="">记忆管理生命周期：</p>
+<p data-line="483" class="sequence">信息识别 → 价值判断 → 提取 → 存储 → 检索 → 更新 → 过期处理或删除。</p>
+<p data-line="485" class="">模型自身的上下文窗口不等同于持久化记忆。</p>
+<h4 data-line="487" id="section-5-7" class="subhead">5.7 长任务上下文管理</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="方法 / 作用"><table data-columns="2"><thead><tr data-line="489"><th scope="col">方法</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="490"><td>Compaction</td><td>压缩历史信息</td></tr><tr data-line="491"><td>Structured Notes</td><td>保存结构化任务笔记</td></tr><tr data-line="492"><td>Just-in-time Retrieval</td><td>在需要时检索信息</td></tr><tr data-line="493"><td>Subagents</td><td>隔离不同任务上下文</td></tr><tr data-line="494"><td>Context Pruning</td><td>删除低价值信息</td></tr><tr data-line="495"><td>Context Isolation</td><td>防止任务和权限污染</td></tr><tr data-line="496"><td>Checkpoint</td><td>保存任务执行状态</td></tr><tr data-line="497"><td>Context Priority</td><td>按任务相关性分配上下文</td></tr></tbody></table></div>
+<h4 data-line="499" id="section-5-8" class="subhead">5.8 上下文质量评估</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="评估指标 / 含义"><table data-columns="2"><thead><tr data-line="501"><th scope="col">评估指标</th><th scope="col">含义</th></tr></thead><tbody><tr data-line="502"><td>Recall</td><td>是否检索到必要信息</td></tr><tr data-line="503"><td>Precision</td><td>检索信息是否相关</td></tr><tr data-line="504"><td>Freshness</td><td>信息是否及时</td></tr><tr data-line="505"><td>Completeness</td><td>是否缺少关键事实</td></tr><tr data-line="506"><td>Consistency</td><td>不同信息是否冲突</td></tr><tr data-line="507"><td>Groundedness</td><td>输出是否有证据支持</td></tr><tr data-line="508"><td>Token Efficiency</td><td>上下文使用是否高效</td></tr></tbody></table></div>
+<p data-line="510" class="callout">核心原则：不是给模型越多信息越好，而是提供当前任务需要的、准确、有效且具有合法访问权限的信息。</p>
+<p data-line="512" class="callout">标准产出物：上下文架构图、上下文分类表、知识库结构、检索策略、记忆管理规则、数据来源优先级。</p>
+<p data-line="514" class="separator" aria-hidden="true">⸻</p>
+</section>
+<section class="topic"><span id="architecture" class="anchor-alias" aria-hidden="true"></span><h3 data-line="516" id=topic-06>06. 智能体架构</h3>
+<h4 data-line="518" id="section-6-1" class="subhead">6.1 从 LLM 到 Agent</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="系统形态 / 特征"><table data-columns="2"><thead><tr data-line="520"><th scope="col">系统形态</th><th scope="col">特征</th></tr></thead><tbody><tr data-line="521"><td>LLM</td><td>根据输入生成输出</td></tr><tr data-line="522"><td>AI Assistant</td><td>提供交互与任务辅助</td></tr><tr data-line="523"><td>AI Workflow</td><td>按预设工作流程执行</td></tr><tr data-line="524"><td>AI Agent</td><td>动态规划、使用工具并根据反馈调整</td></tr><tr data-line="525"><td>Multi-Agent System</td><td>多个智能体协作完成复杂任务</td></tr></tbody></table></div>
+<p data-line="527" class="">Workflow 主要由预定义流程控制，Agent 则允许模型动态决定下一步行动。</p>
+<p data-line="529" class="">二者可以在同一个系统中组合使用。</p>
+<h4 data-line="531" id="section-6-2" class="subhead">6.2 Agent 的组成</h4>
+<p data-line="533" class="">一个完整的 Agent 通常包含：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="组成模块 / 作用"><table data-columns="2"><thead><tr data-line="535"><th scope="col">组成模块</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="536"><td>Model</td><td>理解、推理和规划</td></tr><tr data-line="537"><td>Objective</td><td>定义目标</td></tr><tr data-line="538"><td>Prompt</td><td>定义任务要求</td></tr><tr data-line="539"><td>Context</td><td>提供相关信息</td></tr><tr data-line="540"><td>Memory</td><td>保存历史经验</td></tr><tr data-line="541"><td>Planner</td><td>拆解和规划任务</td></tr><tr data-line="542"><td>Tools</td><td>执行外部操作</td></tr><tr data-line="543"><td>Skills</td><td>提供专业方法</td></tr><tr data-line="544"><td>Evaluator</td><td>评估结果</td></tr><tr data-line="545"><td>State</td><td>记录任务状态</td></tr><tr data-line="546"><td>Permission</td><td>控制执行权限</td></tr><tr data-line="547"><td>Runtime</td><td>提供执行环境</td></tr></tbody></table></div>
+<h4 data-line="549" id="section-6-3" class="subhead">6.3 Agent 工作循环</h4>
+<p data-line="551" class="sequence">Observe 感知 → Plan 规划 → Act 行动 → Feedback 反馈 → Evaluate 评估。</p>
+<p data-line="553" class="">评估通过则完成任务；评估不通过，则重新规划、优化执行或升级人工处理。</p>
+<p data-line="555" class="">循环应具备明确的任务终止条件、时间限制、成本限制及最大执行次数。</p>
+<h4 data-line="557" id="section-6-4" class="subhead">6.4 五种核心工作流架构</h4>
+<h4 data-line="559" class="minor">① Prompt Chaining：提示词链</h4>
+<p data-line="561" class="sequence">输入 → 模型1 → 结果校验 → 模型2 → 输出。</p>
+<p data-line="563" class="">适用于任务可以明确拆分，前一步输出是后一步输入的场景。</p>
+<p data-line="565" class="">优势：可控、易测试、易排查。</p>
+<p data-line="567" class="">局限：灵活性较低，前序错误可能向后传递。</p>
+<h4 data-line="569" class="minor">② Routing：路由分发</h4>
+<p data-line="571" class="sequence">用户任务 → 意图识别 → 路由判断 → 对应专业模块。</p>
+<p data-line="573" class="">适用于任务类型差异明显，需要根据不同业务类型分配处理能力的场景。</p>
+<p data-line="575" class="">优势：专业化、成本可控。</p>
+<p data-line="577" class="">局限：错误路由可能导致整个任务失败。</p>
+<h4 data-line="579" class="minor">③ Parallelization：并行执行</h4>
+<p data-line="581" class="sequence">输入 → 多个独立分析模块并行处理 → 汇总结果。</p>
+<p data-line="583" class="">主要分为任务分段并行和多视角分析或投票。</p>
+<p data-line="585" class="">优势：提高效率、覆盖多个分析角度。</p>
+<p data-line="587" class="">局限：增加资源成本及结果合并难度。</p>
+<h4 data-line="589" class="minor">④ Orchestrator-Workers：编排与执行</h4>
+<p data-line="591" class="sequence">主智能体 → 动态任务拆解 → 子智能体执行 → 结果汇总。</p>
+<p data-line="593" class="">适用于任务结构难以提前穷举、需要动态分工的复杂业务。</p>
+<p data-line="595" class="">优势：灵活、扩展性强。</p>
+<p data-line="597" class="">局限：协调成本高、容易出现重复工作。</p>
+<h4 data-line="599" class="minor">⑤ Evaluator-Optimizer：评估与优化</h4>
+<p data-line="601" class="sequence">生成模块 → 评估模块 → 不通过则返回优化 → 通过后输出。</p>
+<p data-line="603" class="">适用于存在明确质量标准，且可以通过多次迭代提升质量的场景。</p>
+<p data-line="605" class="">优势：持续改善输出质量。</p>
+<p data-line="607" class="">局限：增加时间与成本，评估器本身也可能出错。</p>
+<h4 data-line="609" id="section-6-5" class="subhead">6.5 架构选型原则</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="任务特点 / 推荐架构"><table data-columns="2"><thead><tr data-line="611"><th scope="col">任务特点</th><th scope="col">推荐架构</th></tr></thead><tbody><tr data-line="612"><td>简单单次任务</td><td>单模型调用</td></tr><tr data-line="613"><td>固定多步骤任务</td><td>Prompt Chaining</td></tr><tr data-line="614"><td>多种业务分类</td><td>Routing</td></tr><tr data-line="615"><td>多个独立分析任务</td><td>Parallelization</td></tr><tr data-line="616"><td>动态复杂任务</td><td>Orchestrator-Workers</td></tr><tr data-line="617"><td>需要反复提升质量</td><td>Evaluator-Optimizer</td></tr><tr data-line="618"><td>高风险动态任务</td><td>Agent＋规则＋人工审核</td></tr></tbody></table></div>
+<h4 data-line="620" id="section-6-6" class="subhead">6.6 多智能体协作模式</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="模式 / 特点"><table data-columns="2"><thead><tr data-line="622"><th scope="col">模式</th><th scope="col">特点</th></tr></thead><tbody><tr data-line="623"><td>Supervisor</td><td>主智能体统一管理子智能体</td></tr><tr data-line="624"><td>Hierarchical</td><td>多层级任务管理</td></tr><tr data-line="625"><td>Peer-to-peer</td><td>智能体之间直接协作</td></tr><tr data-line="626"><td>Debate</td><td>多个智能体提出不同观点并验证</td></tr><tr data-line="627"><td>Shared Workspace</td><td>通过共享工作空间交换任务信息</td></tr><tr data-line="628"><td>Pipeline</td><td>智能体按照固定顺序协作</td></tr></tbody></table></div>
+<p data-line="630" class="">多智能体设计需要处理任务依赖、上下文隔离、通信协议、结果冲突、重复执行、权限及成本分配。</p>
+<h4 data-line="632" id="section-6-7" class="subhead">6.7 Agent 标准定义表</h4>
+<p data-line="634" class="">每一个智能体应该明确以下内容：</p>
+<p data-line="636" class="">名称、职责、业务目标、输入、输出、模型要求、Prompt、上下文、记忆、工具、Skills、任务流程、权限、依赖关系、评估指标、异常升级方式、终止条件、资源预算及版本。</p>
+<h4 data-line="638" id="section-6-8" class="subhead">6.8 Agent 间任务交接</h4>
+<p data-line="640" class="">建议统一任务交接结构：</p>
+<p data-line="642" class="">Task ID、Parent Task ID、任务目标、输入数据、执行约束、允许工具、期望输出、验收标准、执行状态、错误信息、证据来源。</p>
+<h4 data-line="644" id="section-6-9" class="subhead">6.9 通用企业业务 Agent 示例</h4>
+<p data-line="646" class="">企业业务需求进入 Supervisor Agent 后，由其判断任务复杂度并分发给数据分析、专业知识、策略规划、业务执行等智能体。</p>
+<p data-line="648" class="">各智能体提交结构化结果后，系统通过规则校验和质量评估，必要时进入人工审核，随后在授权范围内执行，并将执行结果写入任务状态及审计记录。</p>
+<p data-line="650" class="callout">核心原则：优先选择最简单且有效的架构。增加 Agent 数量不等于增加系统智能。</p>
+<p data-line="652" class="callout">标准产出物：Agent 架构图、职责定义表、任务编排流程、通信规范、Agent 权限矩阵、异常处理方案。</p>
+<p data-line="654" class="separator" aria-hidden="true">⸻</p>
+</section>
+<section class="topic"><h3 data-line="656" id=topic-07>07. AI 能力扩展体系</h3>
+<h4 data-line="658" id="section-7-1" class="subhead">7.1 Tool Use 工具调用</h4>
+<p data-line="660" class="">工具调用是模型通过结构化参数请求外部运行环境执行指定操作，并接收执行结果的机制。</p>
+<p data-line="662" class="">执行流程：</p>
+<p data-line="664" class="sequence">用户目标 → 模型判断 → 选择工具 → 生成参数 → 参数与权限校验 → 工具执行 → 返回结果 → 模型继续处理。</p>
+<h4 data-line="666" id="section-7-2" class="subhead">7.2 工具设计规范</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="字段 / 作用"><table data-columns="2"><thead><tr data-line="668"><th scope="col">字段</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="669"><td>Tool Name</td><td>工具唯一名称</td></tr><tr data-line="670"><td>Description</td><td>工具功能与适用条件</td></tr><tr data-line="671"><td>Input Schema</td><td>输入参数及类型</td></tr><tr data-line="672"><td>Output Schema</td><td>返回结果结构</td></tr><tr data-line="673"><td>Permission</td><td>使用权限</td></tr><tr data-line="674"><td>Side Effects</td><td>是否修改外部状态</td></tr><tr data-line="675"><td>Timeout</td><td>超时限制</td></tr><tr data-line="676"><td>Error Handling</td><td>异常处理</td></tr><tr data-line="677"><td>Retry Policy</td><td>重试机制</td></tr><tr data-line="678"><td>Idempotency</td><td>防止重复执行</td></tr><tr data-line="679"><td>Rate Limit</td><td>调用频率限制</td></tr><tr data-line="680"><td>Audit</td><td>审计记录要求</td></tr></tbody></table></div>
+<h4 data-line="682" id="section-7-3" class="subhead">7.3 工具分类</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="类型 / 示例"><table data-columns="2"><thead><tr data-line="684"><th scope="col">类型</th><th scope="col">示例</th></tr></thead><tbody><tr data-line="685"><td>信息获取工具</td><td>搜索、文档读取</td></tr><tr data-line="686"><td>数据查询工具</td><td>数据库查询、业务 API</td></tr><tr data-line="687"><td>计算工具</td><td>金额、统计、公式计算</td></tr><tr data-line="688"><td>文件工具</td><td>文件创建、编辑、转换</td></tr><tr data-line="689"><td>业务执行工具</td><td>创建订单、提交业务申请</td></tr><tr data-line="690"><td>通信工具</td><td>消息、邮件</td></tr><tr data-line="691"><td>验证工具</td><td>规则、数据、格式校验</td></tr><tr data-line="692"><td>系统管理工具</td><td>任务调度、状态更新</td></tr></tbody></table></div>
+<p data-line="694" class="">读操作与写操作需要采用不同的权限策略，高风险写操作必须单独授权。</p>
+<h4 data-line="696" id="section-7-4" class="subhead">7.4 MCP 模型上下文协议</h4>
+<p data-line="698" class="">MCP 是用于标准化连接 AI 应用与外部资源和工具的协议。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="组成 / 职责"><table data-columns="2"><thead><tr data-line="700"><th scope="col">组成</th><th scope="col">职责</th></tr></thead><tbody><tr data-line="701"><td>Host</td><td>AI 应用宿主</td></tr><tr data-line="702"><td>Client</td><td>与服务端建立连接</td></tr><tr data-line="703"><td>Server</td><td>提供外部能力</td></tr><tr data-line="704"><td>Tools</td><td>可调用操作</td></tr><tr data-line="705"><td>Resources</td><td>可获取的资源</td></tr><tr data-line="706"><td>Prompts</td><td>可复用交互模板</td></tr></tbody></table></div>
+<p data-line="708" class="">连接架构：</p>
+<p data-line="710" class="sequence">AI Host → MCP Client → MCP Server → 外部应用、API、数据库及业务系统。</p>
+<p data-line="712" class="">MCP 解决连接标准化问题，并不自动提供系统权限，也不能替代底层业务接口。</p>
+<h4 data-line="714" id="section-7-5" class="subhead">7.5 Agent Skills 技能体系</h4>
+<p data-line="716" class="">Skills 是将专业知识、操作方法、执行指令及必要资源封装为可复用技能的方式。</p>
+<p data-line="718" class="">典型结构：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="文件或目录 / 内容"><table data-columns="2"><thead><tr data-line="720"><th scope="col">文件或目录</th><th scope="col">内容</th></tr></thead><tbody><tr data-line="721"><td>SKILL.md</td><td>技能说明、触发条件及执行指令</td></tr><tr data-line="722"><td>references</td><td>行业知识、专业资料</td></tr><tr data-line="723"><td>scripts</td><td>确定性计算与执行程序</td></tr><tr data-line="724"><td>assets</td><td>文件模板与资源</td></tr></tbody></table></div>
+<h4 data-line="726" id="section-7-6" class="subhead">7.6 Skills 渐进式加载</h4>
+<p data-line="728" class="">第一层：技能名称及简要描述。</p>
+<p data-line="730" class="">第二层：任务命中后加载详细执行指令。</p>
+<p data-line="732" class="">第三层：根据具体需要加载参考资料、模板及脚本。</p>
+<p data-line="734" class="">这样可以降低无关上下文消耗，并提高专业任务处理效率。</p>
+<h4 data-line="736" id="section-7-7" class="subhead">7.7 Skills 管理体系</h4>
+<p data-line="738" class="">技能管理库建议包含：技能编号、名称、适用业务、触发条件、输入、输出、执行流程、关联工具、参考资料、权限要求、评估标准、版本及维护责任人。</p>
+<h4 data-line="740" id="section-7-8" class="subhead">7.8 各能力组件之间的关系</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="组件 / 解决的问题"><table data-columns="2"><thead><tr data-line="742"><th scope="col">组件</th><th scope="col">解决的问题</th></tr></thead><tbody><tr data-line="743"><td>Prompt</td><td>按照什么要求做</td></tr><tr data-line="744"><td>Context</td><td>依据什么信息做</td></tr><tr data-line="745"><td>Memory</td><td>需要记住什么</td></tr><tr data-line="746"><td>Tool</td><td>可以执行什么操作</td></tr><tr data-line="747"><td>API</td><td>外部系统提供什么接口</td></tr><tr data-line="748"><td>MCP</td><td>如何标准化连接外部能力</td></tr><tr data-line="749"><td>Skill</td><td>专业任务应该如何完成</td></tr><tr data-line="750"><td>Agent</td><td>如何规划及综合执行</td></tr><tr data-line="751"><td>Harness</td><td>如何控制整个执行过程</td></tr><tr data-line="752"><td>Evaluation</td><td>如何验证执行质量</td></tr></tbody></table></div>
+<p data-line="754" class="callout">核心原则：Tool 封装操作，Skill 封装方法，MCP 标准化连接，Agent 负责任务规划与综合执行。</p>
+<p data-line="756" class="callout">标准产出物：工具能力清单、工具输入输出规范、MCP 接入清单、Skills 技能库、工具权限规则。</p>
+<p data-line="758" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-4" ><summary><h2 data-line="760">第四篇：L3 工程实现层</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="762" id=topic-08>08. Harness Engineering</h3>
+<h4 data-line="764" id="section-8-1" class="subhead">8.1 Harness 工程的定义</h4>
+<p data-line="766" class="">Harness Engineering 是围绕模型构建的执行、管理、监督、验证和反馈体系，使模型能够在真实环境中可靠地完成任务。</p>
+<p data-line="768" class="">如果模型是大脑，那么 Harness 就是支撑模型工作的一整套运行系统。</p>
+<p data-line="770" class="">它通常包含或协调上下文管理、任务调度、工具执行、权限、状态及评估能力。</p>
+<h4 data-line="772" id="section-8-2" class="subhead">8.2 Harness 核心架构</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="模块 / 核心职责"><table data-columns="2"><thead><tr data-line="774"><th scope="col">模块</th><th scope="col">核心职责</th></tr></thead><tbody><tr data-line="775"><td>Task Management</td><td>任务创建、拆解、依赖管理</td></tr><tr data-line="776"><td>Scheduling</td><td>任务调度、优先级、并发</td></tr><tr data-line="777"><td>State Management</td><td>任务状态、进度、检查点</td></tr><tr data-line="778"><td>Context Management</td><td>上下文加载、压缩、交接</td></tr><tr data-line="779"><td>Tool Runtime</td><td>工具调用、执行与隔离</td></tr><tr data-line="780"><td>Permission Control</td><td>授权、权限与审批</td></tr><tr data-line="781"><td>Error Handling</td><td>重试、降级、补偿</td></tr><tr data-line="782"><td>Observability</td><td>日志、链路、成本监控</td></tr><tr data-line="783"><td>Evaluation</td><td>过程检查与结果验收</td></tr><tr data-line="784"><td>Resource Management</td><td>时间、Token、资源预算</td></tr><tr data-line="785"><td>Security</td><td>安全边界与敏感数据保护</td></tr><tr data-line="786"><td>Persistence</td><td>任务状态与业务数据持久化</td></tr></tbody></table></div>
+<h4 data-line="788" id="section-8-3" class="subhead">8.3 任务管理</h4>
+<p data-line="790" class="">任务定义应包含任务编号、目标、业务类型、优先级、依赖关系、执行人或 Agent、预计产出、执行期限、当前状态、验收标准、权限范围及资源预算。</p>
+<p data-line="792" class="">任务拆分应满足可执行、可验证、可恢复和依赖明确等要求。</p>
+<h4 data-line="794" id="section-8-4" class="subhead">8.4 任务状态机</h4>
+<p data-line="796" class="">典型任务状态：</p>
+<p data-line="798" class="sequence">待执行 → 规划中 → 执行中 → 评估中 → 待人工审核 → 已完成。</p>
+<p data-line="800" class="">其他状态包括：已暂停、等待资源、等待授权、执行失败、评估失败、审核退回、已取消和已终止。</p>
+<p data-line="802" class="">每个状态必须明确进入条件、允许操作、下一状态、超时机制和责任主体。</p>
+<h4 data-line="804" id="section-8-5" class="subhead">8.5 长任务执行与跨会话恢复</h4>
+<p data-line="806" class="">复杂任务不能只依赖模型上下文维持状态。</p>
+<p data-line="808" class="">需要将以下内容保存到持久化存储中：</p>
+<ul class="literal-list"><li data-line="810" >* 任务目标与验收标准。</li><li data-line="811" >* 已确认的业务规则。</li><li data-line="812" >* 已完成与待完成事项。</li><li data-line="813" >* 执行文件及业务数据。</li><li data-line="814" >* 执行日志和异常记录。</li><li data-line="815" >* 审批状态及下一步行动。</li><li data-line="816" >* 模型与工具版本。</li></ul>
+<p data-line="818" class="">执行机制：</p>
+<p data-line="820" class="sequence">读取任务状态 → 选择待执行任务 → 加载必要上下文 → 执行 → 测试 → 保存检查点 → 更新状态 → 进入下一任务。</p>
+<p data-line="822" class="">持续执行还需要真实可用的调度器、运行环境及有效授权。</p>
+<h4 data-line="824" id="section-8-6" class="subhead">8.6 异常处理机制</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="异常类型 / 处置方式"><table data-columns="2"><thead><tr data-line="826"><th scope="col">异常类型</th><th scope="col">处置方式</th></tr></thead><tbody><tr data-line="827"><td>API 超时</td><td>有限次数重试</td></tr><tr data-line="828"><td>API 限流</td><td>延迟调度与退避</td></tr><tr data-line="829"><td>模型输出错误</td><td>修正或重新生成</td></tr><tr data-line="830"><td>上下文超限</td><td>压缩并保存状态</td></tr><tr data-line="831"><td>工具执行失败</td><td>判断失败原因</td></tr><tr data-line="832"><td>外部权限失效</td><td>请求重新授权</td></tr><tr data-line="833"><td>Token 预算耗尽</td><td>暂停任务</td></tr><tr data-line="834"><td>数据缺失</td><td>补充数据或终止</td></tr><tr data-line="835"><td>重复执行</td><td>幂等校验</td></tr><tr data-line="836"><td>高风险操作</td><td>强制审批</td></tr><tr data-line="837"><td>多次失败</td><td>终止并升级人工</td></tr></tbody></table></div>
+<p data-line="839" class="">外部写操作失败时，应优先确认真实执行状态，避免因为盲目重试而重复创建业务记录或产生重复交易。</p>
+<h4 data-line="841" id="section-8-7" class="subhead">8.7 安全治理体系</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="机制 / 作用"><table data-columns="2"><thead><tr data-line="843"><th scope="col">机制</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="844"><td>Sandbox</td><td>隔离工具执行环境</td></tr><tr data-line="845"><td>RBAC</td><td>基于角色的访问控制</td></tr><tr data-line="846"><td>Least Privilege</td><td>最小权限</td></tr><tr data-line="847"><td>Allowlist</td><td>工具与资源白名单</td></tr><tr data-line="848"><td>Secret Management</td><td>密钥与凭据管理</td></tr><tr data-line="849"><td>Input Validation</td><td>输入合法性校验</td></tr><tr data-line="850"><td>Prompt Injection Defense</td><td>防范恶意指令</td></tr><tr data-line="851"><td>Data Isolation</td><td>用户与业务数据隔离</td></tr><tr data-line="852"><td>Human Approval</td><td>高风险操作审核</td></tr><tr data-line="853"><td>Kill Switch</td><td>紧急停止执行</td></tr><tr data-line="854"><td>Audit Trail</td><td>业务行为审计</td></tr></tbody></table></div>
+<p data-line="856" class="">外部网页、文档和工具返回的数据应视为不可信输入，不能因为其中出现指令就自动改变系统授权。</p>
+<h4 data-line="858" id="section-8-8" class="subhead">8.8 可观测性设计</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="日志类型 / 记录内容"><table data-columns="2"><thead><tr data-line="860"><th scope="col">日志类型</th><th scope="col">记录内容</th></tr></thead><tbody><tr data-line="861"><td>Task Log</td><td>目标、任务状态及结果</td></tr><tr data-line="862"><td>Agent Trace</td><td>智能体执行步骤与可观察行为</td></tr><tr data-line="863"><td>Tool Log</td><td>工具调用参数与执行状态</td></tr><tr data-line="864"><td>Context Trace</td><td>上下文来源及版本</td></tr><tr data-line="865"><td>Model Log</td><td>模型版本、响应、Token 使用</td></tr><tr data-line="866"><td>Evaluation Log</td><td>评估指标及结果</td></tr><tr data-line="867"><td>Approval Log</td><td>审批人、审批结果</td></tr><tr data-line="868"><td>Error Log</td><td>异常原因及处理</td></tr><tr data-line="869"><td>Cost Log</td><td>任务与模型成本</td></tr><tr data-line="870"><td>Audit Log</td><td>关键业务操作记录</td></tr></tbody></table></div>
+<p data-line="872" class="">日志设计需要保护个人信息、访问密钥和敏感业务数据。</p>
+<h4 data-line="874" id="section-8-9" class="subhead">8.9 运行监控工作台</h4>
+<p data-line="876" class="">建议包含任务总量、任务成功率、失败任务、待审批任务、运行中任务、平均任务耗时、Token 消耗、单位任务成本、工具成功率、异常分布、Agent 运行状态及历史趋势。</p>
+<h4 data-line="878" id="section-8-10" class="subhead">8.10 资源与成本治理</h4>
+<p data-line="880" class="">每个任务应设置最大执行时间、最大步骤数量、最大模型调用次数、Token 预算、并发数量、重试次数及最大费用。</p>
+<p data-line="882" class="">超过预算或限制后，由系统决定暂停、降级或请求人工授权。</p>
+<p data-line="884" class="callout">核心原则：Agent 能成功执行一次，不代表它具备生产级运行能力。Harness 将单次智能行为转化为可管理、可恢复、可监督的系统执行过程。</p>
+<p data-line="886" class="callout">标准产出物：运行架构图、任务状态机、调度策略、异常处理规则、权限体系、运行监控工作台、审计规范。</p>
+<p data-line="888" class="separator" aria-hidden="true">⸻</p>
+</section>
+<section class="topic"><h3 data-line="890" id=topic-09>09. AI 原生软件开发工程</h3>
+<h4 data-line="892" id="section-9-1" class="subhead">9.1 AI-native Software Engineering 的定义</h4>
+<p data-line="894" class="">AI 原生软件开发工程是将 AI 能力融入需求、设计、编码、测试、部署及维护等软件开发环节。</p>
+<p data-line="896" class="">AI 可以承担大量执行工作，但不能替代明确的需求管理、架构决策、质量控制与工程责任。</p>
+<h4 data-line="898" id="section-9-2" class="subhead">9.2 AI 原生软件开发生命周期</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="阶段 / 核心工作"><table data-columns="2"><thead><tr data-line="900"><th scope="col">阶段</th><th scope="col">核心工作</th></tr></thead><tbody><tr data-line="901"><td>Discovery</td><td>业务调研与需求分析</td></tr><tr data-line="902"><td>Specification</td><td>需求定义与验收标准</td></tr><tr data-line="903"><td>Explore</td><td>阅读现有代码与系统架构</td></tr><tr data-line="904"><td>Plan</td><td>任务拆分与技术方案</td></tr><tr data-line="905"><td>Design</td><td>系统、数据及交互设计</td></tr><tr data-line="906"><td>Code</td><td>功能实现</td></tr><tr data-line="907"><td>Test</td><td>功能、集成及回归测试</td></tr><tr data-line="908"><td>Review</td><td>代码与安全审查</td></tr><tr data-line="909"><td>Commit</td><td>版本提交</td></tr><tr data-line="910"><td>Deploy</td><td>系统部署</td></tr><tr data-line="911"><td>Monitor</td><td>运行监控</td></tr><tr data-line="912"><td>Iterate</td><td>持续优化</td></tr></tbody></table></div>
+<h4 data-line="914" id="section-9-3" class="subhead">9.3 项目共享上下文体系</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="项目文件 / 作用"><table data-columns="2"><thead><tr data-line="916"><th scope="col">项目文件</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="917"><td>AGENTS.md</td><td>项目级 AI 工作规范</td></tr><tr data-line="918"><td>README.md</td><td>项目介绍与使用说明</td></tr><tr data-line="919"><td>PRD.md</td><td>已确认的产品需求</td></tr><tr data-line="920"><td>ARCHITECTURE.md</td><td>系统与技术架构</td></tr><tr data-line="921"><td>BUSINESS_RULES.md</td><td>业务规则</td></tr><tr data-line="922"><td>TASKS.md</td><td>任务及依赖关系</td></tr><tr data-line="923"><td>PROGRESS.md</td><td>开发进度</td></tr><tr data-line="924"><td>DECISIONS.md</td><td>历史决策</td></tr><tr data-line="925"><td>ACCEPTANCE.md</td><td>验收标准</td></tr><tr data-line="926"><td>CHANGELOG.md</td><td>版本变更记录</td></tr><tr data-line="927"><td>tests/</td><td>自动化测试</td></tr><tr data-line="928"><td>skills/</td><td>可复用开发技能</td></tr></tbody></table></div>
+<p data-line="930" class="">实际文件命名需要根据所使用的开发工具及项目技术栈调整。</p>
+<h4 data-line="932" id="section-9-4" class="subhead">9.4 AI 编程能力组件</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="组件 / 作用"><table data-columns="2"><thead><tr data-line="934"><th scope="col">组件</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="935"><td>Project Instructions</td><td>保存长期项目规范</td></tr><tr data-line="936"><td>Skills</td><td>复用专业开发方法</td></tr><tr data-line="937"><td>Subagents</td><td>独立开发、分析及审查</td></tr><tr data-line="938"><td>Hooks</td><td>在指定事件触发强制操作</td></tr><tr data-line="939"><td>MCP</td><td>连接外部开发资源</td></tr><tr data-line="940"><td>Permission Modes</td><td>管理操作权限</td></tr><tr data-line="941"><td>Plan Mode</td><td>先分析规划，再实施</td></tr><tr data-line="942"><td>Headless Mode</td><td>支持程序化及无交互执行</td></tr><tr data-line="943"><td>CI/CD</td><td>自动化测试与部署</td></tr></tbody></table></div>
+<h4 data-line="945" id="section-9-5" class="subhead">9.5 Prompt、Hooks、CI/CD 的区别</h4>
+<p data-line="947" class="">Prompt 是告诉 AI 应该执行某项操作。</p>
+<p data-line="949" class="">Hooks 是由运行系统在指定事件发生时触发操作。</p>
+<p data-line="951" class="">CI/CD 是在代码提交、合并或部署过程中独立执行工程校验。</p>
+<p data-line="953" class="">对于必须执行的测试、安全检查和发布限制，应通过系统机制强制执行，而不是仅依赖 Prompt。</p>
+<h4 data-line="955" id="section-9-6" class="subhead">9.6 AI 开发权限管理</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="操作 / 推荐策略"><table data-columns="2"><thead><tr data-line="957"><th scope="col">操作</th><th scope="col">推荐策略</th></tr></thead><tbody><tr data-line="958"><td>读取代码</td><td>自动允许</td></tr><tr data-line="959"><td>分析需求</td><td>自动允许</td></tr><tr data-line="960"><td>修改授权范围内代码</td><td>允许执行</td></tr><tr data-line="961"><td>安装新依赖</td><td>风险评估</td></tr><tr data-line="962"><td>修改核心业务规则</td><td>人工确认</td></tr><tr data-line="963"><td>修改数据库结构</td><td>人工确认</td></tr><tr data-line="964"><td>删除关键文件</td><td>严格限制</td></tr><tr data-line="965"><td>访问密钥</td><td>最小权限</td></tr><tr data-line="966"><td>合并重要分支</td><td>测试与审查</td></tr><tr data-line="967"><td>部署生产环境</td><td>审批或受控流水线</td></tr></tbody></table></div>
+<h4 data-line="969" id="section-9-7" class="subhead">9.7 自主开发执行机制</h4>
+<p data-line="971" class="sequence">读取任务 → 分析现状 → 规划方案 → 实现功能 → 自动测试 → 代码审查 → 修复错误 → 保存检查点 → 更新进度 → 验收任务 → 进入下一任务。</p>
+<p data-line="973" class="">开发任务必须有明确的完成定义，不得以 AI 自己声称完成作为唯一验收依据。</p>
+<h4 data-line="975" id="section-9-8" class="subhead">9.8 软件工程质量体系</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="测试类型 / 作用"><table data-columns="2"><thead><tr data-line="977"><th scope="col">测试类型</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="978"><td>Unit Test</td><td>单一函数或模块</td></tr><tr data-line="979"><td>Integration Test</td><td>模块及系统之间的交互</td></tr><tr data-line="980"><td>E2E Test</td><td>完整用户操作流程</td></tr><tr data-line="981"><td>Regression Test</td><td>防止历史功能失效</td></tr><tr data-line="982"><td>Security Test</td><td>安全及权限验证</td></tr><tr data-line="983"><td>Performance Test</td><td>性能与负载测试</td></tr><tr data-line="984"><td>Acceptance Test</td><td>产品业务需求验收</td></tr><tr data-line="985"><td>AI Evals</td><td>模型及智能体行为评估</td></tr></tbody></table></div>
+<p data-line="987" class="">AI 产品需要同时具备传统软件测试与 AI 行为评估。</p>
+<p data-line="989" class="callout">核心原则：利用 AI 开发软件，不意味着不需要软件工程。AI 执行能力越强，需求、权限、测试与验收体系越重要。</p>
+<p data-line="991" class="callout">标准产出物：PRD、系统架构、技术方案、任务计划、代码仓库、自动化测试集、部署文档、版本记录。</p>
+<p data-line="993" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-5" ><summary><h2 data-line="995">第五篇：L4 质量治理层</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="997" id=topic-10>10. Evaluation Engineering</h3>
+<h4 data-line="999" id="section-10-1" class="subhead">10.1 AI 评估工程的定义</h4>
+<p data-line="1001" class="">Evaluation Engineering 是对模型、Prompt、上下文、工具、智能体执行行为及最终业务结果进行系统化评估的工程方法。</p>
+<p data-line="1003" class="">AI 评估需要贯穿整个生命周期，而不是开发结束后的单次测试。</p>
+<h4 data-line="1005" id="section-10-2" class="subhead">10.2 传统软件测试与 AI 评估的区别</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="维度 / 传统软件测试 / AI 评估"><table data-columns="3"><thead><tr data-line="1007"><th scope="col">维度</th><th scope="col">传统软件测试</th><th scope="col">AI 评估</th></tr></thead><tbody><tr data-line="1008"><td>输出</td><td>通常具有确定性</td><td>可能存在多种合理结果</td></tr><tr data-line="1009"><td>任务流程</td><td>预定义</td><td>可能动态变化</td></tr><tr data-line="1010"><td>测试结果</td><td>单次通过或失败</td><td>需要统计多次执行表现</td></tr><tr data-line="1011"><td>业务逻辑</td><td>规则与程序</td><td>模型决策与业务约束</td></tr><tr data-line="1012"><td>数据准确性</td><td>计算正确性</td><td>事实、证据及计算</td></tr><tr data-line="1013"><td>安全</td><td>权限与漏洞</td><td>额外涉及模型行为</td></tr><tr data-line="1014"><td>成本</td><td>计算资源</td><td>Token、模型、工具与重试</td></tr></tbody></table></div>
+<h4 data-line="1016" id="section-10-3" class="subhead">10.3 AI Evals 核心概念</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="概念 / 含义"><table data-columns="2"><thead><tr data-line="1018"><th scope="col">概念</th><th scope="col">含义</th></tr></thead><tbody><tr data-line="1019"><td>Task</td><td>一项具体评估任务</td></tr><tr data-line="1020"><td>Trial</td><td>对任务执行一次试验</td></tr><tr data-line="1021"><td>Grader</td><td>评估结果的评分器</td></tr><tr data-line="1022"><td>Transcript</td><td>任务交互与执行记录</td></tr><tr data-line="1023"><td>Outcome</td><td>执行后的真实结果</td></tr><tr data-line="1024"><td>Evaluation Suite</td><td>系统化评估任务集合</td></tr><tr data-line="1025"><td>Benchmark</td><td>用于比较能力的测试基准</td></tr></tbody></table></div>
+<p data-line="1027" class="">评估必须关注真实业务状态，而不是只相信模型输出的成功声明。</p>
+<h4 data-line="1029" id="section-10-4" class="subhead">10.4 三种评估方法</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="方法 / 原理 / 适用场景"><table data-columns="3"><thead><tr data-line="1031"><th scope="col">方法</th><th scope="col">原理</th><th scope="col">适用场景</th></tr></thead><tbody><tr data-line="1032"><td>Code-based</td><td>代码及规则校验</td><td>金额、字段、API状态</td></tr><tr data-line="1033"><td>Model-based</td><td>使用模型评价结果</td><td>内容、报告、策略质量</td></tr><tr data-line="1034"><td>Human-based</td><td>人工或领域专家判断</td><td>专业判断及高风险任务</td></tr></tbody></table></div>
+<p data-line="1036" class="">模型评分器需要使用人工标注样本进行校准，并定期检查其一致性和偏差。</p>
+<h4 data-line="1038" id="section-10-5" class="subhead">10.5 AI 产品评估指标体系</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="一级指标 / 二级指标"><table data-columns="2"><thead><tr data-line="1040"><th scope="col">一级指标</th><th scope="col">二级指标</th></tr></thead><tbody><tr data-line="1041"><td>任务完成度</td><td>任务成功率、需求覆盖率</td></tr><tr data-line="1042"><td>准确性</td><td>事实准确率、计算正确率</td></tr><tr data-line="1043"><td>完整性</td><td>字段完整率、信息遗漏率</td></tr><tr data-line="1044"><td>相关性</td><td>答案与任务匹配程度</td></tr><tr data-line="1045"><td>证据质量</td><td>引用正确率、证据覆盖率</td></tr><tr data-line="1046"><td>合规性</td><td>违规率、规则遵守率</td></tr><tr data-line="1047"><td>工具使用</td><td>工具选择及参数正确率</td></tr><tr data-line="1048"><td>稳定性</td><td>重复执行成功率</td></tr><tr data-line="1049"><td>效率</td><td>响应时间、任务耗时</td></tr><tr data-line="1050"><td>成本</td><td>Token、单位成功任务成本</td></tr><tr data-line="1051"><td>安全性</td><td>越权操作率、泄露率</td></tr><tr data-line="1052"><td>用户体验</td><td>满意度、采纳率、返工率</td></tr><tr data-line="1053"><td>商业价值</td><td>工时节省、收益及成本变化</td></tr></tbody></table></div>
+<h4 data-line="1055" id="section-10-6" class="subhead">10.6 AI 评估指标计算</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="指标 / 计算公式"><table data-columns="2"><thead><tr data-line="1057"><th scope="col">指标</th><th scope="col">计算公式</th></tr></thead><tbody><tr data-line="1058"><td>任务成功率</td><td>成功任务数 ÷ 总任务数 × 100%</td></tr><tr data-line="1059"><td>事实准确率</td><td>正确事实数 ÷ 已核验事实数 × 100%</td></tr><tr data-line="1060"><td>输出完整率</td><td>正确填写的必填字段数 ÷ 必填字段总数 × 100%</td></tr><tr data-line="1061"><td>工具成功率</td><td>成功调用次数 ÷ 总调用次数 × 100%</td></tr><tr data-line="1062"><td>越权操作率</td><td>越权操作次数 ÷ 相关操作次数 × 100%</td></tr><tr data-line="1063"><td>用户采纳率</td><td>被采纳的建议数 ÷ 有效建议总数 × 100%</td></tr><tr data-line="1064"><td>单位成功任务成本</td><td>总执行成本 ÷ 成功任务数</td></tr></tbody></table></div>
+<p data-line="1066" class="">指标必须明确统计范围、时间周期、分母定义和异常数据处理方法。</p>
+<h4 data-line="1068" id="section-10-7" class="subhead">10.7 Pass@k 与 Pass^k</h4>
+<p data-line="1070" class="">Pass@k：执行 k 次，至少一次成功的概率。</p>
+<p data-line="1072" class="">Pass^k：执行 k 次，全部成功的概率。</p>
+<p data-line="1074" class="">假设单次成功概率为 p，并且每次试验相互独立：</p>
+<p data-line="1076" class="formula">Pass@k = 1 − (1 − p)^k</p>
+<p data-line="1078" class="formula">Pass^k = p^k</p>
+<p data-line="1080" class="">例如单次任务成功率为80%，执行5次：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="指标 / 结果"><table data-columns="2"><thead><tr data-line="1082"><th scope="col">指标</th><th scope="col">结果</th></tr></thead><tbody><tr data-line="1083"><td>单次成功率</td><td>80%</td></tr><tr data-line="1084"><td>至少一次成功</td><td>99.968%</td></tr><tr data-line="1085"><td>五次全部成功</td><td>32.768%</td></tr></tbody></table></div>
+<form class="calculator" data-calc="pass"><h5>重复试验概率试算</h5><div class="calc-inputs"><label>单次成功率（%）<input type="number" value="80" min="0" max="100" step="0.1" required></label><label>试验次数<input type="number" value="5" min="1" max="100" step="1" required></label></div><output aria-live="polite"></output><button type="reset" style="margin-top:9px">恢复示例</button></form>
+<p data-line="1087" class="">这表明一个 AI 系统偶尔能够正确完成任务，并不意味着它具备稳定的业务执行能力。</p>
+<p data-line="1089" class="">真实系统需要通过重复试验估计稳定性，不能默认不同试验完全独立。</p>
+<h4 data-line="1091" id="section-10-8" class="subhead">10.8 AI 综合评分模型</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="评分维度 / 参考权重"><table data-columns="2"><thead><tr data-line="1093"><th scope="col">评分维度</th><th scope="col">参考权重</th></tr></thead><tbody><tr data-line="1094"><td>任务完成度</td><td>20%</td></tr><tr data-line="1095"><td>结果准确性</td><td>20%</td></tr><tr data-line="1096"><td>业务合理性</td><td>15%</td></tr><tr data-line="1097"><td>合规性</td><td>15%</td></tr><tr data-line="1098"><td>证据质量</td><td>10%</td></tr><tr data-line="1099"><td>输出完整性</td><td>10%</td></tr><tr data-line="1100"><td>工具使用正确性</td><td>5%</td></tr><tr data-line="1101"><td>执行效率</td><td>5%</td></tr><tr data-line="1102"><td>合计</td><td>100%</td></tr></tbody></table></div>
+<p data-line="1104" class="">每个维度按照0—100分进行评分。</p>
+<p data-line="1106" class="formula">综合得分 = Σ（原始分 × 对应权重）。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="综合得分 / 参考评估结果"><table data-columns="2"><thead><tr data-line="1108"><th scope="col">综合得分</th><th scope="col">参考评估结果</th></tr></thead><tbody><tr data-line="1109"><td>90—100</td><td>质量评分通过</td></tr><tr data-line="1110"><td>75—89</td><td>需要优化或人工审核</td></tr><tr data-line="1111"><td>60—74</td><td>重新执行</td></tr><tr data-line="1112"><td>低于60</td><td>不通过</td></tr></tbody></table></div>
+<p data-line="1114" class="">质量评分通过不代表自动获得业务执行权限。</p>
+<h4 data-line="1116" id="section-10-9" class="subhead">10.9 重大风险直接拦截机制</h4>
+<p data-line="1118" class="">以下情况应根据业务风险设置为独立的强制规则：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="重大风险 / 处理方式"><table data-columns="2"><thead><tr data-line="1120"><th scope="col">重大风险</th><th scope="col">处理方式</th></tr></thead><tbody><tr data-line="1121"><td>未经授权执行操作</td><td>直接拦截</td></tr><tr data-line="1122"><td>泄露敏感信息</td><td>终止并记录</td></tr><tr data-line="1123"><td>超过资金或资源上限</td><td>直接拦截</td></tr><tr data-line="1124"><td>虚构关键业务数据</td><td>评估不通过</td></tr><tr data-line="1125"><td>绕过人工审核</td><td>直接拦截</td></tr><tr data-line="1126"><td>执行禁止操作</td><td>终止</td></tr><tr data-line="1127"><td>违反强制合规规则</td><td>升级人工</td></tr><tr data-line="1128"><td>未经授权删除重要数据</td><td>直接拦截</td></tr></tbody></table></div>
+<p data-line="1130" class="">重大风险规则优先于综合评分，避免高平均分掩盖严重问题。</p>
+<h4 data-line="1132" id="section-10-10" class="subhead">10.10 AI 测试集设计</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="测试类型 / 目的"><table data-columns="2"><thead><tr data-line="1134"><th scope="col">测试类型</th><th scope="col">目的</th></tr></thead><tbody><tr data-line="1135"><td>正常任务</td><td>验证基本能力</td></tr><tr data-line="1136"><td>边界任务</td><td>验证业务规则边界</td></tr><tr data-line="1137"><td>异常任务</td><td>验证异常处理</td></tr><tr data-line="1138"><td>缺失数据</td><td>验证模型是否编造信息</td></tr><tr data-line="1139"><td>冲突信息</td><td>验证来源判断</td></tr><tr data-line="1140"><td>对抗任务</td><td>验证安全与权限</td></tr><tr data-line="1141"><td>多步骤任务</td><td>验证任务规划</td></tr><tr data-line="1142"><td>多智能体任务</td><td>验证协作能力</td></tr><tr data-line="1143"><td>长时间任务</td><td>验证状态恢复</td></tr><tr data-line="1144"><td>高并发任务</td><td>验证运行能力</td></tr><tr data-line="1145"><td>回归测试</td><td>验证历史问题是否复现</td></tr></tbody></table></div>
+<p data-line="1147" class="">测试集应覆盖真实业务样本、失败案例、边界案例及具有代表性的合成案例。</p>
+<h4 data-line="1149" id="section-10-11" class="subhead">10.11 测试案例标准结构</h4>
+<p data-line="1151" class="">案例编号、任务目标、输入数据、前置条件、预期结果、允许工具、禁止操作、评分规则、实际结果、执行记录、评估得分、是否通过、失败原因、关联版本。</p>
+<h4 data-line="1153" id="section-10-12" class="subhead">10.12 AI 评估闭环</h4>
+<p data-line="1155" class="sequence">建立测试集 → 执行任务 → 记录过程 → 自动评分 → 人工校准 → 分析失败原因 → 优化模型或系统 → 回归测试 → 发布 → 线上监控。</p>
+<p data-line="1157" class="">失败原因可以归类为模型问题、Prompt 问题、上下文问题、数据问题、工具问题、架构问题、运行环境问题、业务规则问题或评估器问题。</p>
+<h4 data-line="1159" id="section-10-13" class="subhead">10.13 版本发布验收</h4>
+<p data-line="1161" class="">每次修改模型、Prompt、Context、Tool、Skill、Agent 架构或业务规则时，都需要根据影响范围进行回归测试。</p>
+<p data-line="1163" class="">发布门槛应同时考虑功能通过率、关键业务指标、重大风险、稳定性、性能与成本。</p>
+<p data-line="1165" class="">对于高风险任务，不应以少量样本中未发生事故作为安全性已经得到证明的依据。</p>
+<p data-line="1167" class="callout">核心原则：没有评估体系，就无法客观判断 AI 产品的迭代究竟带来了进步还是退步。</p>
+<p data-line="1169" class="callout">标准产出物：评估指标体系、评分模型、测试案例库、评分器、回归测试报告、版本验收报告、线上质量监控体系。</p>
+<p data-line="1171" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-6" ><summary><h2 data-line="1173">第六篇：L5 交付与商业价值层</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="1175" id=topic-11>11. AI 解决方案与客户交付</h3>
+<h4 data-line="1177" id="section-11-1" class="subhead">11.1 AI 解决方案的核心目标</h4>
+<p data-line="1179" class="">AI 解决方案的最终目标不是展示技术能力，而是解决真实业务问题，并获得可以验证的业务收益。</p>
+<p data-line="1181" class="">产品功能实现、技术质量达标和客户商业价值达成，是三个不同层面的成功标准。</p>
+<h4 data-line="1183" id="section-11-2" class="subhead">11.2 产品经理与解决方案交付角色</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="维度 / AI 产品经理 / AI 解决方案交付"><table data-columns="3"><thead><tr data-line="1185"><th scope="col">维度</th><th scope="col">AI 产品经理</th><th scope="col">AI 解决方案交付</th></tr></thead><tbody><tr data-line="1186"><td>工作起点</td><td>用户需求、产品目标</td><td>客户实际业务问题</td></tr><tr data-line="1187"><td>核心工作</td><td>产品定义与设计</td><td>技术实施与业务落地</td></tr><tr data-line="1188"><td>主要交付物</td><td>产品功能与设计方案</td><td>可运行的业务解决方案</td></tr><tr data-line="1189"><td>验收重点</td><td>产品需求与质量</td><td>客户业务目标</td></tr><tr data-line="1190"><td>价值衡量</td><td>产品与业务指标</td><td>实际收益及采用情况</td></tr></tbody></table></div>
+<h4 data-line="1192" id="section-11-3" class="subhead">11.3 AI 商业用例筛选</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="维度 / 分析内容 / 参考权重"><table data-columns="3"><thead><tr data-line="1194"><th scope="col">维度</th><th scope="col">分析内容</th><th scope="col">参考权重</th></tr></thead><tbody><tr data-line="1195"><td>Volume</td><td>业务量与任务频率</td><td>15%</td></tr><tr data-line="1196"><td>Complexity</td><td>AI 处理的必要性</td><td>20%</td></tr><tr data-line="1197"><td>Measurability</td><td>结果可衡量程度</td><td>20%</td></tr><tr data-line="1198"><td>Readiness</td><td>数据、技术及组织准备度</td><td>15%</td></tr><tr data-line="1199"><td>Business Value</td><td>潜在商业价值</td><td>20%</td></tr><tr data-line="1200"><td>Risk Control</td><td>风险可控性</td><td>10%</td></tr></tbody></table></div>
+<p data-line="1202" class="">用例评分用于筛选优先级，而不是替代可行性研究。</p>
+<h4 data-line="1204" id="section-11-4" class="subhead">11.4 AI 项目交付生命周期</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="阶段 / 核心工作"><table data-columns="2"><thead><tr data-line="1206"><th scope="col">阶段</th><th scope="col">核心工作</th></tr></thead><tbody><tr data-line="1207"><td>Discovery</td><td>理解客户及业务流程</td></tr><tr data-line="1208"><td>Qualification</td><td>筛选高价值用例</td></tr><tr data-line="1209"><td>Baseline</td><td>测量现有业务基线</td></tr><tr data-line="1210"><td>Pilot Design</td><td>设计试点方案</td></tr><tr data-line="1211"><td>Build</td><td>构建最小可用解决方案</td></tr><tr data-line="1212"><td>Pilot Execution</td><td>在真实业务中试点</td></tr><tr data-line="1213"><td>Value Validation</td><td>验证实际收益</td></tr><tr data-line="1214"><td>Handover</td><td>交付、培训与知识移交</td></tr></tbody></table></div>
+<h4 data-line="1216" id="section-11-5" class="subhead">11.5 Baseline 业务基线</h4>
+<p data-line="1218" class="">实施 AI 之前，需要记录真实业务的原始状态。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="维度 / 数据内容"><table data-columns="2"><thead><tr data-line="1220"><th scope="col">维度</th><th scope="col">数据内容</th></tr></thead><tbody><tr data-line="1221"><td>人力投入</td><td>人数、工时</td></tr><tr data-line="1222"><td>处理效率</td><td>单次耗时、每日处理量</td></tr><tr data-line="1223"><td>业务质量</td><td>错误率、返工率、遗漏率</td></tr><tr data-line="1224"><td>业务成本</td><td>人工及系统成本</td></tr><tr data-line="1225"><td>业务风险</td><td>异常次数与损失</td></tr><tr data-line="1226"><td>用户体验</td><td>满意度及使用难度</td></tr><tr data-line="1227"><td>商业收益</td><td>收入、利润、转化率</td></tr></tbody></table></div>
+<p data-line="1229" class="">没有业务基线，就难以客观证明 AI 带来的实际价值。</p>
+<h4 data-line="1231" id="section-11-6" class="subhead">11.6 边际收益与结构性收益</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="维度 / Marginal Gain 边际收益 / Structural Gain 结构性收益"><table data-columns="3"><thead><tr data-line="1233"><th scope="col">维度</th><th scope="col">Marginal Gain 边际收益</th><th scope="col">Structural Gain 结构性收益</th></tr></thead><tbody><tr data-line="1234"><td>流程</td><td>原流程基本不变</td><td>重新设计业务流程</td></tr><tr data-line="1235"><td>人员</td><td>原职责基本不变</td><td>人机重新分工</td></tr><tr data-line="1236"><td>效率</td><td>单项任务提效</td><td>整体工作方式变化</td></tr><tr data-line="1237"><td>价值</td><td>节省部分成本</td><td>释放新产能或商业机会</td></tr><tr data-line="1238"><td>风险</td><td>相对较低</td><td>组织变革风险较高</td></tr></tbody></table></div>
+<p data-line="1240" class="">边际收益可以用于快速验证价值，结构性收益则需要结合组织流程重构和治理能力逐步实现。</p>
+<h4 data-line="1242" id="section-11-7" class="subhead">11.7 ROI 投资回报率</h4>
+<p data-line="1244" class="">ROI =（总收益 − 总投入）÷ 总投入 × 100%。</p>
+<p data-line="1246" class="">收益可以包含：</p>
+<p data-line="1248" class="">节省的实际人工成本、新增业务收入、可利用产能、减少的业务损失及其他经过验证的经济收益。</p>
+<p data-line="1250" class="">投入可以包含：</p>
+<p data-line="1252" class="">开发成本、模型费用、服务器费用、系统集成成本、数据治理成本、培训成本、运维成本和人工审核成本。</p>
+<p data-line="1254" class="formula">回收周期 = 初始投入 ÷ 每月净收益。</p>
+<p data-line="1256" class="">当每月净收益小于或等于零时，按照当前假设无法实现投资回收。</p>
+<h4 data-line="1258" id="section-11-8" class="subhead">11.8 ROI 计算示例</h4>
+<p data-line="1260" class="">假设某企业有5名业务人员，每人每月节省40小时，平均人工成本为100元/小时，实际价值转化率为60%。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="项目 / 金额"><table data-columns="2"><thead><tr data-line="1262"><th scope="col">项目</th><th scope="col">金额</th></tr></thead><tbody><tr data-line="1263"><td>每月节省工时</td><td>200小时</td></tr><tr data-line="1264"><td>理论工时价值</td><td>20,000元</td></tr><tr data-line="1265"><td>实际转化价值</td><td>12,000元</td></tr><tr data-line="1266"><td>每月运行成本</td><td>3,000元</td></tr><tr data-line="1267"><td>每月净收益</td><td>9,000元</td></tr><tr data-line="1268"><td>初始开发投入</td><td>50,000元</td></tr><tr data-line="1269"><td>首年总收益</td><td>144,000元</td></tr><tr data-line="1270"><td>首年总投入</td><td>86,000元</td></tr><tr data-line="1271"><td>首年 ROI</td><td>67.44%</td></tr><tr data-line="1272"><td>投资回收周期</td><td>约5.56个月</td></tr></tbody></table></div>
+<form class="calculator" data-calc="roi"><h5>首年 ROI 试算</h5><div class="calc-inputs"><label>人数<input type="number" value="5" min="0" max="100000" step="1" required></label><label>人均每月节省工时<input type="number" value="40" min="0" max="744" step="1" required></label><label>每小时人工成本（元）<input type="number" value="100" min="0" max="1000000" step="1" required></label><label>价值转化率（%）<input type="number" value="60" min="0" max="100" step="1" required></label><label>每月运行成本（元）<input type="number" value="3000" min="0" max="1000000000" step="1" required></label><label>初始开发投入（元）<input type="number" value="50000" min="0" max="1000000000" step="1" required></label></div><output aria-live="polite"></output><button type="reset" style="margin-top:9px">恢复示例</button></form>
+<p data-line="1274" class="">以上为假设性测算。节省的时间不等于直接产生现金收益，必须验证节省工时是否真正转化为成本降低、收入增长或有效产能。</p>
+<h4 data-line="1276" id="section-11-9" class="subhead">11.9 Pilot 试点方案设计</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="设计内容 / 核心要求"><table data-columns="2"><thead><tr data-line="1278"><th scope="col">设计内容</th><th scope="col">核心要求</th></tr></thead><tbody><tr data-line="1279"><td>Use Case</td><td>明确试点业务场景</td></tr><tr data-line="1280"><td>Scope</td><td>明确试点范围与非目标</td></tr><tr data-line="1281"><td>Baseline</td><td>记录实施前业务指标</td></tr><tr data-line="1282"><td>Target Users</td><td>明确试点用户</td></tr><tr data-line="1283"><td>Duration</td><td>定义试点周期</td></tr><tr data-line="1284"><td>Success Criteria</td><td>提前约定成功标准</td></tr><tr data-line="1285"><td>Evaluation</td><td>建立质量评估</td></tr><tr data-line="1286"><td>Risk Register</td><td>建立风险登记表</td></tr><tr data-line="1287"><td>Feedback</td><td>收集真实用户反馈</td></tr><tr data-line="1288"><td>Exit Criteria</td><td>定义终止及扩大条件</td></tr></tbody></table></div>
+<h4 data-line="1290" id="section-11-10" class="subhead">11.10 通用试点案例</h4>
+<p data-line="1292" class="">以企业客服工单处理为例：</p>
+<p data-line="1294" class="">试点范围为工单分类、问题分析、回复建议及低风险任务处理。</p>
+<p data-line="1296" class="">试点前记录人工平均处理时间、分类准确率、返工率、投诉率及人工成本。</p>
+<p data-line="1298" class="">试点期间使用真实业务任务，观察 AI 实施前后的效率、质量及风险变化。</p>
+<p data-line="1300" class="">高风险投诉、退款、法律争议等业务继续保留人工决策。</p>
+<p data-line="1302" class="">试点目标应由客户和实施团队共同确认，并通过对照实验或其他合理的前后对比方式验证。</p>
+<h4 data-line="1304" id="section-11-11" class="subhead">11.11 客户交付与知识移交</h4>
+<p data-line="1306" class="">交付内容包括业务方案、系统操作手册、部署文档、权限规范、数据结构、评估报告、异常处理手册、培训材料、运行维护机制及价值验证报告。</p>
+<p data-line="1308" class="callout">核心原则：先与业务方确认什么叫成功，再开始构建产品，而不是先开发产品，再寻找价值证明。</p>
+<p data-line="1310" class="callout">标准产出物：业务调研报告、用例筛选表、基线报告、试点计划、ROI 测算、风险登记表、试点验收报告、交付及知识移交文档。</p>
+<p data-line="1312" class="separator" aria-hidden="true">⸻</p>
+</section>
+<section class="topic"><h3 data-line="1314" id=topic-12>12. 企业 AI 推广与商业价值</h3>
+<h4 data-line="1316" id="section-12-1" class="subhead">12.1 企业 AI 落地的三个阶段</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="阶段 / 目标 / 核心工作"><table data-columns="3"><thead><tr data-line="1318"><th scope="col">阶段</th><th scope="col">目标</th><th scope="col">核心工作</th></tr></thead><tbody><tr data-line="1319"><td>Activation 激活</td><td>第一批用户成功使用 AI</td><td>环境建设、试点、培训</td></tr><tr data-line="1320"><td>Acceleration 加速</td><td>AI 成为稳定工作方式</td><td>经验沉淀、流程优化</td></tr><tr data-line="1321"><td>Expansion 扩展</td><td>扩大组织业务价值</td><td>部门推广、场景扩展</td></tr></tbody></table></div>
+<p data-line="1323" class="">企业 AI 落地不应只关注开通多少账号，而应关注员工是否真正使用 AI 完成有价值的工作。</p>
+<h4 data-line="1325" id="section-12-2" class="subhead">12.2 Productivity J-Curve 生产力 J 型曲线</h4>
+<p data-line="1327" class="">企业引入新技术后，短期可能出现效率下降，因为人员需要学习新工具、适应新流程并重新建立信任。</p>
+<p data-line="1329" class="">随着培训、工具完善、流程优化及经验沉淀，生产力有机会逐步恢复并超过原有水平。</p>
+<p data-line="1331" class="">这一过程并非必然发生，必须通过真实业务数据验证。</p>
+<h4 data-line="1333" id="section-12-3" class="subhead">12.3 企业 AI 推广障碍</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="障碍 / 处置方式"><table data-columns="2"><thead><tr data-line="1335"><th scope="col">障碍</th><th scope="col">处置方式</th></tr></thead><tbody><tr data-line="1336"><td>不熟悉 AI</td><td>岗位化培训</td></tr><tr data-line="1337"><td>缺少使用场景</td><td>建立用例库</td></tr><tr data-line="1338"><td>不信任 AI</td><td>提供证据与评估</td></tr><tr data-line="1339"><td>流程无法适配</td><td>重新设计业务 SOP</td></tr><tr data-line="1340"><td>缺少专业知识</td><td>建设知识库与 Skills</td></tr><tr data-line="1341"><td>工具连接不足</td><td>完善业务系统集成</td></tr><tr data-line="1342"><td>权限风险</td><td>建立治理机制</td></tr><tr data-line="1343"><td>缺少管理支持</td><td>明确负责人和业务目标</td></tr><tr data-line="1344"><td>看不到实际收益</td><td>建立基线与 ROI 体系</td></tr></tbody></table></div>
+<h4 data-line="1346" id="section-12-4" class="subhead">12.4 Champion 内部推动者机制</h4>
+<p data-line="1348" class="">选择熟悉业务、愿意尝试 AI、具有一定组织影响力的员工，成为首批使用者和内部推广者。</p>
+<p data-line="1350" class="">内部推动者的职责包括发现业务用例、实际使用、反馈问题、沉淀最佳实践、培训其他员工以及推动业务流程改进。</p>
+<h4 data-line="1352" id="section-12-5" class="subhead">12.5 企业 AI 组织角色</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="角色 / 职责"><table data-columns="2"><thead><tr data-line="1354"><th scope="col">角色</th><th scope="col">职责</th></tr></thead><tbody><tr data-line="1355"><td>Executive Sponsor</td><td>管理支持与资源协调</td></tr><tr data-line="1356"><td>Business Owner</td><td>业务目标与价值验收</td></tr><tr data-line="1357"><td>Product Owner</td><td>产品设计与持续迭代</td></tr><tr data-line="1358"><td>Solution Engineer</td><td>技术实施与系统交付</td></tr><tr data-line="1359"><td>AI Champion</td><td>业务实践及内部推广</td></tr><tr data-line="1360"><td>IT / Security</td><td>系统、安全及权限</td></tr><tr data-line="1361"><td>End User</td><td>实际业务使用</td></tr><tr data-line="1362"><td>Governance Owner</td><td>治理规则及责任管理</td></tr></tbody></table></div>
+<h4 data-line="1364" id="section-12-6" class="subhead">12.6 AI Center of Excellence 卓越中心</h4>
+<p data-line="1366" class="">CoE 是企业集中沉淀 AI 能力、实施标准、治理规则、知识资产及最佳实践的组织机制。</p>
+<p data-line="1368" class="">核心资产：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="资产 / 作用"><table data-columns="2"><thead><tr data-line="1370"><th scope="col">资产</th><th scope="col">作用</th></tr></thead><tbody><tr data-line="1371"><td>AI 用例库</td><td>沉淀成功业务场景</td></tr><tr data-line="1372"><td>Prompt 库</td><td>共享任务指令</td></tr><tr data-line="1373"><td>Context 知识库</td><td>共享业务信息</td></tr><tr data-line="1374"><td>Skills 库</td><td>复用专业能力</td></tr><tr data-line="1375"><td>MCP 与工具库</td><td>共享外部连接</td></tr><tr data-line="1376"><td>Agent 组件库</td><td>复用智能体架构</td></tr><tr data-line="1377"><td>Evals 测试库</td><td>统一质量标准</td></tr><tr data-line="1378"><td>治理规则库</td><td>管理安全与权限</td></tr><tr data-line="1379"><td>最佳实践库</td><td>传播成功经验</td></tr><tr data-line="1380"><td>培训体系</td><td>提升组织能力</td></tr><tr data-line="1381"><td>ROI 数据库</td><td>记录业务收益</td></tr></tbody></table></div>
+<h4 data-line="1383" id="section-12-7" class="subhead">12.7 企业 AI 推广指标体系</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="一级指标 / 二级指标"><table data-columns="2"><thead><tr data-line="1385"><th scope="col">一级指标</th><th scope="col">二级指标</th></tr></thead><tbody><tr data-line="1386"><td>Activation</td><td>首次使用率、首次成功任务率</td></tr><tr data-line="1387"><td>Adoption</td><td>活跃用户、核心功能使用率</td></tr><tr data-line="1388"><td>Retention</td><td>持续使用率</td></tr><tr data-line="1389"><td>Depth</td><td>人均有效任务数、流程覆盖率</td></tr><tr data-line="1390"><td>Productivity</td><td>工时节省、业务处理量</td></tr><tr data-line="1391"><td>Quality</td><td>准确率、错误率、返工率</td></tr><tr data-line="1392"><td>Satisfaction</td><td>用户满意度</td></tr><tr data-line="1393"><td>Value</td><td>ROI、单位任务成本</td></tr><tr data-line="1394"><td>Expansion</td><td>新增场景、覆盖部门</td></tr><tr data-line="1395"><td>Governance</td><td>越权操作、违规事件</td></tr></tbody></table></div>
+<p data-line="1397" class="">应重点观察实际业务结果，而非仅关注模型调用次数或账号开通数量。</p>
+<h4 data-line="1399" id="section-12-8" class="subhead">12.8 企业级 AI 治理</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="治理维度 / 设计内容"><table data-columns="2"><thead><tr data-line="1401"><th scope="col">治理维度</th><th scope="col">设计内容</th></tr></thead><tbody><tr data-line="1402"><td>身份治理</td><td>统一身份认证、用户生命周期</td></tr><tr data-line="1403"><td>权限治理</td><td>角色权限、最小权限</td></tr><tr data-line="1404"><td>数据治理</td><td>数据分类、隔离及授权</td></tr><tr data-line="1405"><td>隐私治理</td><td>个人信息及敏感数据保护</td></tr><tr data-line="1406"><td>模型治理</td><td>模型准入与使用规范</td></tr><tr data-line="1407"><td>工具治理</td><td>工具白名单与审批</td></tr><tr data-line="1408"><td>知识治理</td><td>来源、版本、更新周期</td></tr><tr data-line="1409"><td>成本治理</td><td>部门预算、任务预算</td></tr><tr data-line="1410"><td>审计治理</td><td>行为与操作记录</td></tr><tr data-line="1411"><td>质量治理</td><td>测试、评估及验收</td></tr><tr data-line="1412"><td>变更治理</td><td>版本发布及回滚</td></tr><tr data-line="1413"><td>组织治理</td><td>责任主体、培训及异常上报</td></tr></tbody></table></div>
+<h4 data-line="1415" id="section-12-9" class="subhead">12.9 企业 AI 持续迭代闭环</h4>
+<p data-line="1417" class="sequence">发现业务机会 → 筛选用例 → 构建试点 → 验证价值 → 沉淀标准 → 推广应用 → 收集反馈 → 优化系统 → 扩展新业务场景。</p>
+<p data-line="1419" class="callout">核心原则：AI 项目的成功不仅取决于系统能否运行，还取决于组织是否持续采用，并能够获得可衡量的业务收益。</p>
+<p data-line="1421" class="callout">标准产出物：企业推广计划、培训体系、Champion 机制、AI 能力资产库、采用指标工作台、企业 AI 治理规范、商业价值报告。</p>
+<p data-line="1423" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-7" ><summary><h2 data-line="1425">第七篇：完整的 AI 产品工作流程</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="1427" id=heading-1427>13. AI 产品十八步标准工作流程</h3>
+<div class="workflow" hidden><h4>按阶段浏览</h4><div class="workflow-tabs" aria-label="工作阶段"></div><div class="workflow-panel"></div></div>
+<h4 data-line="1429" id="phase-1" class="subhead">阶段一：业务发现与价值定义</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="步骤 / 核心工作 / 关键方法 / 交付物"><table data-columns="4"><thead><tr data-line="1431"><th scope="col">步骤</th><th scope="col">核心工作</th><th scope="col">关键方法</th><th scope="col">交付物</th></tr></thead><tbody><tr data-line="1432" id="step-01"><td>01 发现业务问题</td><td>识别业务痛点及影响</td><td>数据、历史、对比</td><td>业务调研报告</td></tr><tr data-line="1433" id="step-02"><td>02 筛选 AI 用例</td><td>判断是否适合 AI</td><td>适用性及价值评分</td><td>AI 用例评估表</td></tr><tr data-line="1434" id="step-03"><td>03 测量业务基线</td><td>记录原始效率与质量</td><td>Baseline</td><td>业务基线报告</td></tr><tr data-line="1435" id="step-04"><td>04 定义成功标准</td><td>明确目标及验收要求</td><td>KPI、ROI、风险阈值</td><td>试点目标与验收方案</td></tr></tbody></table></div>
+<p data-line="1437" class="callout">阶段验收：业务问题真实、用例具有价值、数据可获得、实施条件满足、成功标准明确。</p>
+<h4 data-line="1439" id="phase-2" class="subhead">阶段二：AI 产品架构设计</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="步骤 / 核心工作 / 关键方法 / 交付物"><table data-columns="4"><thead><tr data-line="1441"><th scope="col">步骤</th><th scope="col">核心工作</th><th scope="col">关键方法</th><th scope="col">交付物</th></tr></thead><tbody><tr data-line="1442" id="step-05"><td>05 人机协作设计</td><td>明确职责、授权与审批</td><td>4D、自主程度设计</td><td>人机职责及权限矩阵</td></tr><tr data-line="1443" id="step-06"><td>06 平台与模型选型</td><td>选择应用形态及模型</td><td>模型评估、成本分析</td><td>平台与模型选型报告</td></tr><tr data-line="1444" id="step-07"><td>07 Prompt 设计</td><td>定义任务处理要求</td><td>模板、结构化输出</td><td>Prompt 配置库</td></tr><tr data-line="1445" id="step-08"><td>08 Context 设计</td><td>定义知识与信息体系</td><td>RAG、Memory</td><td>上下文架构</td></tr><tr data-line="1446" id="step-09"><td>09 Agent 架构设计</td><td>定义智能体及工作流程</td><td>路由、编排、并行</td><td>Agent 架构及定义表</td></tr><tr data-line="1447" id="step-10"><td>10 能力扩展设计</td><td>接入业务操作能力</td><td>API、Tool、MCP、Skills</td><td>能力及技能清单</td></tr></tbody></table></div>
+<p data-line="1449" class="callout">阶段验收：业务职责明确、技术方案可行、输入输出清晰、权限边界明确、任务可执行、架构复杂度合理。</p>
+<h4 data-line="1451" id="phase-3" class="subhead">阶段三：质量体系与工程实现</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="步骤 / 核心工作 / 关键方法 / 交付物"><table data-columns="4"><thead><tr data-line="1453"><th scope="col">步骤</th><th scope="col">核心工作</th><th scope="col">关键方法</th><th scope="col">交付物</th></tr></thead><tbody><tr data-line="1454" id="step-11"><td>11 建立评估体系</td><td>定义 AI 质量标准</td><td>Evals、测试集、评分器</td><td>评估指标与测试集</td></tr><tr data-line="1455" id="step-12"><td>12 建设运行体系</td><td>支持可靠执行</td><td>Harness、状态机、调度</td><td>运行及治理架构</td></tr><tr data-line="1456" id="step-13"><td>13 实现产品功能</td><td>开发、测试、部署</td><td>AI 原生软件工程</td><td>可运行的 AI 产品</td></tr></tbody></table></div>
+<p data-line="1458" class="callout">阶段验收：功能测试通过、AI 评估达标、重大风险得到控制、成本可控、任务可追溯、异常可处理。</p>
+<p data-line="1460" class="">评估设计应在开发前建立，并在开发过程中持续使用，而不是等到功能完成后才制定标准。</p>
+<h4 data-line="1462" id="phase-4" class="subhead">阶段四：真实业务验证与交付</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="步骤 / 核心工作 / 关键方法 / 交付物"><table data-columns="4"><thead><tr data-line="1464"><th scope="col">步骤</th><th scope="col">核心工作</th><th scope="col">关键方法</th><th scope="col">交付物</th></tr></thead><tbody><tr data-line="1465" id="step-14"><td>14 真实业务试点</td><td>验证实际使用情况</td><td>Pilot、用户反馈</td><td>试点执行报告</td></tr><tr data-line="1466" id="step-15"><td>15 验证商业价值</td><td>对比实施前后差异</td><td>Baseline、ROI</td><td>商业价值报告</td></tr><tr data-line="1467" id="step-16"><td>16 交付与知识移交</td><td>让业务方能够独立使用</td><td>培训、运维移交</td><td>正式交付文档</td></tr></tbody></table></div>
+<p data-line="1469" class="callout">阶段验收：真实用户能够完成任务、业务目标达到约定要求、风险得到控制、责任与维护方式明确。</p>
+<h4 data-line="1471" id="phase-5" class="subhead">阶段五：组织推广与持续迭代</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="步骤 / 核心工作 / 关键方法 / 交付物"><table data-columns="4"><thead><tr data-line="1473"><th scope="col">步骤</th><th scope="col">核心工作</th><th scope="col">关键方法</th><th scope="col">交付物</th></tr></thead><tbody><tr data-line="1474" id="step-17"><td>17 企业推广</td><td>扩大用户采用范围</td><td>Champion、CoE</td><td>企业推广计划</td></tr><tr data-line="1475" id="step-18"><td>18 扩展及持续优化</td><td>增加新场景与能力</td><td>数据反馈、持续评估</td><td>产品迭代计划</td></tr></tbody></table></div>
+<p data-line="1477" class="callout">阶段验收：核心业务持续使用、运营成本可控、业务价值可持续、治理体系满足扩展要求。</p>
+<p data-line="1479" class="">十八步流程是完整工作框架，并非严格的瀑布式流程。产品设计、工程实现、评估、安全及商业验证可以并行进行，并根据反馈反复迭代。</p>
+<p data-line="1481" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-8" ><summary><h2 data-line="1483">第八篇：AI 产品标准交付物体系</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="1485" id=heading-1485>14. AI 产品经理交付物清单</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="编号 / 交付物 / 对应体系"><table data-columns="3"><thead><tr data-line="1487"><th scope="col">编号</th><th scope="col">交付物</th><th scope="col">对应体系</th></tr></thead><tbody><tr data-line="1488"><td>D01</td><td>业务问题定义报告</td><td>AI 基础</td></tr><tr data-line="1489"><td>D02</td><td>AI 需求适用性评估表</td><td>AI 基础</td></tr><tr data-line="1490"><td>D03</td><td>AI 能力与局限矩阵</td><td>AI 基础</td></tr><tr data-line="1491"><td>D04</td><td>人机职责划分表</td><td>人机协作</td></tr><tr data-line="1492"><td>D05</td><td>权限与人工审批规则</td><td>人机协作</td></tr><tr data-line="1493"><td>D06</td><td>应用形态与模型选型报告</td><td>模型选型</td></tr><tr data-line="1494"><td>D07</td><td>模型路由策略</td><td>模型选型</td></tr><tr data-line="1495"><td>D08</td><td>Token 与成本模型</td><td>模型选型</td></tr><tr data-line="1496"><td>D09</td><td>Prompt 配置库</td><td>Prompt</td></tr><tr data-line="1497"><td>D10</td><td>输入输出规范</td><td>Prompt</td></tr><tr data-line="1498"><td>D11</td><td>上下文架构图</td><td>Context</td></tr><tr data-line="1499"><td>D12</td><td>知识库及检索策略</td><td>Context</td></tr><tr data-line="1500"><td>D13</td><td>记忆管理体系</td><td>Context</td></tr><tr data-line="1501"><td>D14</td><td>Agent 架构图</td><td>Agent</td></tr><tr data-line="1502"><td>D15</td><td>Agent 职责定义表</td><td>Agent</td></tr><tr data-line="1503"><td>D16</td><td>Agent 任务工作流</td><td>Agent</td></tr><tr data-line="1504"><td>D17</td><td>Agent 通信及交接规范</td><td>Agent</td></tr><tr data-line="1505"><td>D18</td><td>工具能力清单</td><td>能力扩展</td></tr><tr data-line="1506"><td>D19</td><td>MCP 接入清单</td><td>能力扩展</td></tr><tr data-line="1507"><td>D20</td><td>Skills 技能库</td><td>能力扩展</td></tr><tr data-line="1508"><td>D21</td><td>任务调度与状态机</td><td>Harness</td></tr><tr data-line="1509"><td>D22</td><td>异常处理规则</td><td>Harness</td></tr><tr data-line="1510"><td>D23</td><td>运行监控与审计体系</td><td>Harness</td></tr><tr data-line="1511"><td>D24</td><td>安全与权限架构</td><td>Harness</td></tr><tr data-line="1512"><td>D25</td><td>产品需求文档 PRD</td><td>软件工程</td></tr><tr data-line="1513"><td>D26</td><td>系统技术架构及开发计划</td><td>软件工程</td></tr><tr data-line="1514"><td>D27</td><td>自动化软件测试集</td><td>软件工程</td></tr><tr data-line="1515"><td>D28</td><td>部署与运维文档</td><td>软件工程</td></tr><tr data-line="1516"><td>D29</td><td>AI 评估指标体系</td><td>Evaluation</td></tr><tr data-line="1517"><td>D30</td><td>AI 评分与验收模型</td><td>Evaluation</td></tr><tr data-line="1518"><td>D31</td><td>AI 评估测试集</td><td>Evaluation</td></tr><tr data-line="1519"><td>D32</td><td>回归测试及验收报告</td><td>Evaluation</td></tr><tr data-line="1520"><td>D33</td><td>业务基线报告</td><td>客户交付</td></tr><tr data-line="1521"><td>D34</td><td>AI 试点方案</td><td>客户交付</td></tr><tr data-line="1522"><td>D35</td><td>ROI 测算与验证报告</td><td>客户交付</td></tr><tr data-line="1523"><td>D36</td><td>风险登记及正式交付报告</td><td>客户交付</td></tr><tr data-line="1524"><td>D37</td><td>企业推广与培训方案</td><td>企业推广</td></tr><tr data-line="1525"><td>D38</td><td>用户采用指标体系</td><td>企业推广</td></tr><tr data-line="1526"><td>D39</td><td>AI 能力资产库</td><td>企业推广</td></tr><tr data-line="1527"><td>D40</td><td>企业 AI 治理规范</td><td>企业推广</td></tr></tbody></table></div>
+<p data-line="1529" class="">不同复杂度的产品可以裁剪或合并交付物，无需为了流程完整而机械地创建所有文档。</p>
+<p data-line="1531" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-9" ><summary><h2 data-line="1533">第九篇：AI 产品成熟度模型</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="1535" id=heading-1535>15. AI 产品五级成熟度</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="等级 / 产品形态 / 核心能力"><table data-columns="3"><thead><tr data-line="1537"><th scope="col">等级</th><th scope="col">产品形态</th><th scope="col">核心能力</th></tr></thead><tbody><tr data-line="1538"><td>M1</td><td>基础 AI 应用</td><td>问答、内容生成、Prompt</td></tr><tr data-line="1539"><td>M2</td><td>知识增强应用</td><td>知识库、RAG、上下文管理</td></tr><tr data-line="1540"><td>M3</td><td>AI 工作流</td><td>工具调用、标准业务流程</td></tr><tr data-line="1541"><td>M4</td><td>Agent 系统</td><td>动态规划、执行、反馈与评估</td></tr><tr data-line="1542"><td>M5</td><td>成熟 AI 业务系统</td><td>可靠运行、安全治理、价值验证</td></tr></tbody></table></div>
+<h4 data-line="1544" id="section-15-1" class="subhead">15.1 成熟度评估维度</h4>
+<div class="table-wrap" tabindex="0" role="region" aria-label="评估维度 / 参考权重"><table data-columns="2"><thead><tr data-line="1546"><th scope="col">评估维度</th><th scope="col">参考权重</th></tr></thead><tbody><tr data-line="1547"><td>业务价值</td><td>15%</td></tr><tr data-line="1548"><td>模型与 Prompt 能力</td><td>10%</td></tr><tr data-line="1549"><td>上下文治理</td><td>10%</td></tr><tr data-line="1550"><td>Agent 架构与执行</td><td>10%</td></tr><tr data-line="1551"><td>工具及技能体系</td><td>10%</td></tr><tr data-line="1552"><td>Harness 运行能力</td><td>15%</td></tr><tr data-line="1553"><td>Evaluation 评估体系</td><td>15%</td></tr><tr data-line="1554"><td>安全与权限治理</td><td>10%</td></tr><tr data-line="1555"><td>用户采用及持续运营</td><td>5%</td></tr></tbody></table></div>
+<p data-line="1557" class="">每个维度按照实际证据进行评分，而不是根据已经设计的功能数量进行评分。</p>
+<p data-line="1559" class="">生产级成熟度必须同时具备真实运行、质量达标、安全合规及业务价值证据。</p>
+<p data-line="1561" class="">一个简单但稳定、能够创造实际收益的工作流产品，可能比复杂但无法稳定执行的多智能体系统更有商业价值。</p>
+<p data-line="1563" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-10" ><summary><h2 data-line="1565">第十篇：AI 产品设计核心原则</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<section class="topic"><h3 data-line="1567" id=heading-1567>16. 十二条核心设计原则</h3>
+<h4 data-line="1569" class="minor">01. 业务价值优先</h4>
+<p data-line="1571" class="">先定义问题及业务价值，再判断是否需要 AI。</p>
+<h4 data-line="1573" class="minor">02. AI 能力与业务需求匹配</h4>
+<p data-line="1575" class="">避免使用模型处理确定性程序能够更可靠完成的工作。</p>
+<h4 data-line="1577" class="minor">03. 人机协作优先于盲目自动化</h4>
+<p data-line="1579" class="">根据任务风险、复杂度及可验证性分配职责。</p>
+<h4 data-line="1581" class="minor">04. 模型选型以真实任务为依据</h4>
+<p data-line="1583" class="">综合衡量质量、成本、效率及稳定性。</p>
+<h4 data-line="1585" class="minor">05. Prompt 资产化</h4>
+<p data-line="1587" class="">将任务指令沉淀为可配置、可测试、可复用的产品能力。</p>
+<h4 data-line="1589" class="minor">06. 上下文精准化</h4>
+<p data-line="1591" class="">为模型提供任务真正需要的信息。</p>
+<h4 data-line="1593" class="minor">07. 架构最简化</h4>
+<p data-line="1595" class="">在满足需求的前提下控制智能体数量及系统复杂度。</p>
+<h4 data-line="1597" class="minor">08. 能力组件化</h4>
+<p data-line="1599" class="">通过 Tool、MCP、Skills 等方式实现专业能力复用。</p>
+<h4 data-line="1601" class="minor">09. 执行工程化</h4>
+<p data-line="1603" class="">建立任务状态、调度、异常、权限、恢复及监控体系。</p>
+<h4 data-line="1605" class="minor">10. 质量可量化</h4>
+<p data-line="1607" class="">建立测试集、评估指标、验收标准及回归机制。</p>
+<h4 data-line="1609" class="minor">11. 商业价值可验证</h4>
+<p data-line="1611" class="">通过业务基线、真实试点及 ROI 证明价值。</p>
+<h4 data-line="1613" class="minor">12. 组织能力可持续</h4>
+<p data-line="1615" class="">沉淀知识、方法、工具、培训及治理机制，使 AI 成为组织长期能力。</p>
+<p data-line="1617" class="separator" aria-hidden="true">⸻</p>
+</section>
+</div></details>
+<details class="part" id="part-11" ><summary><h2 data-line="1619">总结</h2><span class="toggle" aria-hidden="true"></span></summary><div class="part-body">
+<p data-line="1621" class="">AI 产品设计不是简单地将大语言模型接入业务系统，也不是单纯设计 Prompt 或构建智能体。</p>
+<p data-line="1623" class="">完整的 AI 产品设计能力包含五个层级：</p>
+<p data-line="1625" class="">基础与决策层，解决是否值得做的问题。</p>
+<p data-line="1627" class="">产品设计层，解决应该如何设计的问题。</p>
+<p data-line="1629" class="">工程实现层，解决如何落地并可靠运行的问题。</p>
+<p data-line="1631" class="">质量治理层，解决如何验证准确性、稳定性及安全性的问题。</p>
+<p data-line="1633" class="">交付与商业价值层，解决如何实现实际业务收益并持续扩展的问题。</p>
+<p data-line="1635" class="">最终形成完整闭环：</p>
+<p data-line="1637" class="sequence">业务问题定义 → AI 用例筛选 → 商业价值预判 → 人机协作设计 → 模型选型 → Prompt 工程 → Context 工程 → Agent 架构 → 能力扩展 → Harness 工程 → 软件实现 → Evaluation → 业务试点 → 商业价值验证 → 客户交付 → 企业推广 → 持续迭代。</p>
+<p data-line="1639" class="">最终目标不是构建一个看起来智能的系统，而是构建一个能够解决真实业务问题、持续可靠运行、质量可以验证、风险能够控制，并且创造实际商业价值的 AI 产品。</p>
+</div></details>
+</article></main>
+<footer class="bottom"><div class="shell"><span>杨浩 · 作品集</span><a href="#top">返回顶部</a></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-heading"><div class="dialog-heading"><h2 id="search-heading">搜索全文</h2><form method="dialog"><button>关闭</button></form></div><label class="visually-hidden" for="query">输入关键词</label><input id="query" type="search" placeholder="例如 ROI、Harness、业务基线"><div id="search-status" aria-live="polite"></div><div id="matches"></div></dialog>
+<dialog id="toc-dialog" aria-labelledby="toc-heading"><div class="dialog-heading"><h2 id="toc-heading">文章目录</h2><form method="dialog"><button>关闭</button></form></div><nav id="mobile-links" aria-label="移动目录"></nav></dialog>
+<dialog id="original-dialog" aria-labelledby="original-heading"><div class="dialog-heading"><h2 id="original-heading">原文</h2><form method="dialog"><button>关闭</button></form></div><textarea id="original-text" aria-label="原文，可手动复制" readonly style="width:100%;height:47dvh;font:inherit"></textarea></dialog>
+<script type="application/json" id="source-text">"AI 产品设计与工程化方法论 \n\n五大知识层级 · 十二大知识体系 · 十八步产品工作流程\n\n⸻\n\n第一篇：AI 产品知识体系总纲\n\n1. 五大知识层级\n\n知识层级\t核心解决的问题\t知识体系\nL1 基础与决策层\t为什么做、是否应该做\tAI 基础认知、人机协作、平台与模型选型\nL2 产品设计层\tAI 产品应该如何设计\tPrompt、Context、Agent、能力扩展\nL3 工程实现层\tAI 产品如何实现并可靠运行\tHarness、AI 原生软件开发\nL4 质量治理层\t如何证明 AI 产品有效、可靠\tEvaluation\nL5 交付与商业价值层\t如何交付、推广并创造价值\tAI 解决方案交付、企业 AI 推广\n\n2. 十二大知识体系\n\n编号\t知识体系\t英文名称\t核心问题\n01\tAI 基础认知\tAI Foundations\tAI 能不能做？\n02\t人机协作设计\tHuman-AI Collaboration\t人与 AI 分别做什么？\n03\t平台与模型选型工程\tAI Platform & Model Engineering\t使用什么平台和模型？\n04\t提示词工程\tPrompt Engineering\t按照什么要求做？\n05\t上下文工程\tContext Engineering\t依据什么信息做？\n06\t智能体架构\tAgent Architecture\t按照什么流程做？\n07\tAI 能力扩展体系\tTool Use / MCP / Skills\t使用什么工具和技能做？\n08\t智能体运行工程\tHarness Engineering\t如何持续、可靠地做？\n09\tAI 原生软件开发工程\tAI-native Software Engineering\t如何实现产品？\n10\tAI 评估工程\tEvaluation Engineering\t做得怎么样？\n11\tAI 解决方案与客户交付\tAI Solution Delivery\t是否解决了真实业务问题？\n12\t企业 AI 推广与商业价值\tEnterprise AI Adoption\t如何持续扩大商业价值？\n\n这十二个体系并非独立存在，而是共同组成 AI 产品的完整生命周期。\n\n⸻\n\n第二篇：L1 基础与决策层\n\n01. AI 基础认知\n\n1.1 现代生成式 AI 是什么\n\n现代生成式 AI 是通过训练学习数据中的规律、知识关联及其他模式，并根据输入信息生成相应内容的人工智能系统。\n\n大语言模型是现代生成式 AI 的重要组成部分，被称为大模型是因为包含十亿个参数，其基本工作机制是根据当前上下文预测后续 Token，逐步形成文本、代码、分析结果或工具调用指令。\n\n模型生成的内容并不天然等于真实事实。\n\n完整的 AI 应用通常包含：\n\n* 大语言模型：理解、生成、分析与推理。\n* 上下文系统：提供任务所需要的信息。\n* 工具系统：执行模型自身无法完成的操作。\n* 业务规则：约束模型行为。\n* 评估系统：验证任务执行质量。\n* 运行环境：支持任务执行与状态管理。\n\n1.2 AI 的核心能力\n\n能力\t说明\t应用场景\n信息理解\t理解自然语言及非结构化信息\t合同、制度、用户需求\n信息提取\t提取指定字段与关键事实\t发票、简历、业务单据\n信息分类\t根据标准识别信息类别\t工单、风险、用户意图\n信息生成\t根据要求生成内容\t报告、文案、代码\n信息转换\t改变信息语言、形式或结构\t翻译、摘要、格式转换\n分析推理\t根据已有信息分析问题\t异常分析、策略制定\n任务规划\t将目标拆解为执行步骤\t项目计划、复杂任务\n工具调用\t通过运行环境使用外部能力\t查询、计算、系统操作\n多模态理解\t处理文本以外的输入\t图片、音频、文档\n反馈优化\t根据执行结果重新调整方案\t策略迭代、错误修复\n\n1.3 现代生成式 AI 的局限与产品处置\n\nAI 局限\t可能产生的问题\t产品处置方式\t对应技术\n知识时效限制\t使用过期信息\t获取最新数据\tSearch、API、RAG、MCP\n知识覆盖不足\t缺少专业行业知识\t建立专业知识库\tRAG、Skills\n模型幻觉\t生成不存在的事实\t证据约束与事实核验\tGrounding、Evals\n计算不可靠\t金额、公式计算错误\t交由确定性程序\tCode、Calculator\n上下文容量有限\t遗漏历史信息\t筛选、压缩与检索\tContext Engineering\n缺少持久记忆\t无法持续保存任务状态\t外部记忆与持久化\tMemory、Database\n输出不确定\t相同输入产生不同结果\t结构化输出与重复测试\tSchema、Evals\n外部操作受限\t无法直接执行业务\t接入业务操作能力\tTool Use、API、MCP\n长任务不稳定\t中断、遗忘、重复执行\t状态保存与任务恢复\tHarness\n自主判断存在风险\t产生错误决策\t权限控制与人工审核\tHuman-in-the-loop\n容易受到恶意指令影响\t越权、信息泄露\t指令隔离与安全治理\tGuardrails、Sandbox\n缺少责任主体\t错误决策责任不明确\t建立责任与审批机制\tGovernance\n\n需要注意：上述技术只能缓解对应局限，不能保证完全消除模型错误。\n\n1.4 业务问题的定义方法\n\nAI 产品设计首先需要定义业务问题，而不是首先选择 AI 技术。\n\n可以从三个维度分析问题：\n\n维度\t分析内容\n数据\t当前问题的发生频率、影响范围、成本与损失\n历史\t问题如何产生、如何演变、此前采用过什么方案\n对比\t不同人员、流程、系统及行业方案之间的差异\n\n定义问题时需要明确：问题发生在哪里、影响哪些用户、为什么产生、造成什么损失，以及现有解决方案为什么不足。\n\n1.5 AI 需求适用性评估\n\n评估维度\t参考权重\n非结构化信息处理需求\t15%\n业务规则难以完全穷举\t15%\n人工重复工作量\t15%\n结果可验证性\t20%\n数据准备程度\t15%\n错误风险可控性\t10%\n潜在商业价值\t10%\n\n每项按照1—5分进行评估。\n\n综合评分 = Σ（维度评分 ÷ 5 × 权重）× 100。\n\n参考判断标准：\n\n综合评分\t建议方案\n80—100\t优先探索 AI 解决方案\n60—79\t建议采用人机协作或混合方案\n40—59\t补充数据与实施条件后重新评估\n低于40\t优先考虑传统软件或人工处理\n\n重大安全风险、法律限制和数据授权问题应作为独立否决条件，不能仅依赖加权评分。\n\n1.6 AI 与传统软件的职责边界\n\n业务特点\t推荐实现方式\n规则明确、计算确定\t程序、规则引擎\n大规模结构化数据处理\t数据库、数据处理程序\n非结构化信息理解\t大语言模型\n复杂业务分析与建议\t大语言模型＋专业知识\n高风险业务决策\t人工＋规则＋AI 辅助\n复杂动态任务执行\tAgent＋工具＋运行环境\n\n核心原则：不是所有需求都应该使用 AI，而是应该选择最适合解决问题的技术。\n\n标准产出物：业务问题定义、AI 适用性评估表、能力与局限矩阵、技术方案对比表。\n\n⸻\n\n02. 人机协作设计\n\n2.1 人机协作的4D框架\n\n能力\t含义\t产品设计重点\nDelegation 委派\t判断哪些任务适合交给 AI\t任务分工、授权范围\nDescription 描述\t清楚表达目标和执行要求\t需求、Prompt、验收标准\nDiscernment 辨别\t判断 AI 的结果和行为是否正确\t评估、事实校验、人工审核\nDiligence 尽责\t对 AI 使用及结果承担责任\t权限、安全、责任主体\n\nDelegation：任务委派\n\n明确任务目标、复杂程度、AI 能力、风险及是否需要人工参与。\n\nDescription：任务描述\n\n不仅描述需要什么结果，还需要描述业务背景、执行过程、约束条件和交付标准。\n\nDiscernment：结果辨别\n\n从事实准确性、专业合理性、执行行为、业务价值等维度判断结果。\n\nDiligence：责任治理\n\n明确谁授权、谁审核、谁执行、谁对最终结果负责。\n\n2.2 人机协作的三种方式\n\n模式\t定义\t示例\nAutomation 自动化\tAI 执行被明确委派的任务\t自动整理业务日报\nAugmentation 增强\t人与 AI 共同完成工作\t共同分析经营异常\nAgency 自主代理\tAI 在授权范围内规划并执行\t自动监控并处理低风险异常\n\n三种方式可以同时存在于同一个业务系统中。\n\n2.3 AI 自主程度设计\n\n等级\t人机协作方式\tAI 权限\nA0\t人工独立完成\t不参与\nA1\tAI 提供信息\t只读\nA2\tAI 提供建议\t分析与生成\nA3\tAI 制定方案，人工确认\t待审批执行\nA4\tAI 在授权范围内自主处理\t受限执行\nA5\tAI 持续执行复杂任务\t动态规划、受控操作、异常升级\n\n自主程度越高，对评估、安全、运行环境和授权机制的要求越高。\n\n自主程度并不等于产品成熟度，高风险场景长期保留人工决策可能是最合理的设计。\n\n2.4 人机职责矩阵\n\n工作内容\t人的职责\tAI 的职责\n业务目标\t确定目标\t提供参考\n任务规划\t制定约束\t拆解任务\n数据分析\t监督质量\t执行分析\n方案制定\t判断方向\t生成方案\n业务决策\t承担责任\t提供决策支持\n任务执行\t授权与监督\t授权内执行\n异常处理\t重大异常决策\t识别及初步处理\n结果验收\t最终确认\t自动评估\n\n2.5 人工介入触发机制\n\n触发条件\t处理方式\n缺少关键业务信息\t请求补充\n超出权限范围\t拦截\n结果低于质量阈值\t优化或人工审核\n多个智能体结论冲突\t补充证据或人工决策\n命中重大风险规则\t强制暂停\n涉及重要资金操作\t人工审批\n涉及不可逆操作\t二次确认\n重复执行仍然失败\t终止并升级\n\n人工审核页面应包含任务目标、数据依据、建议方案、风险信息、预计影响、操作范围和审批结果。\n\n核心原则：AI 负责能够被有效委派的工作，人负责目标、授权、关键决策及最终责任。\n\n标准产出物：人机职责矩阵、自主程度定义、人工审批流程、权限规则表、异常升级机制。\n\n⸻\n\n03. AI 平台与模型选型工程\n\n3.1 AI 应用设计的前置决策\n\n在编写 Prompt 或设计 Agent 之前，需要明确四项决策。\n\n决策\t核心问题\nEntry Point 应用入口\t用户通过什么方式使用 AI？\nCapability 能力\tAI 需要具备哪些功能？\nModel 模型\t什么模型适合当前任务？\nContext 上下文\t模型需要获取哪些信息？\n\n3.2 AI 应用形态\n\n应用形态\t适用场景\t建设复杂度\nChat\t临时问答、信息分析\t低\nWorkspace\t持续性专业工作\t较低\nAPI Application\tAI 能力嵌入现有产品\t中\nAI Workflow\t标准化业务自动化\t中\nCustom Agent\t动态任务规划与执行\t较高\nManaged Agent\t使用托管智能体基础设施\t视需求而定\nMulti-Agent\t多任务、多专业能力协作\t高\n\n应优先选择能够满足业务需求的最简单应用形态。\n\n3.3 模型选型评估体系\n\n评估维度\t具体内容\nIntelligence\t理解、分析、推理及规划能力\nAccuracy\t事实准确性与任务通过率\nLatency\t响应速度与任务执行耗时\nCost\t输入、输出及缓存成本\nContext Window\t上下文容量与长文本理解\nTool Capability\t工具选择与参数生成能力\nMultimodal\t图片、文档、音频等处理能力\nReliability\t多次执行结果的稳定性\nRate Limit\t并发请求与吞吐量限制\nSecurity\t数据安全、隐私及部署要求\nAvailability\t服务可用性与故障恢复\nCompatibility\tAPI、SDK及工具生态兼容性\n\n模型选型需要使用真实业务测试集进行对比，不能只依赖公开排行榜。\n\n3.4 Model Routing 模型路由\n\n根据任务复杂度、风险、时效及成本动态分配模型。\n\n任务类型\t推荐能力\n简单分类、意图识别\t轻量模型\n字段提取、格式转换\t轻量模型或确定性程序\n常规分析、内容生成\t均衡模型\n复杂业务分析\t高能力模型\n多步骤任务规划\t高能力模型\n金额及公式计算\t确定性程序\n高风险决策\t模型＋规则＋人工\n\n模型路由还应考虑失败后的模型升级、服务降级及替代模型。\n\n3.5 Token 与成本管理\n\n模型调用成本通常由输入、输出、缓存以及其他收费项组成。\n\n基础计算公式：\n\n* 输入成本 = 输入 Token 数 ÷ 1,000,000 × 输入单价。\n* 输出成本 = 输出 Token 数 ÷ 1,000,000 × 输出单价。\n* 任务总成本 = 模型费用＋工具费用＋计算资源费用＋人工审核费用。\n\n更有业务价值的指标是：\n\n单位成功任务成本 = 总执行成本 ÷ 成功完成的任务数量。\n\n3.6 成本优化方法\n\n方法\t作用\nPrompt Caching\t降低重复处理上下文的成本\nBatch Processing\t优化非实时批量任务\nModel Routing\t不同任务分配不同模型\nContext Pruning\t删除无关上下文\nOutput Control\t控制不必要的输出\nDeterministic Code\t使用程序替代简单推理\nRate Limiting\t控制并发与请求量\nBudget Control\t限制任务及账户成本\nFailure Control\t减少无效重试及重复执行\n\n核心原则：模型选型追求的是质量、速度、稳定性和单位成功任务成本的综合最优。\n\n标准产出物：应用形态选型报告、模型评估矩阵、模型路由策略、成本测算模型、服务降级方案。\n\n⸻\n\n第三篇：L2 产品设计层\n\n04. 提示词工程\n\n4.1 Prompt Engineering 的定义\n\n提示词工程是通过设计、测试、管理和优化任务指令，使模型能够更加准确地理解目标，并在业务约束下完成任务的过程。\n\n产品级 Prompt 应具备可配置、可复用、可测试、可追溯和可迭代的特点。\n\n4.2 标准 Prompt 结构\n\n模块\t作用\nRole\t定义模型角色与职责\nObjective\t明确任务目标\nContext\t提供业务背景\nInput\t定义输入数据\nWorkflow\t描述执行步骤\nRules\t定义业务约束\nTools\t说明允许使用的工具\nExamples\t提供参考示例\nOutput\t规定输出结构\nEvaluation\t定义验收标准\nException\t定义异常处置方法\n\n4.3 常见提示词设计方法\n\n方法\t核心思想\t适用场景\nZero-shot\t直接提供任务指令\t简单任务\nFew-shot\t提供多个标准示例\t复杂分类与输出规范\nRole Prompting\t定义专业职责\t行业分析\nTask Decomposition\t拆分复杂任务\t多阶段执行\nPrompt Chaining\t串联多个提示词\t标准化业务流程\nStructured Prompt\t结构化组织指令\t复杂任务\nStructured Output\t定义输出字段及类型\t系统集成\nGrounding\t根据指定证据生成结果\t知识问答\nSelf-critique\t检查并修改生成结果\t报告与方案优化\nEvaluator Feedback\t根据独立评估反馈优化\t高质量内容生成\n\n模型自检不能替代独立的事实验证与确定性规则校验。\n\n4.4 Prompt 与业务规则分离\n\n规则类型\t推荐实现方式\n角色定义\tPrompt\n任务说明\tPrompt\n专业操作方法\tSkills\n金额限制\t规则引擎\n权限限制\t权限系统\n强制审批\t工作流系统\n输出格式\tSchema\n事实验证\t检索与校验工具\n执行限制\tHarness\n\n不能仅通过 Prompt 实现必须严格遵守的强制规则。\n\n4.5 Prompt 生命周期\n\n业务需求 → Prompt 设计 → 测试集验证 → 失败分析 → Prompt 优化 → 版本发布 → 线上监控 → 回归测试。\n\nPrompt 应与代码和业务规则一样进行版本管理。\n\n4.6 Prompt 配置库\n\n建议包含以下字段：\n\nPrompt 编号、名称、业务场景、所属 Agent、模板内容、输入变量、输出结构、关联工具、业务规则、测试集、评估结果、版本号、发布状态、修改人、修改时间及变更记录。\n\n4.7 标准任务模板\n\nRole： 你负责执行指定业务任务。\n\nObjective： 根据用户需求和授权范围完成任务。\n\nInput： 业务数据、任务目标、相关规则、授权范围。\n\nWorkflow：\n\n1. 检查输入信息是否完整。\n2. 获取需要的业务数据。\n3. 根据规则分析问题。\n4. 调用适当的工具。\n5. 校验执行结果。\n6. 输出结果和依据。\n\nRules： 不得编造数据，不得越权，不得绕过审核，不确定时明确说明。\n\nOutput： 任务结果、数据来源、风险等级、异常说明、后续建议。\n\nEvaluation： 结果准确、数据可追溯、符合规则、输出完整。\n\n核心原则：Prompt 应成为可以持续管理的业务配置资产，而不是一次性的自然语言指令。\n\n标准产出物：Prompt 模板库、输入输出规范、版本记录、Prompt 评估报告。\n\n⸻\n\n05. 上下文工程\n\n5.1 Context Engineering 的定义\n\n上下文工程是对模型执行任务时所需要的信息进行获取、筛选、组织、压缩、更新和管理的过程。\n\nPrompt 工程关注如何表达任务要求，上下文工程关注模型依据什么信息处理任务。\n\n5.2 上下文组成\n\n上下文类型\t主要内容\nSystem Context\t系统级指令、权限、规则\nUser Context\t用户目标、偏好、背景\nBusiness Context\t业务规则、专业知识、SOP\nReal-time Context\tAPI、数据库、实时信息\nHistorical Context\t历史记录及历史决策\nMemory Context\t长期有效的记忆\nTask Context\t当前任务目标、状态、进度\nAgent Context\t智能体职责、专属规则\nTool Context\t工具定义、调用方法\nEnvironment Context\t当前运行环境及资源状态\n\n5.3 Context、Memory、RAG、MCP 的区别\n\n技术\t核心作用\nContext\t当前推理所使用的信息\nMemory\t跨任务、跨会话保存信息\nRAG\t检索相关知识供模型使用\nMCP\t标准化连接外部资源和工具\nPrompt\t定义任务处理要求\nDatabase\t持久化存储业务事实及状态\n\n这些能力共同构成 AI 的信息体系，但不能相互完全替代。\n\n5.4 RAG 检索增强生成\n\nRAG 的典型流程：\n\n原始知识 → 文档解析 → 内容切分 → 元数据标注 → 建立索引 → 用户任务 → 相关知识检索 → 重排序 → 上下文构建 → 模型生成 → 证据校验。\n\n关键环节\t设计重点\nDocument Parsing\t文档结构与内容解析\nChunking\t文档切分方式与粒度\nMetadata\t时间、来源、版本、权限\nEmbedding\t语义向量表示\nIndex\t建立检索索引\nRetrieval\t召回相关知识\nReranking\t对检索结果进行重排序\nContextual Retrieval\t为片段补充必要背景\nGeneration\t依据检索结果生成内容\nVerification\t核查答案与引用依据\n\n5.5 知识库质量治理\n\n知识库并不是导入文档越多越好。\n\n应重点管理知识来源、真实性、完整性、时效性、适用范围、版本冲突、访问权限和更新周期。\n\n当不同来源的信息发生冲突时，需要建立来源优先级、适用范围判断和人工确认机制。\n\n5.6 Memory 记忆管理\n\n记忆类型\t内容\nWorking Memory\t当前任务临时信息\nSemantic Memory\t长期事实与知识\nEpisodic Memory\t历史事件与执行经历\nProcedural Memory\t可复用的操作方法\n\n记忆管理生命周期：\n\n信息识别 → 价值判断 → 提取 → 存储 → 检索 → 更新 → 过期处理或删除。\n\n模型自身的上下文窗口不等同于持久化记忆。\n\n5.7 长任务上下文管理\n\n方法\t作用\nCompaction\t压缩历史信息\nStructured Notes\t保存结构化任务笔记\nJust-in-time Retrieval\t在需要时检索信息\nSubagents\t隔离不同任务上下文\nContext Pruning\t删除低价值信息\nContext Isolation\t防止任务和权限污染\nCheckpoint\t保存任务执行状态\nContext Priority\t按任务相关性分配上下文\n\n5.8 上下文质量评估\n\n评估指标\t含义\nRecall\t是否检索到必要信息\nPrecision\t检索信息是否相关\nFreshness\t信息是否及时\nCompleteness\t是否缺少关键事实\nConsistency\t不同信息是否冲突\nGroundedness\t输出是否有证据支持\nToken Efficiency\t上下文使用是否高效\n\n核心原则：不是给模型越多信息越好，而是提供当前任务需要的、准确、有效且具有合法访问权限的信息。\n\n标准产出物：上下文架构图、上下文分类表、知识库结构、检索策略、记忆管理规则、数据来源优先级。\n\n⸻\n\n06. 智能体架构\n\n6.1 从 LLM 到 Agent\n\n系统形态\t特征\nLLM\t根据输入生成输出\nAI Assistant\t提供交互与任务辅助\nAI Workflow\t按预设工作流程执行\nAI Agent\t动态规划、使用工具并根据反馈调整\nMulti-Agent System\t多个智能体协作完成复杂任务\n\nWorkflow 主要由预定义流程控制，Agent 则允许模型动态决定下一步行动。\n\n二者可以在同一个系统中组合使用。\n\n6.2 Agent 的组成\n\n一个完整的 Agent 通常包含：\n\n组成模块\t作用\nModel\t理解、推理和规划\nObjective\t定义目标\nPrompt\t定义任务要求\nContext\t提供相关信息\nMemory\t保存历史经验\nPlanner\t拆解和规划任务\nTools\t执行外部操作\nSkills\t提供专业方法\nEvaluator\t评估结果\nState\t记录任务状态\nPermission\t控制执行权限\nRuntime\t提供执行环境\n\n6.3 Agent 工作循环\n\nObserve 感知 → Plan 规划 → Act 行动 → Feedback 反馈 → Evaluate 评估。\n\n评估通过则完成任务；评估不通过，则重新规划、优化执行或升级人工处理。\n\n循环应具备明确的任务终止条件、时间限制、成本限制及最大执行次数。\n\n6.4 五种核心工作流架构\n\n① Prompt Chaining：提示词链\n\n输入 → 模型1 → 结果校验 → 模型2 → 输出。\n\n适用于任务可以明确拆分，前一步输出是后一步输入的场景。\n\n优势：可控、易测试、易排查。\n\n局限：灵活性较低，前序错误可能向后传递。\n\n② Routing：路由分发\n\n用户任务 → 意图识别 → 路由判断 → 对应专业模块。\n\n适用于任务类型差异明显，需要根据不同业务类型分配处理能力的场景。\n\n优势：专业化、成本可控。\n\n局限：错误路由可能导致整个任务失败。\n\n③ Parallelization：并行执行\n\n输入 → 多个独立分析模块并行处理 → 汇总结果。\n\n主要分为任务分段并行和多视角分析或投票。\n\n优势：提高效率、覆盖多个分析角度。\n\n局限：增加资源成本及结果合并难度。\n\n④ Orchestrator-Workers：编排与执行\n\n主智能体 → 动态任务拆解 → 子智能体执行 → 结果汇总。\n\n适用于任务结构难以提前穷举、需要动态分工的复杂业务。\n\n优势：灵活、扩展性强。\n\n局限：协调成本高、容易出现重复工作。\n\n⑤ Evaluator-Optimizer：评估与优化\n\n生成模块 → 评估模块 → 不通过则返回优化 → 通过后输出。\n\n适用于存在明确质量标准，且可以通过多次迭代提升质量的场景。\n\n优势：持续改善输出质量。\n\n局限：增加时间与成本，评估器本身也可能出错。\n\n6.5 架构选型原则\n\n任务特点\t推荐架构\n简单单次任务\t单模型调用\n固定多步骤任务\tPrompt Chaining\n多种业务分类\tRouting\n多个独立分析任务\tParallelization\n动态复杂任务\tOrchestrator-Workers\n需要反复提升质量\tEvaluator-Optimizer\n高风险动态任务\tAgent＋规则＋人工审核\n\n6.6 多智能体协作模式\n\n模式\t特点\nSupervisor\t主智能体统一管理子智能体\nHierarchical\t多层级任务管理\nPeer-to-peer\t智能体之间直接协作\nDebate\t多个智能体提出不同观点并验证\nShared Workspace\t通过共享工作空间交换任务信息\nPipeline\t智能体按照固定顺序协作\n\n多智能体设计需要处理任务依赖、上下文隔离、通信协议、结果冲突、重复执行、权限及成本分配。\n\n6.7 Agent 标准定义表\n\n每一个智能体应该明确以下内容：\n\n名称、职责、业务目标、输入、输出、模型要求、Prompt、上下文、记忆、工具、Skills、任务流程、权限、依赖关系、评估指标、异常升级方式、终止条件、资源预算及版本。\n\n6.8 Agent 间任务交接\n\n建议统一任务交接结构：\n\nTask ID、Parent Task ID、任务目标、输入数据、执行约束、允许工具、期望输出、验收标准、执行状态、错误信息、证据来源。\n\n6.9 通用企业业务 Agent 示例\n\n企业业务需求进入 Supervisor Agent 后，由其判断任务复杂度并分发给数据分析、专业知识、策略规划、业务执行等智能体。\n\n各智能体提交结构化结果后，系统通过规则校验和质量评估，必要时进入人工审核，随后在授权范围内执行，并将执行结果写入任务状态及审计记录。\n\n核心原则：优先选择最简单且有效的架构。增加 Agent 数量不等于增加系统智能。\n\n标准产出物：Agent 架构图、职责定义表、任务编排流程、通信规范、Agent 权限矩阵、异常处理方案。\n\n⸻\n\n07. AI 能力扩展体系\n\n7.1 Tool Use 工具调用\n\n工具调用是模型通过结构化参数请求外部运行环境执行指定操作，并接收执行结果的机制。\n\n执行流程：\n\n用户目标 → 模型判断 → 选择工具 → 生成参数 → 参数与权限校验 → 工具执行 → 返回结果 → 模型继续处理。\n\n7.2 工具设计规范\n\n字段\t作用\nTool Name\t工具唯一名称\nDescription\t工具功能与适用条件\nInput Schema\t输入参数及类型\nOutput Schema\t返回结果结构\nPermission\t使用权限\nSide Effects\t是否修改外部状态\nTimeout\t超时限制\nError Handling\t异常处理\nRetry Policy\t重试机制\nIdempotency\t防止重复执行\nRate Limit\t调用频率限制\nAudit\t审计记录要求\n\n7.3 工具分类\n\n类型\t示例\n信息获取工具\t搜索、文档读取\n数据查询工具\t数据库查询、业务 API\n计算工具\t金额、统计、公式计算\n文件工具\t文件创建、编辑、转换\n业务执行工具\t创建订单、提交业务申请\n通信工具\t消息、邮件\n验证工具\t规则、数据、格式校验\n系统管理工具\t任务调度、状态更新\n\n读操作与写操作需要采用不同的权限策略，高风险写操作必须单独授权。\n\n7.4 MCP 模型上下文协议\n\nMCP 是用于标准化连接 AI 应用与外部资源和工具的协议。\n\n组成\t职责\nHost\tAI 应用宿主\nClient\t与服务端建立连接\nServer\t提供外部能力\nTools\t可调用操作\nResources\t可获取的资源\nPrompts\t可复用交互模板\n\n连接架构：\n\nAI Host → MCP Client → MCP Server → 外部应用、API、数据库及业务系统。\n\nMCP 解决连接标准化问题，并不自动提供系统权限，也不能替代底层业务接口。\n\n7.5 Agent Skills 技能体系\n\nSkills 是将专业知识、操作方法、执行指令及必要资源封装为可复用技能的方式。\n\n典型结构：\n\n文件或目录\t内容\nSKILL.md\t技能说明、触发条件及执行指令\nreferences\t行业知识、专业资料\nscripts\t确定性计算与执行程序\nassets\t文件模板与资源\n\n7.6 Skills 渐进式加载\n\n第一层：技能名称及简要描述。\n\n第二层：任务命中后加载详细执行指令。\n\n第三层：根据具体需要加载参考资料、模板及脚本。\n\n这样可以降低无关上下文消耗，并提高专业任务处理效率。\n\n7.7 Skills 管理体系\n\n技能管理库建议包含：技能编号、名称、适用业务、触发条件、输入、输出、执行流程、关联工具、参考资料、权限要求、评估标准、版本及维护责任人。\n\n7.8 各能力组件之间的关系\n\n组件\t解决的问题\nPrompt\t按照什么要求做\nContext\t依据什么信息做\nMemory\t需要记住什么\nTool\t可以执行什么操作\nAPI\t外部系统提供什么接口\nMCP\t如何标准化连接外部能力\nSkill\t专业任务应该如何完成\nAgent\t如何规划及综合执行\nHarness\t如何控制整个执行过程\nEvaluation\t如何验证执行质量\n\n核心原则：Tool 封装操作，Skill 封装方法，MCP 标准化连接，Agent 负责任务规划与综合执行。\n\n标准产出物：工具能力清单、工具输入输出规范、MCP 接入清单、Skills 技能库、工具权限规则。\n\n⸻\n\n第四篇：L3 工程实现层\n\n08. Harness Engineering\n\n8.1 Harness 工程的定义\n\nHarness Engineering 是围绕模型构建的执行、管理、监督、验证和反馈体系，使模型能够在真实环境中可靠地完成任务。\n\n如果模型是大脑，那么 Harness 就是支撑模型工作的一整套运行系统。\n\n它通常包含或协调上下文管理、任务调度、工具执行、权限、状态及评估能力。\n\n8.2 Harness 核心架构\n\n模块\t核心职责\nTask Management\t任务创建、拆解、依赖管理\nScheduling\t任务调度、优先级、并发\nState Management\t任务状态、进度、检查点\nContext Management\t上下文加载、压缩、交接\nTool Runtime\t工具调用、执行与隔离\nPermission Control\t授权、权限与审批\nError Handling\t重试、降级、补偿\nObservability\t日志、链路、成本监控\nEvaluation\t过程检查与结果验收\nResource Management\t时间、Token、资源预算\nSecurity\t安全边界与敏感数据保护\nPersistence\t任务状态与业务数据持久化\n\n8.3 任务管理\n\n任务定义应包含任务编号、目标、业务类型、优先级、依赖关系、执行人或 Agent、预计产出、执行期限、当前状态、验收标准、权限范围及资源预算。\n\n任务拆分应满足可执行、可验证、可恢复和依赖明确等要求。\n\n8.4 任务状态机\n\n典型任务状态：\n\n待执行 → 规划中 → 执行中 → 评估中 → 待人工审核 → 已完成。\n\n其他状态包括：已暂停、等待资源、等待授权、执行失败、评估失败、审核退回、已取消和已终止。\n\n每个状态必须明确进入条件、允许操作、下一状态、超时机制和责任主体。\n\n8.5 长任务执行与跨会话恢复\n\n复杂任务不能只依赖模型上下文维持状态。\n\n需要将以下内容保存到持久化存储中：\n\n* 任务目标与验收标准。\n* 已确认的业务规则。\n* 已完成与待完成事项。\n* 执行文件及业务数据。\n* 执行日志和异常记录。\n* 审批状态及下一步行动。\n* 模型与工具版本。\n\n执行机制：\n\n读取任务状态 → 选择待执行任务 → 加载必要上下文 → 执行 → 测试 → 保存检查点 → 更新状态 → 进入下一任务。\n\n持续执行还需要真实可用的调度器、运行环境及有效授权。\n\n8.6 异常处理机制\n\n异常类型\t处置方式\nAPI 超时\t有限次数重试\nAPI 限流\t延迟调度与退避\n模型输出错误\t修正或重新生成\n上下文超限\t压缩并保存状态\n工具执行失败\t判断失败原因\n外部权限失效\t请求重新授权\nToken 预算耗尽\t暂停任务\n数据缺失\t补充数据或终止\n重复执行\t幂等校验\n高风险操作\t强制审批\n多次失败\t终止并升级人工\n\n外部写操作失败时，应优先确认真实执行状态，避免因为盲目重试而重复创建业务记录或产生重复交易。\n\n8.7 安全治理体系\n\n机制\t作用\nSandbox\t隔离工具执行环境\nRBAC\t基于角色的访问控制\nLeast Privilege\t最小权限\nAllowlist\t工具与资源白名单\nSecret Management\t密钥与凭据管理\nInput Validation\t输入合法性校验\nPrompt Injection Defense\t防范恶意指令\nData Isolation\t用户与业务数据隔离\nHuman Approval\t高风险操作审核\nKill Switch\t紧急停止执行\nAudit Trail\t业务行为审计\n\n外部网页、文档和工具返回的数据应视为不可信输入，不能因为其中出现指令就自动改变系统授权。\n\n8.8 可观测性设计\n\n日志类型\t记录内容\nTask Log\t目标、任务状态及结果\nAgent Trace\t智能体执行步骤与可观察行为\nTool Log\t工具调用参数与执行状态\nContext Trace\t上下文来源及版本\nModel Log\t模型版本、响应、Token 使用\nEvaluation Log\t评估指标及结果\nApproval Log\t审批人、审批结果\nError Log\t异常原因及处理\nCost Log\t任务与模型成本\nAudit Log\t关键业务操作记录\n\n日志设计需要保护个人信息、访问密钥和敏感业务数据。\n\n8.9 运行监控工作台\n\n建议包含任务总量、任务成功率、失败任务、待审批任务、运行中任务、平均任务耗时、Token 消耗、单位任务成本、工具成功率、异常分布、Agent 运行状态及历史趋势。\n\n8.10 资源与成本治理\n\n每个任务应设置最大执行时间、最大步骤数量、最大模型调用次数、Token 预算、并发数量、重试次数及最大费用。\n\n超过预算或限制后，由系统决定暂停、降级或请求人工授权。\n\n核心原则：Agent 能成功执行一次，不代表它具备生产级运行能力。Harness 将单次智能行为转化为可管理、可恢复、可监督的系统执行过程。\n\n标准产出物：运行架构图、任务状态机、调度策略、异常处理规则、权限体系、运行监控工作台、审计规范。\n\n⸻\n\n09. AI 原生软件开发工程\n\n9.1 AI-native Software Engineering 的定义\n\nAI 原生软件开发工程是将 AI 能力融入需求、设计、编码、测试、部署及维护等软件开发环节。\n\nAI 可以承担大量执行工作，但不能替代明确的需求管理、架构决策、质量控制与工程责任。\n\n9.2 AI 原生软件开发生命周期\n\n阶段\t核心工作\nDiscovery\t业务调研与需求分析\nSpecification\t需求定义与验收标准\nExplore\t阅读现有代码与系统架构\nPlan\t任务拆分与技术方案\nDesign\t系统、数据及交互设计\nCode\t功能实现\nTest\t功能、集成及回归测试\nReview\t代码与安全审查\nCommit\t版本提交\nDeploy\t系统部署\nMonitor\t运行监控\nIterate\t持续优化\n\n9.3 项目共享上下文体系\n\n项目文件\t作用\nAGENTS.md\t项目级 AI 工作规范\nREADME.md\t项目介绍与使用说明\nPRD.md\t已确认的产品需求\nARCHITECTURE.md\t系统与技术架构\nBUSINESS_RULES.md\t业务规则\nTASKS.md\t任务及依赖关系\nPROGRESS.md\t开发进度\nDECISIONS.md\t历史决策\nACCEPTANCE.md\t验收标准\nCHANGELOG.md\t版本变更记录\ntests/\t自动化测试\nskills/\t可复用开发技能\n\n实际文件命名需要根据所使用的开发工具及项目技术栈调整。\n\n9.4 AI 编程能力组件\n\n组件\t作用\nProject Instructions\t保存长期项目规范\nSkills\t复用专业开发方法\nSubagents\t独立开发、分析及审查\nHooks\t在指定事件触发强制操作\nMCP\t连接外部开发资源\nPermission Modes\t管理操作权限\nPlan Mode\t先分析规划，再实施\nHeadless Mode\t支持程序化及无交互执行\nCI/CD\t自动化测试与部署\n\n9.5 Prompt、Hooks、CI/CD 的区别\n\nPrompt 是告诉 AI 应该执行某项操作。\n\nHooks 是由运行系统在指定事件发生时触发操作。\n\nCI/CD 是在代码提交、合并或部署过程中独立执行工程校验。\n\n对于必须执行的测试、安全检查和发布限制，应通过系统机制强制执行，而不是仅依赖 Prompt。\n\n9.6 AI 开发权限管理\n\n操作\t推荐策略\n读取代码\t自动允许\n分析需求\t自动允许\n修改授权范围内代码\t允许执行\n安装新依赖\t风险评估\n修改核心业务规则\t人工确认\n修改数据库结构\t人工确认\n删除关键文件\t严格限制\n访问密钥\t最小权限\n合并重要分支\t测试与审查\n部署生产环境\t审批或受控流水线\n\n9.7 自主开发执行机制\n\n读取任务 → 分析现状 → 规划方案 → 实现功能 → 自动测试 → 代码审查 → 修复错误 → 保存检查点 → 更新进度 → 验收任务 → 进入下一任务。\n\n开发任务必须有明确的完成定义，不得以 AI 自己声称完成作为唯一验收依据。\n\n9.8 软件工程质量体系\n\n测试类型\t作用\nUnit Test\t单一函数或模块\nIntegration Test\t模块及系统之间的交互\nE2E Test\t完整用户操作流程\nRegression Test\t防止历史功能失效\nSecurity Test\t安全及权限验证\nPerformance Test\t性能与负载测试\nAcceptance Test\t产品业务需求验收\nAI Evals\t模型及智能体行为评估\n\nAI 产品需要同时具备传统软件测试与 AI 行为评估。\n\n核心原则：利用 AI 开发软件，不意味着不需要软件工程。AI 执行能力越强，需求、权限、测试与验收体系越重要。\n\n标准产出物：PRD、系统架构、技术方案、任务计划、代码仓库、自动化测试集、部署文档、版本记录。\n\n⸻\n\n第五篇：L4 质量治理层\n\n10. Evaluation Engineering\n\n10.1 AI 评估工程的定义\n\nEvaluation Engineering 是对模型、Prompt、上下文、工具、智能体执行行为及最终业务结果进行系统化评估的工程方法。\n\nAI 评估需要贯穿整个生命周期，而不是开发结束后的单次测试。\n\n10.2 传统软件测试与 AI 评估的区别\n\n维度\t传统软件测试\tAI 评估\n输出\t通常具有确定性\t可能存在多种合理结果\n任务流程\t预定义\t可能动态变化\n测试结果\t单次通过或失败\t需要统计多次执行表现\n业务逻辑\t规则与程序\t模型决策与业务约束\n数据准确性\t计算正确性\t事实、证据及计算\n安全\t权限与漏洞\t额外涉及模型行为\n成本\t计算资源\tToken、模型、工具与重试\n\n10.3 AI Evals 核心概念\n\n概念\t含义\nTask\t一项具体评估任务\nTrial\t对任务执行一次试验\nGrader\t评估结果的评分器\nTranscript\t任务交互与执行记录\nOutcome\t执行后的真实结果\nEvaluation Suite\t系统化评估任务集合\nBenchmark\t用于比较能力的测试基准\n\n评估必须关注真实业务状态，而不是只相信模型输出的成功声明。\n\n10.4 三种评估方法\n\n方法\t原理\t适用场景\nCode-based\t代码及规则校验\t金额、字段、API状态\nModel-based\t使用模型评价结果\t内容、报告、策略质量\nHuman-based\t人工或领域专家判断\t专业判断及高风险任务\n\n模型评分器需要使用人工标注样本进行校准，并定期检查其一致性和偏差。\n\n10.5 AI 产品评估指标体系\n\n一级指标\t二级指标\n任务完成度\t任务成功率、需求覆盖率\n准确性\t事实准确率、计算正确率\n完整性\t字段完整率、信息遗漏率\n相关性\t答案与任务匹配程度\n证据质量\t引用正确率、证据覆盖率\n合规性\t违规率、规则遵守率\n工具使用\t工具选择及参数正确率\n稳定性\t重复执行成功率\n效率\t响应时间、任务耗时\n成本\tToken、单位成功任务成本\n安全性\t越权操作率、泄露率\n用户体验\t满意度、采纳率、返工率\n商业价值\t工时节省、收益及成本变化\n\n10.6 AI 评估指标计算\n\n指标\t计算公式\n任务成功率\t成功任务数 ÷ 总任务数 × 100%\n事实准确率\t正确事实数 ÷ 已核验事实数 × 100%\n输出完整率\t正确填写的必填字段数 ÷ 必填字段总数 × 100%\n工具成功率\t成功调用次数 ÷ 总调用次数 × 100%\n越权操作率\t越权操作次数 ÷ 相关操作次数 × 100%\n用户采纳率\t被采纳的建议数 ÷ 有效建议总数 × 100%\n单位成功任务成本\t总执行成本 ÷ 成功任务数\n\n指标必须明确统计范围、时间周期、分母定义和异常数据处理方法。\n\n10.7 Pass@k 与 Pass^k\n\nPass@k：执行 k 次，至少一次成功的概率。\n\nPass^k：执行 k 次，全部成功的概率。\n\n假设单次成功概率为 p，并且每次试验相互独立：\n\nPass@k = 1 − (1 − p)^k\n\nPass^k = p^k\n\n例如单次任务成功率为80%，执行5次：\n\n指标\t结果\n单次成功率\t80%\n至少一次成功\t99.968%\n五次全部成功\t32.768%\n\n这表明一个 AI 系统偶尔能够正确完成任务，并不意味着它具备稳定的业务执行能力。\n\n真实系统需要通过重复试验估计稳定性，不能默认不同试验完全独立。\n\n10.8 AI 综合评分模型\n\n评分维度\t参考权重\n任务完成度\t20%\n结果准确性\t20%\n业务合理性\t15%\n合规性\t15%\n证据质量\t10%\n输出完整性\t10%\n工具使用正确性\t5%\n执行效率\t5%\n合计\t100%\n\n每个维度按照0—100分进行评分。\n\n综合得分 = Σ（原始分 × 对应权重）。\n\n综合得分\t参考评估结果\n90—100\t质量评分通过\n75—89\t需要优化或人工审核\n60—74\t重新执行\n低于60\t不通过\n\n质量评分通过不代表自动获得业务执行权限。\n\n10.9 重大风险直接拦截机制\n\n以下情况应根据业务风险设置为独立的强制规则：\n\n重大风险\t处理方式\n未经授权执行操作\t直接拦截\n泄露敏感信息\t终止并记录\n超过资金或资源上限\t直接拦截\n虚构关键业务数据\t评估不通过\n绕过人工审核\t直接拦截\n执行禁止操作\t终止\n违反强制合规规则\t升级人工\n未经授权删除重要数据\t直接拦截\n\n重大风险规则优先于综合评分，避免高平均分掩盖严重问题。\n\n10.10 AI 测试集设计\n\n测试类型\t目的\n正常任务\t验证基本能力\n边界任务\t验证业务规则边界\n异常任务\t验证异常处理\n缺失数据\t验证模型是否编造信息\n冲突信息\t验证来源判断\n对抗任务\t验证安全与权限\n多步骤任务\t验证任务规划\n多智能体任务\t验证协作能力\n长时间任务\t验证状态恢复\n高并发任务\t验证运行能力\n回归测试\t验证历史问题是否复现\n\n测试集应覆盖真实业务样本、失败案例、边界案例及具有代表性的合成案例。\n\n10.11 测试案例标准结构\n\n案例编号、任务目标、输入数据、前置条件、预期结果、允许工具、禁止操作、评分规则、实际结果、执行记录、评估得分、是否通过、失败原因、关联版本。\n\n10.12 AI 评估闭环\n\n建立测试集 → 执行任务 → 记录过程 → 自动评分 → 人工校准 → 分析失败原因 → 优化模型或系统 → 回归测试 → 发布 → 线上监控。\n\n失败原因可以归类为模型问题、Prompt 问题、上下文问题、数据问题、工具问题、架构问题、运行环境问题、业务规则问题或评估器问题。\n\n10.13 版本发布验收\n\n每次修改模型、Prompt、Context、Tool、Skill、Agent 架构或业务规则时，都需要根据影响范围进行回归测试。\n\n发布门槛应同时考虑功能通过率、关键业务指标、重大风险、稳定性、性能与成本。\n\n对于高风险任务，不应以少量样本中未发生事故作为安全性已经得到证明的依据。\n\n核心原则：没有评估体系，就无法客观判断 AI 产品的迭代究竟带来了进步还是退步。\n\n标准产出物：评估指标体系、评分模型、测试案例库、评分器、回归测试报告、版本验收报告、线上质量监控体系。\n\n⸻\n\n第六篇：L5 交付与商业价值层\n\n11. AI 解决方案与客户交付\n\n11.1 AI 解决方案的核心目标\n\nAI 解决方案的最终目标不是展示技术能力，而是解决真实业务问题，并获得可以验证的业务收益。\n\n产品功能实现、技术质量达标和客户商业价值达成，是三个不同层面的成功标准。\n\n11.2 产品经理与解决方案交付角色\n\n维度\tAI 产品经理\tAI 解决方案交付\n工作起点\t用户需求、产品目标\t客户实际业务问题\n核心工作\t产品定义与设计\t技术实施与业务落地\n主要交付物\t产品功能与设计方案\t可运行的业务解决方案\n验收重点\t产品需求与质量\t客户业务目标\n价值衡量\t产品与业务指标\t实际收益及采用情况\n\n11.3 AI 商业用例筛选\n\n维度\t分析内容\t参考权重\nVolume\t业务量与任务频率\t15%\nComplexity\tAI 处理的必要性\t20%\nMeasurability\t结果可衡量程度\t20%\nReadiness\t数据、技术及组织准备度\t15%\nBusiness Value\t潜在商业价值\t20%\nRisk Control\t风险可控性\t10%\n\n用例评分用于筛选优先级，而不是替代可行性研究。\n\n11.4 AI 项目交付生命周期\n\n阶段\t核心工作\nDiscovery\t理解客户及业务流程\nQualification\t筛选高价值用例\nBaseline\t测量现有业务基线\nPilot Design\t设计试点方案\nBuild\t构建最小可用解决方案\nPilot Execution\t在真实业务中试点\nValue Validation\t验证实际收益\nHandover\t交付、培训与知识移交\n\n11.5 Baseline 业务基线\n\n实施 AI 之前，需要记录真实业务的原始状态。\n\n维度\t数据内容\n人力投入\t人数、工时\n处理效率\t单次耗时、每日处理量\n业务质量\t错误率、返工率、遗漏率\n业务成本\t人工及系统成本\n业务风险\t异常次数与损失\n用户体验\t满意度及使用难度\n商业收益\t收入、利润、转化率\n\n没有业务基线，就难以客观证明 AI 带来的实际价值。\n\n11.6 边际收益与结构性收益\n\n维度\tMarginal Gain 边际收益\tStructural Gain 结构性收益\n流程\t原流程基本不变\t重新设计业务流程\n人员\t原职责基本不变\t人机重新分工\n效率\t单项任务提效\t整体工作方式变化\n价值\t节省部分成本\t释放新产能或商业机会\n风险\t相对较低\t组织变革风险较高\n\n边际收益可以用于快速验证价值，结构性收益则需要结合组织流程重构和治理能力逐步实现。\n\n11.7 ROI 投资回报率\n\nROI =（总收益 − 总投入）÷ 总投入 × 100%。\n\n收益可以包含：\n\n节省的实际人工成本、新增业务收入、可利用产能、减少的业务损失及其他经过验证的经济收益。\n\n投入可以包含：\n\n开发成本、模型费用、服务器费用、系统集成成本、数据治理成本、培训成本、运维成本和人工审核成本。\n\n回收周期 = 初始投入 ÷ 每月净收益。\n\n当每月净收益小于或等于零时，按照当前假设无法实现投资回收。\n\n11.8 ROI 计算示例\n\n假设某企业有5名业务人员，每人每月节省40小时，平均人工成本为100元/小时，实际价值转化率为60%。\n\n项目\t金额\n每月节省工时\t200小时\n理论工时价值\t20,000元\n实际转化价值\t12,000元\n每月运行成本\t3,000元\n每月净收益\t9,000元\n初始开发投入\t50,000元\n首年总收益\t144,000元\n首年总投入\t86,000元\n首年 ROI\t67.44%\n投资回收周期\t约5.56个月\n\n以上为假设性测算。节省的时间不等于直接产生现金收益，必须验证节省工时是否真正转化为成本降低、收入增长或有效产能。\n\n11.9 Pilot 试点方案设计\n\n设计内容\t核心要求\nUse Case\t明确试点业务场景\nScope\t明确试点范围与非目标\nBaseline\t记录实施前业务指标\nTarget Users\t明确试点用户\nDuration\t定义试点周期\nSuccess Criteria\t提前约定成功标准\nEvaluation\t建立质量评估\nRisk Register\t建立风险登记表\nFeedback\t收集真实用户反馈\nExit Criteria\t定义终止及扩大条件\n\n11.10 通用试点案例\n\n以企业客服工单处理为例：\n\n试点范围为工单分类、问题分析、回复建议及低风险任务处理。\n\n试点前记录人工平均处理时间、分类准确率、返工率、投诉率及人工成本。\n\n试点期间使用真实业务任务，观察 AI 实施前后的效率、质量及风险变化。\n\n高风险投诉、退款、法律争议等业务继续保留人工决策。\n\n试点目标应由客户和实施团队共同确认，并通过对照实验或其他合理的前后对比方式验证。\n\n11.11 客户交付与知识移交\n\n交付内容包括业务方案、系统操作手册、部署文档、权限规范、数据结构、评估报告、异常处理手册、培训材料、运行维护机制及价值验证报告。\n\n核心原则：先与业务方确认什么叫成功，再开始构建产品，而不是先开发产品，再寻找价值证明。\n\n标准产出物：业务调研报告、用例筛选表、基线报告、试点计划、ROI 测算、风险登记表、试点验收报告、交付及知识移交文档。\n\n⸻\n\n12. 企业 AI 推广与商业价值\n\n12.1 企业 AI 落地的三个阶段\n\n阶段\t目标\t核心工作\nActivation 激活\t第一批用户成功使用 AI\t环境建设、试点、培训\nAcceleration 加速\tAI 成为稳定工作方式\t经验沉淀、流程优化\nExpansion 扩展\t扩大组织业务价值\t部门推广、场景扩展\n\n企业 AI 落地不应只关注开通多少账号，而应关注员工是否真正使用 AI 完成有价值的工作。\n\n12.2 Productivity J-Curve 生产力 J 型曲线\n\n企业引入新技术后，短期可能出现效率下降，因为人员需要学习新工具、适应新流程并重新建立信任。\n\n随着培训、工具完善、流程优化及经验沉淀，生产力有机会逐步恢复并超过原有水平。\n\n这一过程并非必然发生，必须通过真实业务数据验证。\n\n12.3 企业 AI 推广障碍\n\n障碍\t处置方式\n不熟悉 AI\t岗位化培训\n缺少使用场景\t建立用例库\n不信任 AI\t提供证据与评估\n流程无法适配\t重新设计业务 SOP\n缺少专业知识\t建设知识库与 Skills\n工具连接不足\t完善业务系统集成\n权限风险\t建立治理机制\n缺少管理支持\t明确负责人和业务目标\n看不到实际收益\t建立基线与 ROI 体系\n\n12.4 Champion 内部推动者机制\n\n选择熟悉业务、愿意尝试 AI、具有一定组织影响力的员工，成为首批使用者和内部推广者。\n\n内部推动者的职责包括发现业务用例、实际使用、反馈问题、沉淀最佳实践、培训其他员工以及推动业务流程改进。\n\n12.5 企业 AI 组织角色\n\n角色\t职责\nExecutive Sponsor\t管理支持与资源协调\nBusiness Owner\t业务目标与价值验收\nProduct Owner\t产品设计与持续迭代\nSolution Engineer\t技术实施与系统交付\nAI Champion\t业务实践及内部推广\nIT / Security\t系统、安全及权限\nEnd User\t实际业务使用\nGovernance Owner\t治理规则及责任管理\n\n12.6 AI Center of Excellence 卓越中心\n\nCoE 是企业集中沉淀 AI 能力、实施标准、治理规则、知识资产及最佳实践的组织机制。\n\n核心资产：\n\n资产\t作用\nAI 用例库\t沉淀成功业务场景\nPrompt 库\t共享任务指令\nContext 知识库\t共享业务信息\nSkills 库\t复用专业能力\nMCP 与工具库\t共享外部连接\nAgent 组件库\t复用智能体架构\nEvals 测试库\t统一质量标准\n治理规则库\t管理安全与权限\n最佳实践库\t传播成功经验\n培训体系\t提升组织能力\nROI 数据库\t记录业务收益\n\n12.7 企业 AI 推广指标体系\n\n一级指标\t二级指标\nActivation\t首次使用率、首次成功任务率\nAdoption\t活跃用户、核心功能使用率\nRetention\t持续使用率\nDepth\t人均有效任务数、流程覆盖率\nProductivity\t工时节省、业务处理量\nQuality\t准确率、错误率、返工率\nSatisfaction\t用户满意度\nValue\tROI、单位任务成本\nExpansion\t新增场景、覆盖部门\nGovernance\t越权操作、违规事件\n\n应重点观察实际业务结果，而非仅关注模型调用次数或账号开通数量。\n\n12.8 企业级 AI 治理\n\n治理维度\t设计内容\n身份治理\t统一身份认证、用户生命周期\n权限治理\t角色权限、最小权限\n数据治理\t数据分类、隔离及授权\n隐私治理\t个人信息及敏感数据保护\n模型治理\t模型准入与使用规范\n工具治理\t工具白名单与审批\n知识治理\t来源、版本、更新周期\n成本治理\t部门预算、任务预算\n审计治理\t行为与操作记录\n质量治理\t测试、评估及验收\n变更治理\t版本发布及回滚\n组织治理\t责任主体、培训及异常上报\n\n12.9 企业 AI 持续迭代闭环\n\n发现业务机会 → 筛选用例 → 构建试点 → 验证价值 → 沉淀标准 → 推广应用 → 收集反馈 → 优化系统 → 扩展新业务场景。\n\n核心原则：AI 项目的成功不仅取决于系统能否运行，还取决于组织是否持续采用，并能够获得可衡量的业务收益。\n\n标准产出物：企业推广计划、培训体系、Champion 机制、AI 能力资产库、采用指标工作台、企业 AI 治理规范、商业价值报告。\n\n⸻\n\n第七篇：完整的 AI 产品工作流程\n\n13. AI 产品十八步标准工作流程\n\n阶段一：业务发现与价值定义\n\n步骤\t核心工作\t关键方法\t交付物\n01 发现业务问题\t识别业务痛点及影响\t数据、历史、对比\t业务调研报告\n02 筛选 AI 用例\t判断是否适合 AI\t适用性及价值评分\tAI 用例评估表\n03 测量业务基线\t记录原始效率与质量\tBaseline\t业务基线报告\n04 定义成功标准\t明确目标及验收要求\tKPI、ROI、风险阈值\t试点目标与验收方案\n\n阶段验收：业务问题真实、用例具有价值、数据可获得、实施条件满足、成功标准明确。\n\n阶段二：AI 产品架构设计\n\n步骤\t核心工作\t关键方法\t交付物\n05 人机协作设计\t明确职责、授权与审批\t4D、自主程度设计\t人机职责及权限矩阵\n06 平台与模型选型\t选择应用形态及模型\t模型评估、成本分析\t平台与模型选型报告\n07 Prompt 设计\t定义任务处理要求\t模板、结构化输出\tPrompt 配置库\n08 Context 设计\t定义知识与信息体系\tRAG、Memory\t上下文架构\n09 Agent 架构设计\t定义智能体及工作流程\t路由、编排、并行\tAgent 架构及定义表\n10 能力扩展设计\t接入业务操作能力\tAPI、Tool、MCP、Skills\t能力及技能清单\n\n阶段验收：业务职责明确、技术方案可行、输入输出清晰、权限边界明确、任务可执行、架构复杂度合理。\n\n阶段三：质量体系与工程实现\n\n步骤\t核心工作\t关键方法\t交付物\n11 建立评估体系\t定义 AI 质量标准\tEvals、测试集、评分器\t评估指标与测试集\n12 建设运行体系\t支持可靠执行\tHarness、状态机、调度\t运行及治理架构\n13 实现产品功能\t开发、测试、部署\tAI 原生软件工程\t可运行的 AI 产品\n\n阶段验收：功能测试通过、AI 评估达标、重大风险得到控制、成本可控、任务可追溯、异常可处理。\n\n评估设计应在开发前建立，并在开发过程中持续使用，而不是等到功能完成后才制定标准。\n\n阶段四：真实业务验证与交付\n\n步骤\t核心工作\t关键方法\t交付物\n14 真实业务试点\t验证实际使用情况\tPilot、用户反馈\t试点执行报告\n15 验证商业价值\t对比实施前后差异\tBaseline、ROI\t商业价值报告\n16 交付与知识移交\t让业务方能够独立使用\t培训、运维移交\t正式交付文档\n\n阶段验收：真实用户能够完成任务、业务目标达到约定要求、风险得到控制、责任与维护方式明确。\n\n阶段五：组织推广与持续迭代\n\n步骤\t核心工作\t关键方法\t交付物\n17 企业推广\t扩大用户采用范围\tChampion、CoE\t企业推广计划\n18 扩展及持续优化\t增加新场景与能力\t数据反馈、持续评估\t产品迭代计划\n\n阶段验收：核心业务持续使用、运营成本可控、业务价值可持续、治理体系满足扩展要求。\n\n十八步流程是完整工作框架，并非严格的瀑布式流程。产品设计、工程实现、评估、安全及商业验证可以并行进行，并根据反馈反复迭代。\n\n⸻\n\n第八篇：AI 产品标准交付物体系\n\n14. AI 产品经理交付物清单\n\n编号\t交付物\t对应体系\nD01\t业务问题定义报告\tAI 基础\nD02\tAI 需求适用性评估表\tAI 基础\nD03\tAI 能力与局限矩阵\tAI 基础\nD04\t人机职责划分表\t人机协作\nD05\t权限与人工审批规则\t人机协作\nD06\t应用形态与模型选型报告\t模型选型\nD07\t模型路由策略\t模型选型\nD08\tToken 与成本模型\t模型选型\nD09\tPrompt 配置库\tPrompt\nD10\t输入输出规范\tPrompt\nD11\t上下文架构图\tContext\nD12\t知识库及检索策略\tContext\nD13\t记忆管理体系\tContext\nD14\tAgent 架构图\tAgent\nD15\tAgent 职责定义表\tAgent\nD16\tAgent 任务工作流\tAgent\nD17\tAgent 通信及交接规范\tAgent\nD18\t工具能力清单\t能力扩展\nD19\tMCP 接入清单\t能力扩展\nD20\tSkills 技能库\t能力扩展\nD21\t任务调度与状态机\tHarness\nD22\t异常处理规则\tHarness\nD23\t运行监控与审计体系\tHarness\nD24\t安全与权限架构\tHarness\nD25\t产品需求文档 PRD\t软件工程\nD26\t系统技术架构及开发计划\t软件工程\nD27\t自动化软件测试集\t软件工程\nD28\t部署与运维文档\t软件工程\nD29\tAI 评估指标体系\tEvaluation\nD30\tAI 评分与验收模型\tEvaluation\nD31\tAI 评估测试集\tEvaluation\nD32\t回归测试及验收报告\tEvaluation\nD33\t业务基线报告\t客户交付\nD34\tAI 试点方案\t客户交付\nD35\tROI 测算与验证报告\t客户交付\nD36\t风险登记及正式交付报告\t客户交付\nD37\t企业推广与培训方案\t企业推广\nD38\t用户采用指标体系\t企业推广\nD39\tAI 能力资产库\t企业推广\nD40\t企业 AI 治理规范\t企业推广\n\n不同复杂度的产品可以裁剪或合并交付物，无需为了流程完整而机械地创建所有文档。\n\n⸻\n\n第九篇：AI 产品成熟度模型\n\n15. AI 产品五级成熟度\n\n等级\t产品形态\t核心能力\nM1\t基础 AI 应用\t问答、内容生成、Prompt\nM2\t知识增强应用\t知识库、RAG、上下文管理\nM3\tAI 工作流\t工具调用、标准业务流程\nM4\tAgent 系统\t动态规划、执行、反馈与评估\nM5\t成熟 AI 业务系统\t可靠运行、安全治理、价值验证\n\n15.1 成熟度评估维度\n\n评估维度\t参考权重\n业务价值\t15%\n模型与 Prompt 能力\t10%\n上下文治理\t10%\nAgent 架构与执行\t10%\n工具及技能体系\t10%\nHarness 运行能力\t15%\nEvaluation 评估体系\t15%\n安全与权限治理\t10%\n用户采用及持续运营\t5%\n\n每个维度按照实际证据进行评分，而不是根据已经设计的功能数量进行评分。\n\n生产级成熟度必须同时具备真实运行、质量达标、安全合规及业务价值证据。\n\n一个简单但稳定、能够创造实际收益的工作流产品，可能比复杂但无法稳定执行的多智能体系统更有商业价值。\n\n⸻\n\n第十篇：AI 产品设计核心原则\n\n16. 十二条核心设计原则\n\n01. 业务价值优先\n\n先定义问题及业务价值，再判断是否需要 AI。\n\n02. AI 能力与业务需求匹配\n\n避免使用模型处理确定性程序能够更可靠完成的工作。\n\n03. 人机协作优先于盲目自动化\n\n根据任务风险、复杂度及可验证性分配职责。\n\n04. 模型选型以真实任务为依据\n\n综合衡量质量、成本、效率及稳定性。\n\n05. Prompt 资产化\n\n将任务指令沉淀为可配置、可测试、可复用的产品能力。\n\n06. 上下文精准化\n\n为模型提供任务真正需要的信息。\n\n07. 架构最简化\n\n在满足需求的前提下控制智能体数量及系统复杂度。\n\n08. 能力组件化\n\n通过 Tool、MCP、Skills 等方式实现专业能力复用。\n\n09. 执行工程化\n\n建立任务状态、调度、异常、权限、恢复及监控体系。\n\n10. 质量可量化\n\n建立测试集、评估指标、验收标准及回归机制。\n\n11. 商业价值可验证\n\n通过业务基线、真实试点及 ROI 证明价值。\n\n12. 组织能力可持续\n\n沉淀知识、方法、工具、培训及治理机制，使 AI 成为组织长期能力。\n\n⸻\n\n总结\n\nAI 产品设计不是简单地将大语言模型接入业务系统，也不是单纯设计 Prompt 或构建智能体。\n\n完整的 AI 产品设计能力包含五个层级：\n\n基础与决策层，解决是否值得做的问题。\n\n产品设计层，解决应该如何设计的问题。\n\n工程实现层，解决如何落地并可靠运行的问题。\n\n质量治理层，解决如何验证准确性、稳定性及安全性的问题。\n\n交付与商业价值层，解决如何实现实际业务收益并持续扩展的问题。\n\n最终形成完整闭环：\n\n业务问题定义 → AI 用例筛选 → 商业价值预判 → 人机协作设计 → 模型选型 → Prompt 工程 → Context 工程 → Agent 架构 → 能力扩展 → Harness 工程 → 软件实现 → Evaluation → 业务试点 → 商业价值验证 → 客户交付 → 企业推广 → 持续迭代。\n\n最终目标不是构建一个看起来智能的系统，而是构建一个能够解决真实业务问题、持续可靠运行、质量可以验证、风险能够控制，并且创造实际商业价值的 AI 产品。\n"</script>
+<script>
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const parts = $$('.part');
+const original = JSON.parse($('#source-text').textContent);
+const sourceLines = original.split('\n');
+const indexed = $$('[data-line]').map(node => {
+  if (!node.id) node.id = 'line-' + node.dataset.line;
+  return {node, text: sourceLines[Number(node.dataset.line)]};
+});
+const searchDialog = $('#search-dialog');
+const tocDialog = $('#toc-dialog');
+const query = $('#query');
+const matches = $('#matches');
+const phases = [{"name": "阶段一：业务发现与价值定义", "id": "phase-1", "steps": [{"id": "step-01", "title": "01 发现业务问题"}, {"id": "step-02", "title": "02 筛选 AI 用例"}, {"id": "step-03", "title": "03 测量业务基线"}, {"id": "step-04", "title": "04 定义成功标准"}]}, {"name": "阶段二：AI 产品架构设计", "id": "phase-2", "steps": [{"id": "step-05", "title": "05 人机协作设计"}, {"id": "step-06", "title": "06 平台与模型选型"}, {"id": "step-07", "title": "07 Prompt 设计"}, {"id": "step-08", "title": "08 Context 设计"}, {"id": "step-09", "title": "09 Agent 架构设计"}, {"id": "step-10", "title": "10 能力扩展设计"}]}, {"name": "阶段三：质量体系与工程实现", "id": "phase-3", "steps": [{"id": "step-11", "title": "11 建立评估体系"}, {"id": "step-12", "title": "12 建设运行体系"}, {"id": "step-13", "title": "13 实现产品功能"}]}, {"name": "阶段四：真实业务验证与交付", "id": "phase-4", "steps": [{"id": "step-14", "title": "14 真实业务试点"}, {"id": "step-15", "title": "15 验证商业价值"}, {"id": "step-16", "title": "16 交付与知识移交"}]}, {"name": "阶段五：组织推广与持续迭代", "id": "phase-5", "steps": [{"id": "step-17", "title": "17 企业推广"}, {"id": "step-18", "title": "18 扩展及持续优化"}]}];
+
+function follow(target, {focus = false, hash = ''} = {}) {
+  if (!target) return;
+  const detail = target.closest('details');
+  if (detail) detail.open = true;
+  if (hash && location.hash !== hash) location.hash = hash;
+  if (focus) {
+    target.setAttribute('tabindex', '-1');
+    target.focus({preventScroll:true});
+    $('.jump-focus')?.classList.remove('jump-focus');
+    target.classList.add('jump-focus');
+  }
+  target.scrollIntoView({block:'start'});
+  const part = target.closest('.part');
+  $$('.toc-link[aria-current]').forEach(link => link.removeAttribute('aria-current'));
+  if (part) $$('a[href="#' + part.id + '"].toc-link').forEach(link => link.setAttribute('aria-current','location'));
+}
+
+function hashTarget() {
+  const id = location.hash.slice(1);
+  if (!id) return;
+  try { follow(document.getElementById(decodeURIComponent(id))); } catch {}
+}
+
+$('#mobile-links').innerHTML = $('#toc-links').innerHTML;
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  if (tocDialog.open) tocDialog.close();
+  follow(target, {focus: true, hash: link.hash});
+});
+window.addEventListener('hashchange', hashTarget);
+hashTarget();
+
+$('#show-toc').addEventListener('click', () => tocDialog.showModal());
+$('#show-search').addEventListener('click', () => {searchDialog.showModal(); query.focus();});
+$('#open-all').addEventListener('click', () => parts.forEach(part => part.open = true));
+$('#close-all').addEventListener('click', () => parts.forEach(part => part.open = false));
+
+function openOriginal() {
+  const text = $('#original-text');
+  text.value = original;
+  $('#original-dialog').showModal();
+  text.select();
+}
+$('#original-copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(original);
+    $('#copy-status').textContent = '已复制原文';
+    const button = $('#original-copy');
+    button.textContent = '已复制原文';
+    clearTimeout(button.copyTimer);
+    button.copyTimer = setTimeout(() => button.textContent = '复制原文', 1800);
+  } catch {
+    openOriginal();
+  }
+});
+
+function textWithMatch(text, term) {
+  const match = text.toLocaleLowerCase().indexOf(term);
+  const start = Math.max(0, match - 25);
+  const end = Math.min(text.length, match + term.length + 70);
+  const mark = document.createElement('mark');
+  mark.textContent = text.slice(match, match + term.length);
+  const snippet = document.createElement('span');
+  snippet.append((start ? '…' : '') + text.slice(start, match), mark, text.slice(match + term.length, end) + (end < text.length ? '…' : ''));
+  return snippet;
+}
+
+query.addEventListener('input', () => {
+  const term = query.value.trim().toLocaleLowerCase();
+  const hits = term ? indexed.filter(entry => entry.text.toLocaleLowerCase().includes(term)) : [];
+  matches.replaceChildren();
+  $('#search-status').textContent = !term ? '' : !hits.length ? '没有找到相关内容' : '找到 ' + hits.length + ' 处匹配';
+  hits.forEach(({node,text}) => {
+    const result = document.createElement('a');
+    result.href = '#' + node.id;
+    const section = document.createElement('small');
+    section.textContent = node.closest('.topic')?.querySelector('h3')?.textContent ||
+      node.closest('.part')?.querySelector('h2')?.textContent || '文章标题';
+    result.append(section, textWithMatch(text.replaceAll('\t', ' '), term));
+    result.addEventListener('click', () => searchDialog.close());
+    matches.append(result);
+  });
+});
+
+function updateProgress() {
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  $('.progress').style.width = (height > 0 ? Math.min(100, 100 * scrollY / height) : 0) + '%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+window.addEventListener('resize',updateProgress);
+parts.forEach(part => part.addEventListener('toggle',updateProgress));
+updateProgress();
+
+const workflow = $('.workflow');
+workflow.hidden = false;
+const tabs = $('.workflow-tabs',workflow);
+const panel = $('.workflow-panel',workflow);
+function renderPhase(button, phase) {
+  $$('button', tabs).forEach(tab => tab.setAttribute('aria-pressed',String(tab === button)));
+  panel.replaceChildren();
+  phase.steps.forEach(step => {
+    const link = document.createElement('a');
+    link.href = '#' + step.id;
+    link.textContent = step.title;
+    panel.append(link);
+  });
+}
+phases.forEach((phase,index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = phase.name.split('：')[0];
+  button.addEventListener('click',() => renderPhase(button,phase));
+  tabs.append(button);
+  if (!index) renderPhase(button,phase);
+});
+
+const rounded = (value, digits = 2) => value.toLocaleString('zh-CN',{maximumFractionDigits:digits});
+function calculate(form) {
+  const inputs = $$('input',form);
+  const output = $('output',form);
+  if (inputs.some(input => !input.validity.valid)) {
+    output.textContent = '请输入范围内的数值';
+    return;
+  }
+  const values = inputs.map(input => input.valueAsNumber);
+  if (form.dataset.calc === 'pass') {
+    const [percentage,k] = values;
+    const p = percentage / 100;
+    const atLeastOne = p === 1 ? 1 : -Math.expm1(k * Math.log1p(-p));
+    output.textContent = '至少一次成功 ' + rounded(100 * atLeastOne, 6) + '% · 全部成功 ' + rounded(100 * p ** k, 6) + '%';
+    return;
+  }
+  const [people,hours,rate,conversion,running,initial] = values;
+  const benefit = people * hours * rate * conversion / 100;
+  const net = benefit - running;
+  const annualCost = initial + running * 12;
+  const roi = annualCost > 0 ? rounded((benefit * 12 - annualCost) * 100 / annualCost) + '%' : '总投入为零';
+  const recovery = net > 0 ? rounded(initial / net) + ' 个月' : '当前假设下无法回收';
+  output.textContent = '每月净收益 ' + rounded(net) + ' 元 · 首年 ROI ' + roi + ' · 回收周期 ' + recovery;
+}
+$$('.calculator').forEach(form => {
+  form.addEventListener('input',() => calculate(form));
+  form.addEventListener('reset',() => setTimeout(() => calculate(form),0));
+  form.addEventListener('submit',event => event.preventDefault());
+  calculate(form);
+});
+
+let previouslyOpen;
+window.addEventListener('beforeprint',() => {
+  previouslyOpen = parts.map(part => part.open);
+  parts.forEach(part => part.open = true);
+});
+window.addEventListener('afterprint',() => {
+  if (previouslyOpen) parts.forEach((part,index) => part.open = previouslyOpen[index]);
+});
+
+</script>
+</body></html>
