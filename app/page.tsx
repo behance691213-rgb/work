@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Bot, ExternalLink, FlaskConical, Layers, Menu, Network, ShieldCheck, Users, X, type LucideIcon } from "lucide-react";
+import { Bot, ExternalLink, FlaskConical, Brain, Menu, Network, ShieldCheck, Users, X, type LucideIcon } from "lucide-react";
 
 type Card = [title: string, description: string, Icon: LucideIcon, href?: string];
 
@@ -10,7 +10,7 @@ const navigation = [
   ["联系与合作", "contact"],
 ];
 const capabilities: Card[] = [
-  ["产品设计与业务分析", "从业务目标出发，进行需求梳理、产品方案设计与价值落地。", Layers, "/about/product-design/"],
+  ["问题定义以及思考框架", "从复杂现象中识别本质问题，以多元思维模型建立分析、判断与决策框架。", Brain, "/about/product-design/"],
   ["AI产品设计与工程化方法论", "判断 AI 何时介入业务，设计人机分工与 Agent 架构，并通过评估验证方案。", Bot, "/about/ai-agent-design/"],
 ];
 const projects: Card[] = [
