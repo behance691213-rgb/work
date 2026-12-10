@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Bot, ExternalLink, FlaskConical, Brain, Menu, Network, ShieldCheck, Users, X, type LucideIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bot, ExternalLink, FlaskConical, Brain, Layers, Mail, Menu, MessageCircle, MessagesSquare, Network, Phone, ShieldCheck, Users, Workflow, X, type LucideIcon } from "lucide-react";
 
 type Card = [title: string, description: string, Icon: LucideIcon, href?: string];
 
@@ -19,10 +19,17 @@ const projects: Card[] = [
   ["用工风险把控系统", "用工风控模型、预警体系、跟踪处理", Users, "/projects/employment-risk/"],
 ];
 
+const collaborationDirections = [
+  { title: "产品设计", description: "复杂业务与系统设计", Icon: Layers },
+  { title: "AI 应用", description: "Agent 与工程化落地", Icon: Bot },
+  { title: "业务咨询", description: "业务建模与规则体系", Icon: Workflow },
+  { title: "行业交流", description: "经验分享与方法探讨", Icon: MessagesSquare },
+] as const;
+
 const contactMethods = [
-  { label: "微信号", value: "OptiVoyager", href: null, action: null },
-  { label: "手机号", value: "15011445477", href: "tel:15011445477", action: "拨打电话" },
-  { label: "邮箱", value: "OptiVoyager@foxmail.com", href: "mailto:OptiVoyager@foxmail.com", action: "发送邮件" },
+  { label: "微信号", value: "OptiVoyager", href: null, action: null, Icon: MessageCircle },
+  { label: "邮箱", value: "OptiVoyager@foxmail.com", href: "mailto:OptiVoyager@foxmail.com", action: "发送邮件", Icon: Mail },
+  { label: "手机号", value: "15011445477", href: "tel:15011445477", action: "拨打电话", Icon: Phone },
 ] as const;
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -56,36 +63,68 @@ function Cards({ items, projectLayout = false }: { items: Card[]; projectLayout?
 }
 
 function ContactMethods() {
-  const [feedback, setFeedback] = useState("");
+  const [feedback, setFeedback] = useState<{ message: string } | null>(null);
+
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = window.setTimeout(() => setFeedback(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
 
   async function copy(label: string, value: string) {
-    setFeedback("");
+    let copied = false;
     try {
       await navigator.clipboard.writeText(value);
-      setFeedback(`已复制${label}`);
+      copied = true;
     } catch {
-      setFeedback(`请选中或长按${label}后手动复制。`);
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      field.setAttribute("readonly", "");
+      document.body.appendChild(field);
+      const active = document.activeElement;
+      try {
+        field.select();
+        field.setSelectionRange(0, value.length);
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      } finally {
+        field.remove();
+        if (active instanceof HTMLElement) active.focus({ preventScroll: true });
+      }
     }
+    setFeedback({ message: copied ? `已复制${label}` : "复制未成功，请长按或选中联系方式手动复制。" });
   }
 
-  const contactAction = "inline-flex min-h-11 items-center rounded-lg border px-3 text-sm font-semibold " + focus;
+  const contactAction = "inline-flex min-h-11 items-center justify-center rounded-[9px] border px-3 py-2 text-[13px] font-semibold motion-safe:transition-colors " + focus;
+  const primary = " border-[#235de5] bg-[#235de5] !text-white hover:bg-[#174ec5]";
+  const secondary = " border-[#c7d9f5] bg-white text-[#235de5] hover:bg-[#f0f6ff]";
   return (
     <>
-      <dl className="mt-4 grid gap-3 md:grid-cols-3">
-        {contactMethods.map(({ label, value, href, action }) => (
-          <div key={label} className="min-w-0 rounded-xl border border-[#dce6f3] bg-white p-4">
-            <dt className="text-sm font-semibold text-[#485a73]">{label}</dt>
-            <dd className="mt-1">
-              <span className="wrap-anywhere">{value}</span>
+      <div className="mt-[26px] flex flex-wrap items-center justify-between gap-2 border-t border-[#d0dff3] pt-[22px]">
+        <h3 className="text-base font-semibold">联系方式</h3>
+        <span className="text-[13px] text-[#485a73]">选择你方便的沟通方式</span>
+      </div>
+      <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {contactMethods.map(({ label, value, href, action, Icon }) => (
+          <div key={label} className="min-w-0 rounded-xl border border-[#dce6f3] bg-white p-4 sm:last:col-span-2 lg:last:col-span-1">
+            <dt className="flex items-center gap-2 text-[13px] font-semibold text-[#485a73]">
+              <Icon size={17} strokeWidth={1.8} className="shrink-0 text-[#235de5]" aria-hidden="true" />
+              {label}
+            </dt>
+            <dd className="mt-2.5">
+              <span className="wrap-anywhere select-text text-[15px] font-semibold">{value}</span>
               <div className="mt-3 flex flex-wrap gap-2">
-                {href && <a href={href} className={contactAction + " border-blue-700 bg-blue-700 !text-white hover:bg-blue-800"}>{action}</a>}
-                <button type="button" onClick={() => copy(label, value)} className={contactAction + " cursor-pointer border-blue-200 text-blue-800 hover:bg-blue-50"}>复制{label}</button>
+                {href && <a href={href} className={contactAction + primary}>{action}</a>}
+                <button type="button" aria-label={`复制${label}`} onClick={() => copy(label, value)} className={contactAction + " cursor-pointer" + (href ? secondary : primary)}>{href ? "复制" : "复制微信号"}</button>
               </div>
             </dd>
           </div>
         ))}
       </dl>
-      <p role="status" className={feedback ? "mt-2 text-sm text-blue-800" : "sr-only"}>{feedback}</p>
+      <div role="status" aria-live="polite" className={feedback ? "pointer-events-none fixed bottom-6 left-1/2 z-50 w-max max-w-[90vw] -translate-x-1/2 rounded-xl bg-[#132645] px-[18px] py-3 text-[13px] text-white shadow-lg" : "sr-only"}>{feedback?.message ?? ""}</div>
     </>
   );
 }
@@ -151,8 +190,21 @@ export default function Home() {
           </section>
           <section id="contact" className="scroll-mt-20">
             <h2 className={heading}>联系与合作</h2>
-            <div className={panel + " !bg-[#eaf2ff]"}>
-              <p className="font-medium">欢迎交流产品设计与 AI 应用。</p>
+            <div className={panel + " !bg-[#eaf2ff] !p-4 sm:!p-6 lg:!p-[26px]"}>
+              <p className="text-[11px] font-bold tracking-[0.12em] text-[#235de5]">CONTACT &amp; COLLABORATION</p>
+              <h3 className="mt-2.5 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">一起探索更多可能。</h3>
+              <p className="mt-2 mb-6 text-sm leading-relaxed text-[#485a73] sm:text-base">从业务问题出发，用产品设计与 AI 技术创造实际价值。</p>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+                {collaborationDirections.map(({ title, description, Icon }) => (
+                  <article key={title} className="min-w-0 rounded-[14px] border border-[#dce6f3] bg-white p-3 sm:p-[18px] motion-safe:transition-[transform,box-shadow] motion-safe:hover:-translate-y-[3px] hover:shadow-[0_8px_18px_rgba(33,75,135,0.08)]">
+                    <span className="grid size-10 place-items-center rounded-xl bg-[#eaf2ff] text-[#235de5]">
+                      <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                    <h4 className="mt-3.5 mb-1.5 text-base font-semibold sm:text-[17px]">{title}</h4>
+                    <p className="text-[13px] leading-relaxed text-[#485a73] sm:text-sm">{description}</p>
+                  </article>
+                ))}
+              </div>
               <ContactMethods />
             </div>
           </section>
