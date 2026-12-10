@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import NeuralNetwork from "@/components/neural-network";
 import { Bot, ExternalLink, FlaskConical, Brain, Layers, Mail, Menu, MessageCircle, MessagesSquare, Network, Phone, ShieldCheck, Users, Workflow, X, type LucideIcon } from "lucide-react";
 
 type Card = [title: string, description: string, Icon: LucideIcon, href?: string];
@@ -151,7 +152,8 @@ export default function Home() {
       </header>
       <main>
         <section className="bg-linear-to-br from-[#edf5ff] via-[#e5f0ff] to-[#cfe4ff]">
-          <div className={shell + " py-12 lg:py-20"}>
+          <div className={shell + " grid min-w-0 items-center gap-6 py-12 sm:gap-[30px] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-7 lg:py-20"}>
+            <div className="min-w-0">
             <h1 className="text-4xl font-bold tracking-tight lg:text-[52px] lg:leading-[62px]">你好，我是杨浩。</h1>
             <p className="mt-3 text-lg leading-8 lg:text-2xl">产品经理 · AI 应用与 Agent 设计</p>
             <p className="mt-3 font-semibold">6 年 B 端产品经验</p>
@@ -163,6 +165,8 @@ export default function Home() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#projects" className={action + " border-blue-700 bg-blue-700 !text-white shadow-sm hover:bg-blue-800"}>查看代表项目</a>
             </div>
+            </div>
+            <NeuralNetwork />
           </div>
         </section>
         <div className={shell + " grid gap-12 py-10 lg:gap-16 lg:py-14"}>

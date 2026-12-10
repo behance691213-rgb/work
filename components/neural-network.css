@@ -1,0 +1,33 @@
+/* Scoped V3 homepage visualization. Existing site styles are unchanged. */
+.nn-v3{min-width:0;position:relative;isolation:isolate}
+.nn-v3 .nn-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px}
+.nn-v3 .nn-head b{font-size:12px;letter-spacing:.13em;color:#305d9e}
+.nn-v3 .nn-live{font-size:11px;color:#42658d;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nn-v3 .nn-live i{height:6px;width:6px;border-radius:50%;background:#3675e8;box-shadow:0 0 0 3px #3675e81a}
+.nn-v3 .nn-scene{display:block;width:100%;height:auto;max-height:310px;aspect-ratio:1.65;touch-action:pan-y;cursor:grab;outline:none}
+.nn-v3 .nn-scene:active{cursor:grabbing}
+.nn-v3 button,.nn-v3 summary{cursor:pointer;font:inherit}
+.nn-v3 button:focus-visible,.nn-v3 summary:focus-visible,.nn-v3 .nn-scene:focus-visible{outline:2px solid #235de5;outline-offset:2px;border-radius:8px}
+.nn-v3 .nn-phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 10px}
+.nn-v3 .nn-phases button{border:0;border-top:2px solid #a7c2e9;background:transparent;padding:8px 1px;min-height:44px;font-size:11px;color:#546d8f;white-space:nowrap}
+.nn-v3 .nn-phases button.current{color:#174bc5;border-color:#235de5;font-weight:700}
+.nn-v3 .nn-readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:1px solid #c6daf5;background:#f8fbff80;border-radius:14px;padding:10px 12px}
+.nn-v3 .nn-readouts>div{min-width:0;padding-left:8px;border-left:1px solid #dce6f3}
+.nn-v3 .nn-readouts>div:first-child{border:0;padding-left:0}
+.nn-v3 .nn-readouts small{display:block;font-size:10px;color:#526b8a;line-height:1.4}
+.nn-v3 .nn-readouts strong{display:block;font-size:19px;color:#183e83;font-variant-numeric:tabular-nums;margin-top:4px;letter-spacing:-.04em}
+.nn-v3 .nn-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:5px}
+.nn-v3 .nn-desc{font-size:12px;line-height:1.6;color:#42658d;flex:1;min-width:155px}
+.nn-v3 .nn-tools{display:flex;gap:5px}
+.nn-v3 .nn-tools button{border:1px solid #bcd3f3;background:#fff9;border-radius:8px;color:#235de5;padding:0 12px;min-height:44px;font-size:12px;font-weight:600;white-space:nowrap}
+.nn-v3 .nn-tools button[aria-pressed="true"]{background:#235de5;color:#fff}
+.nn-v3 .nn-detail{margin-top:3px;font-size:12px;color:#485a73}
+.nn-v3 .nn-detail summary{display:list-item;min-height:44px;line-height:44px;color:#235de5;font-size:13px}
+.nn-v3 .nn-detail[open]{padding-bottom:4px}
+.nn-v3 .nn-advanced{margin:4px 0 12px}
+.nn-v3 .nn-detail p{margin:5px 0;line-height:1.7}
+.nn-v3 .nn-chart{margin:8px 0 12px;border:1px solid #c6daf5;border-radius:10px;background:#ffffffa8;padding:10px}
+.nn-v3 .nn-chart svg{width:100%;height:66px;display:block}
+.nn-v3 .nn-chart small{font-size:11px;color:#485a73}
+@media(max-width:767px){.nn-v3 .nn-scene{aspect-ratio:1.48;max-height:230px}.nn-v3 .nn-head b{font-size:10px}.nn-v3 .nn-phases button{font-size:10px}.nn-v3 .nn-readouts{padding:9px 7px}.nn-v3 .nn-readouts strong{font-size:15px}.nn-v3 .nn-bottom{margin-top:6px}}
+@media(max-width:359px){.nn-v3 .nn-phases button{font-size:9px}.nn-v3 .nn-readouts{gap:3px;padding:8px 5px}.nn-v3 .nn-readouts>div{padding-left:4px}.nn-v3 .nn-readouts strong{font-size:13px}}
