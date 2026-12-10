@@ -24,6 +24,7 @@ const shell = "mx-auto w-full max-w-[1200px] px-4 sm:px-8 lg:px-12";
 const panel = "rounded-2xl border border-[#dce6f3] bg-white p-5 shadow-[0_3px_14px_rgba(33,75,135,0.06)] lg:p-6";
 const heading = "mb-5 text-2xl font-bold tracking-tight lg:text-3xl";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700";
+const cardLink = "after:absolute after:inset-0 after:rounded-2xl after:content-[''] " + focus;
 const action = "inline-flex min-h-12 items-center justify-center rounded-xl border px-4 text-sm font-semibold motion-safe:transition-colors sm:px-6 " + focus;
 
 function Cards({ items, projectLayout = false }: { items: Card[]; projectLayout?: boolean }) {
@@ -37,7 +38,7 @@ function Cards({ items, projectLayout = false }: { items: Card[]; projectLayout?
             </span>
             <div className="min-w-0">
               <h3 className="text-lg leading-7 font-semibold">
-                {href ? <a href={`${basePath}${href}`} className={"after:absolute after:inset-0 after:rounded-2xl " + focus}>{title}</a> : title}
+                {href ? <a href={`${basePath}${href}`} className={cardLink}>{title}</a> : title}
               </h3>
               <p className="mt-1 text-base leading-[27px] text-[#485a73]">{description}</p>
             </div>
@@ -91,14 +92,17 @@ export default function Home() {
           </section>
           <section id="projects" className="scroll-mt-20">
             <h2 className={heading}>代表项目</h2>
-            <article className={panel + " mb-4 !bg-[#f0f6ff]"}>
-              <h3 className="flex items-center gap-3 text-xl font-bold"><Network className="shrink-0 text-blue-600" aria-hidden="true" />AdPilot 多智能体广告投放工作台</h3>
+            <article className={panel + " relative mb-4 !bg-[#f0f6ff]"}>
+              <h3 className="flex items-center gap-3 text-xl font-bold">
+                <Network className="shrink-0 text-blue-600" aria-hidden="true" />
+                <a href={basePath + "/projects/adpilot/"} className={cardLink}>AdPilot 多智能体广告投放工作台</a>
+              </h3>
               <ul aria-label="项目能力" className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {["投放监测", "多 Agent 决策", "人工审批", "模拟执行"].map((step) => (
                   <li key={step} className="grid min-h-10 place-items-center rounded-lg bg-white px-2 text-center text-sm font-medium">{step}</li>
                 ))}
               </ul>
-              <a className={"mt-3 inline-flex min-h-11 items-center gap-2 !text-blue-700 hover:underline " + focus} href="https://github.com/behance691213-rgb/AdPilot" target="_blank" rel="noopener noreferrer">
+              <a className={"relative z-10 mt-3 inline-flex min-h-11 items-center gap-2 !text-blue-700 hover:underline " + focus} href="https://github.com/behance691213-rgb/AdPilot" target="_blank" rel="noopener noreferrer">
                 查看 GitHub 仓库 <ExternalLink size={16} aria-hidden="true" />
               </a>
             </article>
