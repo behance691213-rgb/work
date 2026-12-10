@@ -19,6 +19,12 @@ const projects: Card[] = [
   ["用工风险把控系统", "用工风控模型、预警体系、跟踪处理", Users, "/projects/employment-risk/"],
 ];
 
+const contactMethods = [
+  { label: "微信号", value: "OptiVoyager", href: null, action: null },
+  { label: "手机号", value: "15011445477", href: "tel:15011445477", action: "拨打电话" },
+  { label: "邮箱", value: "OptiVoyager@foxmail.com", href: "mailto:OptiVoyager@foxmail.com", action: "发送邮件" },
+] as const;
+
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const shell = "mx-auto w-full max-w-[1200px] px-4 sm:px-8 lg:px-12";
 const panel = "rounded-2xl border border-[#dce6f3] bg-white p-5 shadow-[0_3px_14px_rgba(33,75,135,0.06)] lg:p-6";
@@ -46,6 +52,41 @@ function Cards({ items, projectLayout = false }: { items: Card[]; projectLayout?
         </article>
       ))}
     </div>
+  );
+}
+
+function ContactMethods() {
+  const [feedback, setFeedback] = useState("");
+
+  async function copy(label: string, value: string) {
+    setFeedback("");
+    try {
+      await navigator.clipboard.writeText(value);
+      setFeedback(`已复制${label}`);
+    } catch {
+      setFeedback(`请选中或长按${label}后手动复制。`);
+    }
+  }
+
+  const contactAction = "inline-flex min-h-11 items-center rounded-lg border px-3 text-sm font-semibold " + focus;
+  return (
+    <>
+      <dl className="mt-4 grid gap-3 md:grid-cols-3">
+        {contactMethods.map(({ label, value, href, action }) => (
+          <div key={label} className="min-w-0 rounded-xl border border-[#dce6f3] bg-white p-4">
+            <dt className="text-sm font-semibold text-[#485a73]">{label}</dt>
+            <dd className="mt-1">
+              <span className="wrap-anywhere">{value}</span>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {href && <a href={href} className={contactAction + " border-blue-700 bg-blue-700 !text-white hover:bg-blue-800"}>{action}</a>}
+                <button type="button" onClick={() => copy(label, value)} className={contactAction + " cursor-pointer border-blue-200 text-blue-800 hover:bg-blue-50"}>复制{label}</button>
+              </div>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p role="status" className={feedback ? "mt-2 text-sm text-blue-800" : "sr-only"}>{feedback}</p>
+    </>
   );
 }
 
@@ -112,6 +153,7 @@ export default function Home() {
             <h2 className={heading}>联系与合作</h2>
             <div className={panel + " !bg-[#eaf2ff]"}>
               <p className="font-medium">欢迎交流产品设计与 AI 应用。</p>
+              <ContactMethods />
             </div>
           </section>
         </div>

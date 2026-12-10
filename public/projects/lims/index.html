@@ -169,6 +169,8 @@ footer a { text-decoration:none; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
+<link rel="stylesheet" href="../../portfolio-toc.css">
+<script defer src="../../portfolio-toc.js"></script>
 </head>
 <body id="top">
 <header class="top">
@@ -198,14 +200,60 @@ footer a { text-decoration:none; }
     </div>
   </div>
 </div>
-<nav class="nav" aria-label="详情页目录">
-  <div class="wrap">
-    <a href="#background">项目背景</a><a href="#standards">基础数据治理</a><a href="#rules">规则设计</a>
-    <a href="#demo">FQ4 交互演示</a><a href="#value">产品价值</a>
-  </div>
-</nav>
-<main class="wrap">
-  <section id="background" aria-labelledby="background-title">
+<main class="wrap portfolio-reading">
+<aside class="portfolio-toc portfolio-toc-desktop"><div class="portfolio-toc-title">章节目录</div>
+<nav aria-label="章节目录"><ul>
+  <li data-portfolio-toc-group="background"><div class="portfolio-toc-group"><a href="#background"><span class="portfolio-toc-number" aria-hidden="true">01</span><span class="portfolio-toc-label">项目背景</span></a>
+    </div>
+  </li>
+  <li data-portfolio-toc-group="standards"><div class="portfolio-toc-group"><a href="#standards"><span class="portfolio-toc-number" aria-hidden="true">02</span><span class="portfolio-toc-label">基础数据治理</span></a>
+    <button hidden class="portfolio-toc-toggle" type="button" aria-label="基础数据治理的二级目录" aria-controls="portfolio-desktop-standards" aria-expanded="true"><span class="portfolio-toc-icon" aria-hidden="true"></span></button></div>
+    <ul class="portfolio-toc-sub" id="portfolio-desktop-standards">
+      <li><a href="#groundwater-standard-example"><span class="portfolio-toc-number" aria-hidden="true">2.1</span><span class="portfolio-toc-label">行业标准库样例 · 地下水苯检测</span></a></li>
+    </ul>
+  </li>
+  <li data-portfolio-toc-group="rules"><div class="portfolio-toc-group"><a href="#rules"><span class="portfolio-toc-number" aria-hidden="true">03</span><span class="portfolio-toc-label">自动化规则设计</span></a>
+    </div>
+  </li>
+  <li data-portfolio-toc-group="demo"><div class="portfolio-toc-group"><a href="#demo"><span class="portfolio-toc-number" aria-hidden="true">04</span><span class="portfolio-toc-label">FQ4 采样演示</span></a>
+    <button hidden class="portfolio-toc-toggle" type="button" aria-label="FQ4 采样演示的二级目录" aria-controls="portfolio-desktop-demo" aria-expanded="true"><span class="portfolio-toc-icon" aria-hidden="true"></span></button></div>
+    <ul class="portfolio-toc-sub" id="portfolio-desktop-demo">
+      <li><a href="#fq4-demo"><span class="portfolio-toc-number" aria-hidden="true">4.1</span><span class="portfolio-toc-label">FQ4 废气点位 · 演示任务</span></a></li>
+    </ul>
+  </li>
+  <li data-portfolio-toc-group="value"><div class="portfolio-toc-group"><a href="#value"><span class="portfolio-toc-number" aria-hidden="true">05</span><span class="portfolio-toc-label">产品价值</span></a>
+    </div>
+  </li>
+</ul></nav>
+</aside>
+<details class="portfolio-toc portfolio-toc-mobile"><summary><span>章节目录</span><span class="portfolio-toc-mobile-current"></span><span class="portfolio-toc-icon" aria-hidden="true"></span></summary>
+<nav aria-label="章节目录"><ul>
+  <li data-portfolio-toc-group="background"><div class="portfolio-toc-group"><a href="#background"><span class="portfolio-toc-number" aria-hidden="true">01</span><span class="portfolio-toc-label">项目背景</span></a>
+    </div>
+  </li>
+  <li data-portfolio-toc-group="standards"><div class="portfolio-toc-group"><a href="#standards"><span class="portfolio-toc-number" aria-hidden="true">02</span><span class="portfolio-toc-label">基础数据治理</span></a>
+    <button hidden class="portfolio-toc-toggle" type="button" aria-label="基础数据治理的二级目录" aria-controls="portfolio-mobile-standards" aria-expanded="true"><span class="portfolio-toc-icon" aria-hidden="true"></span></button></div>
+    <ul class="portfolio-toc-sub" id="portfolio-mobile-standards">
+      <li><a href="#groundwater-standard-example"><span class="portfolio-toc-number" aria-hidden="true">2.1</span><span class="portfolio-toc-label">行业标准库样例 · 地下水苯检测</span></a></li>
+    </ul>
+  </li>
+  <li data-portfolio-toc-group="rules"><div class="portfolio-toc-group"><a href="#rules"><span class="portfolio-toc-number" aria-hidden="true">03</span><span class="portfolio-toc-label">自动化规则设计</span></a>
+    </div>
+  </li>
+  <li data-portfolio-toc-group="demo"><div class="portfolio-toc-group"><a href="#demo"><span class="portfolio-toc-number" aria-hidden="true">04</span><span class="portfolio-toc-label">FQ4 采样演示</span></a>
+    <button hidden class="portfolio-toc-toggle" type="button" aria-label="FQ4 采样演示的二级目录" aria-controls="portfolio-mobile-demo" aria-expanded="true"><span class="portfolio-toc-icon" aria-hidden="true"></span></button></div>
+    <ul class="portfolio-toc-sub" id="portfolio-mobile-demo">
+      <li><a href="#fq4-demo"><span class="portfolio-toc-number" aria-hidden="true">4.1</span><span class="portfolio-toc-label">FQ4 废气点位 · 演示任务</span></a></li>
+    </ul>
+  </li>
+  <li data-portfolio-toc-group="value"><div class="portfolio-toc-group"><a href="#value"><span class="portfolio-toc-number" aria-hidden="true">05</span><span class="portfolio-toc-label">产品价值</span></a>
+    </div>
+  </li>
+</ul></nav>
+</details>
+<div class="portfolio-reading-body">
+
+  <section id="background" aria-labelledby="background-title" data-portfolio-toc-target>
     <div class="section-head">
       <p class="label">项目背景</p>
       <h2 id="background-title">一份检测任务，如何变成现场能直接执行的采样清单？</h2>
@@ -228,7 +276,7 @@ footer a { text-decoration:none; }
     </ol>
   </section>
 
-  <section id="standards" aria-labelledby="standards-title">
+  <section id="standards" aria-labelledby="standards-title" data-portfolio-toc-target>
     <div class="section-head">
       <p class="label">基础数据治理</p>
       <h2 id="standards-title">同一口井、同一个检项，怎么统一执行口径？</h2>
@@ -236,7 +284,7 @@ footer a { text-decoration:none; }
     </div>
     <div class="panel">
       <div class="case-head">
-        <h3>行业标准库样例 · 地下水苯检测</h3>
+        <h3 id="groundwater-standard-example" data-portfolio-toc-target>行业标准库样例 · 地下水苯检测</h3>
         <p>北京市污染地块 · 同一口监测井 · 低速泵采样</p>
       </div>
       <fieldset class="switcher">
@@ -313,7 +361,7 @@ footer a { text-decoration:none; }
     </div>
   </section>
 
-  <section id="rules" aria-labelledby="rules-title">
+  <section id="rules" aria-labelledby="rules-title" data-portfolio-toc-target>
     <div class="section-head">
       <p class="label">自动化规则设计</p>
       <h2 id="rules-title">标准库里的要求，怎样变成系统动作？</h2>
@@ -338,14 +386,14 @@ footer a { text-decoration:none; }
     </div>
   </section>
 
-  <section id="demo" aria-labelledby="demo-title">
+  <section id="demo" aria-labelledby="demo-title" data-portfolio-toc-target>
     <div class="section-head">
       <p class="label">FQ4 交互演示</p>
       <h2 id="demo-title">同一个废气点位，五轮分别采什么？</h2>
       <p>切换采样轮次，再展开清单记录，查看本轮检项、计划进度和分组依据。</p>
     </div>
     <div class="panel">
-      <div class="case-head"><h3>FQ4 废气点位 · 演示任务</h3><p>本期检项与计划频次</p></div>
+      <div class="case-head"><h3 id="fq4-demo" data-portfolio-toc-target>FQ4 废气点位 · 演示任务</h3><p>本期检项与计划频次</p></div>
       <dl class="inputs"><div><dt><b>非甲烷总烃</b></dt><dd><span>3 次 · 混装组</span></dd></div>
 <div><dt><b>苯</b></dt><dd><span>4 次 · 单独采样</span></dd></div>
 <div><dt><b>甲苯</b></dt><dd><span>5 次 · 混装组</span></dd></div>
@@ -452,7 +500,7 @@ footer a { text-decoration:none; }
     </div>
   </section>
 
-  <section id="value" aria-labelledby="value-title">
+  <section id="value" aria-labelledby="value-title" data-portfolio-toc-target>
     <div class="section-head"><h2 id="value-title">产品价值</h2></div>
     <div class="grid three">
       <article class="card"><h3>执行口径可复用</h3><p>从采样准备到报告，地下水案例的五个环节都能从标准库读取对应要求。</p></article>
@@ -460,6 +508,7 @@ footer a { text-decoration:none; }
       <article class="card"><h3>采样任务可自动拆解</h3><p>FQ4 演示逐轮列出参与检项、分组变化和清单结果，便于核对。</p></article>
     </div>
   </section>
+<a class="portfolio-toc-contact" href="../../#contact">联系与合作 →</a></div>
 </main>
 <footer><div class="wrap"><a href="../../#projects">← 返回代表项目</a><a href="#top">回到顶部 ↑</a></div></footer>
 </body>
