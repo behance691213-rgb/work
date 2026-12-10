@@ -19,6 +19,7 @@
   const mobileNav = mobile.querySelector('nav');
   let active;
   let frame;
+  let jumpPosition;
 
   function headerHeight() {
     if (!header) return 0;
@@ -70,7 +71,12 @@
   }
 
   function selectByScroll() {
-    const line = destinationOffset() + 5;
+    if (jumpPosition !== undefined) {
+      if (Math.abs(window.scrollY - jumpPosition) < 1) return;
+      jumpPosition = undefined;
+    }
+    const bottom = document.documentElement.scrollHeight - innerHeight;
+    const line = bottom > 0 && window.scrollY >= bottom - 1 ? innerHeight : destinationOffset() + 5;
     let reading = entries[0];
     let closest = -Infinity;
     for (const entry of entries) {
@@ -115,6 +121,7 @@
       focusTarget.focus({preventScroll: true});
     }
     window.scrollTo({top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - destinationOffset()), behavior: 'instant'});
+    jumpPosition = window.scrollY;
     markCurrent(entry);
     const groupSelector = '[data-portfolio-toc-group="' + entry.group + '"]';
     for (const {menu} of menus) toggleGroup(menu.querySelector(groupSelector), true);
@@ -147,7 +154,11 @@
     mobile.querySelector('summary').focus();
   });
   window.addEventListener('scroll', scheduleReading, {passive: true});
-  window.addEventListener('resize', () => { syncHeader(); scheduleReading(); });
+  window.addEventListener('resize', () => {
+    jumpPosition = undefined;
+    syncHeader();
+    scheduleReading();
+  });
   window.addEventListener('popstate', event => {
     const entry = hashEntry();
     if (entry && !Number.isFinite(event.state?.readingY)) follow(entry, false);
