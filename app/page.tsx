@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import NeuralNetwork from "@/components/neural-network";
+
 import { Bot, ExternalLink, FlaskConical, Brain, Layers, Mail, Menu, MessageCircle, MessagesSquare, Network, Phone, ShieldCheck, Users, Workflow, X, type LucideIcon } from "lucide-react";
 
 type Card = [title: string, description: string, Icon: LucideIcon, href?: string];
@@ -152,7 +152,7 @@ export default function Home() {
       </header>
       <main>
         <section className="bg-linear-to-br from-[#edf5ff] via-[#e5f0ff] to-[#cfe4ff]">
-          <div className={shell + " grid min-w-0 items-center gap-6 py-12 sm:gap-[30px] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-7 lg:py-20"}>
+          <div className={shell + " grid min-w-0 items-center gap-6 py-12 sm:gap-[30px] lg:grid-cols-[minmax(0,.83fr)_minmax(0,1fr)] lg:gap-7 lg:py-20"}>
             <div className="min-w-0">
             <h1 className="text-4xl font-bold tracking-tight lg:text-[52px] lg:leading-[62px]">你好，我是杨浩。</h1>
             <p className="mt-3 text-lg leading-8 lg:text-2xl">产品经理 · AI 应用与 Agent 设计</p>
@@ -166,7 +166,24 @@ export default function Home() {
               <a href="#projects" className={action + " border-blue-700 bg-blue-700 !text-white shadow-sm hover:bg-blue-800"}>查看代表项目</a>
             </div>
             </div>
-            <NeuralNetwork />
+            <aside className="min-w-0">
+              <div className="grid items-center gap-x-3 min-[651px]:grid-cols-[1fr_auto]">
+                <h2 className="text-xl font-semibold">深度学习 · 神经网络原理演示</h2>
+                <a className={"order-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 hover:underline min-[651px]:order-none " + focus} href={basePath + "/about/ai-agent-design/"}>AI 产品设计与工程化方法论 ↗</a>
+                <p className="col-span-full text-sm leading-7 text-slate-600">动态呈现神经网络从数据输入到参数更新的完整学习过程。</p>
+              </div>
+              <iframe title="XOR 神经网络交互训练" src={basePath + "/neural-training-v4.html"} className="block w-full border-0" style={{height: 550}} onLoad={event => {
+                const frame = event.currentTarget;
+                const body = frame.contentDocument?.body;
+                if (!body) return;
+                const resize = () => { frame.style.height = Math.ceil(body.getBoundingClientRect().height + 2) + "px"; };
+                const observer = new ResizeObserver(resize);
+                observer.observe(body);
+                frame.contentWindow?.addEventListener("pagehide", () => observer.disconnect(), {once:true});
+                resize();
+              }} />
+            </aside>
+            <details className="col-span-full mx-auto w-full max-w-3xl text-sm leading-7 text-slate-600 [&_p]:my-3"><summary className="cursor-pointer py-3 text-center font-semibold text-blue-700">探索神经网络学习原理</summary><p>XOR 的规则很简单。两个输入不同，目标是 1，相同则是 0。试着观察 0 和 1 输入时，模型给出的概率如何逐渐靠近 1。</p><p>前向传播时，两个隐藏层逐层组合输入，输出层给出结果为 1 的概率。平均损失衡量四种输入的整体预测误差。反向传播计算各参数对损失的影响，更新阶段再据此调整权重和偏置。</p><p>蓝色连线表示正权重，紫色表示负权重，粗细表示绝对值。动画抽样展示训练，每轮演示完成后推进 20 次参数更新。点击阶段可暂停查看，横向拖动画面可调整视角。</p></details>
           </div>
         </section>
         <div className={shell + " grid gap-12 py-10 lg:gap-16 lg:py-14"}>
