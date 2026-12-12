@@ -8,8 +8,8 @@
   "scripts": {
     "dev": "vite",
     "dev:next": "next dev",
-    "build": "next build",
-    "build:github": "next build",
+    "build": "next build && node scripts/publish-portfolio.mjs",
+    "build:github": "next build && node scripts/publish-portfolio.mjs",
     "start": "next start",
     "lint": "eslint .",
     "dev:worker": "wrangler dev --config worker/wrangler.jsonc",
@@ -61,5 +61,5 @@
     "wrangler": "4.92.0"
   },
   "type": "module",
-  "displayName": "\u6768\u6d69\uff5cAI\u4ea7\u54c1\u7ecf\u7406\u5728\u7ebf\u7b80\u5386"
+  "displayName": "杨浩｜AI产品经理在线简历"
 }
