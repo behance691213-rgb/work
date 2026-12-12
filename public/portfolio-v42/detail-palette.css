@@ -1,0 +1,167 @@
+/* Shared detail palette. Keep the foreground and its surface paired. */
+html:root {
+  --surface:#fff;
+  --raised:#f6f5f0;
+  --ink:#131311;
+  --muted:#62605a;
+  --line:#dedcd4;
+  --marker:#f8edab;
+  --highlight:#ffe14d;
+  --focus:#6e5720;
+  --connector:#797568;
+  --gold:#896511;
+  --positive:#236041;
+  --positive-bg:#e7f2e8;
+  --warning:#854407;
+  --warning-bg:#fff0dc;
+  --danger:#942a31;
+  --danger-bg:#fbe8e6;
+  --subtle:#e8e5da;
+  --chart-mid:#898478;
+  --chart-light:#b8b2a2;
+}
+html:root[data-theme="paper"] {
+  --surface:#f8f1e3;
+  --raised:#efe6d2;
+  --ink:#2b2219;
+  --muted:#6b5c4a;
+  --line:#dfd3bc;
+  --marker:#f3e6b5;
+  --connector:#82735e;
+  --gold:#815a0e;
+  --subtle:#e3d6ba;
+}
+html:root[data-theme="dark"] {
+  color-scheme:dark;
+  --surface:#302f2c;
+  --raised:#3a3935;
+  --ink:#f4f1e6;
+  --muted:#c3bfb4;
+  --line:#666257;
+  --marker:#584a25;
+  --highlight:#e8cf5e;
+  --focus:#e8cf5e;
+  --connector:#ada999;
+  --gold:#efd16c;
+  --positive:#a8e5be;
+  --positive-bg:#253f32;
+  --warning:#ffca91;
+  --warning-bg:#503621;
+  --danger:#ffb7b3;
+  --danger-bg:#542c30;
+  --subtle:#4b4942;
+  --chart-mid:#aaa493;
+  --chart-light:#787365;
+}
+html:root {
+  --method-panel:var(--raised);
+  --method-row:var(--surface);
+  --method-selected:var(--marker);
+  --method-accent:var(--focus);
+  --method-inverse:var(--surface);
+  --method-danger:var(--danger);
+  --method-danger-bg:var(--danger-bg);
+  --code-fill:var(--raised);
+  --radius:8px;
+}
+body header button.detail-theme {
+  min-height:44px;
+  min-width:44px;
+  padding:6px 10px;
+  font:600 .875rem/1 var(--ui);
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--ink);
+  background:var(--surface);
+  cursor:pointer;
+}
+body header button.detail-theme:hover {background:var(--raised)}
+main .portfolio-toc,main :is(.panel,.card,.demo,.sheet,.module,.result,.interactive,.field,.metric,.arch,
+  .totalBox,.notice,.flow-consequence,.rulebox,.diagram,.small-card,.flow-step,.comparison>div,
+  .level,.flow-node,.platform,.record,.check,.flow-card,figure,.part,.table-view-switch) {
+  border-radius:8px;
+  box-shadow:none;
+}
+main .portfolio-toc a[aria-current="location"] {
+  color:var(--ink);
+  background:var(--marker);
+  box-shadow:none;
+}
+main :is(.caption,.english,.eyebrow,.pill,.result small,.switch-label small,.curve-figure figcaption,
+  .delivery-fields label,.delivery-feedback,.arch .layer small,.agent-layer small,.flow-node small,.range-row small) {
+  font-size:.8125rem;
+}
+main :is(.diagram,.flow-step,.level,.comparison,.guard-layer,.tool-layer,.panel,.result,.totalBox,.notice,.rule-match) {
+  overflow-wrap:anywhere;
+}
+main :is(input,select,textarea) {accent-color:var(--highlight)}
+main :is(.native-label,.arch-agent-label,.static-tab-labels label,.switcher label,.choices button),
+.methodology-detail .table-support .table-view-switch button {
+  min-height:44px;
+  border-radius:8px;
+}
+main :is(.flow-step.expanded,.check:has(input:checked),.score-steps li.active) {
+  background:var(--marker);
+  color:var(--ink);
+}
+main :is(.flow-step.expanded,.check:has(input:checked)) :is(p,small) {color:inherit}
+main :is(.bar-track,.meter) {background:var(--subtle)}
+main .bar-track .bar {background:var(--ink)}
+main .target {border-color:var(--gold)}
+main .diagram,main .arch,main .interactive {background:var(--raised)}
+main .diagram .small-card,main .diagram .flow-step {background-color:var(--surface)}
+main .diagram .flow-step.expanded {background:var(--marker)}
+main .diagram .flow-step b,main .arch .layer.agent-layer {background:var(--marker);color:var(--ink)}
+main .arch .layer.agent-layer small {color:inherit}
+main .arch .layer.primary-layer,main .arch .layer.primary-layer small {
+  background:var(--ink);
+  color:var(--surface);
+}
+main :is(.diagram,figure) svg {font-family:var(--ui)}
+main figure .business-graph {display:block;margin-inline:auto;height:auto;max-width:100%}
+main .diagram svg [data-loop] {cursor:pointer}
+main :is(.diagram,figure) svg :is(path,line,polyline)[stroke]:not([stroke="none"]) {
+  stroke-width:1.5px;
+  vector-effect:non-scaling-stroke;
+}
+main .diagram svg rect[rx] {rx:8px}
+main .diagram svg [data-loop]:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+main :is(.notice,.totalBox,.rule-match,.flow-consequence,.score-steps li,.rulebox,.native-label,.layer,.flow-node) {
+  border-color:var(--line);
+}
+main .score-steps .l0,main .level.l0 {background:var(--marker);color:var(--ink)}
+main .score-steps .l1,main .level.l1 {background:var(--warning-bg);color:var(--warning)}
+main .score-steps .l2,main .level.l2 {background:var(--danger-bg);color:var(--danger)}
+main .result.pass {background:var(--positive-bg);color:var(--positive)}
+main .result.fail {background:var(--danger-bg);color:var(--danger)}
+main .total-table :is(th,td) {font:400 .9rem/1.45 var(--ui);padding:8px 12.8px}
+main .total-table th {font-weight:650}
+main .total-table thead {background:var(--raised)}
+main .portfolio-toc-toggle {min-width:36px;min-height:44px}
+main .portfolio-toc-mobile .portfolio-toc-toggle {min-width:44px}
+@media (max-width:700px) {
+  main .total-table :is(th,td) {padding:7px 4px;font-size:.8125rem}
+  main figure .business-graph {min-width:var(--mobile,320px)}
+  main .diagram:has(svg) {overflow-x:auto}
+  main .diagram > svg {min-width:400px}
+}
+.adpilot-detail .demo-head .label {
+  background:var(--marker);
+  color:var(--ink);
+  font-size:.8125rem;
+  border-radius:8px;
+}
+.adpilot-detail main button.primary,
+.adpilot-detail main button.primary:hover {
+  background:var(--ink);
+  color:var(--surface);
+  border-color:var(--ink);
+}
+main .choices button[aria-pressed="true"],
+main .choices button[aria-pressed="true"]:hover {
+  color:#131311;
+  background:var(--highlight);
+  border-color:var(--gold);
+}
+main .flow-card,.hero-flow .flow-card {border-radius:8px}
+main .diagram svg [data-loop]:hover rect {fill:var(--marker)}

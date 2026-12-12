@@ -1,78 +1,78 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="/portfolio-v42/controls.js?v=42"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>灵活用工交易风控系统｜杨浩</title>
 <style>*{box-sizing:border-box}
 html{scroll-behavior:auto}
-body{margin:0;background:#f6f8fc;color:#132645;font:16px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid #e3e8ef}
+body{margin:0;background:var(--raised);color:var(--ink);font:16px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
 header div,main{max-width:1160px;margin:auto;padding:0 24px}
 header div{height:57px;display:flex;align-items:center;font-size:19px;font-weight:700}
 main{padding:40px 24px 72px}
 a{color:inherit;text-decoration:none}
-.back,.link{color:#485a73;font-size:14px;font-weight:600}
-.link{color:#245bc2}
+.back,.link{color:var(--muted);font-size:14px;font-weight:600}
+.link{color:var(--ink)}
 h1{font-size:46px;line-height:1.24;margin:20px 0 12px;letter-spacing:-.035em}
 h2{font-size:25px;margin:0 0 17px;line-height:36px}
-p,td{color:#485a73;line-height:27px}
+p,td{color:var(--muted);line-height:27px}
 p{margin:9px 0 14px}
 .lead{max-width:864px}
 section{margin:36px 0}
-article,.sheet,.launch{border:1px solid #dfe5ef;background:#fff;border-radius:16px;box-shadow:0 2px 12px #183d6a0d}
+article,.sheet,.launch{border:1px solid var(--raised);background:var(--surface);border-radius:16px;box-shadow:none}
 article,.launch{padding:23px}
 h3{font-size:18px;margin:0 0 8px;line-height:28px}
-article h3:before{content:"";display:inline-block;width:4px;height:16px;background:#3569de;border-radius:2px;vertical-align:-1px;margin-right:8px}
+article h3:before{content:"";display:inline-block;width:4px;height:16px;background:var(--ink);border-radius:2px;vertical-align:-1px;margin-right:8px}
 .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
-.grid article:first-child{background:linear-gradient(115deg,#fff 35%,#f1f5ff)}
+.grid article:first-child{background:linear-gradient(115deg,var(--surface) 35%,var(--raised))}
 .sub{margin:24px 0 12px}
 .sheet{overflow:hidden}
 table{width:100%;border-collapse:collapse;text-align:left}
 th,td{padding:13px 20px;font-size:15px}
-th{background:#edf3fd;color:#485a73;font-size:14px}
-td{border-top:1px solid #e5e9f0}
-td:first-child{font-weight:650;color:#18345a}
+th{background:var(--raised);color:var(--muted);font-size:14px}
+td{border-top:1px solid var(--line)}
+td:first-child{font-weight:650;color:var(--ink)}
 .muted{font-size:13px}
 .demo,details{margin:18px 0}
 .tabs,aside{display:flex;flex-wrap:wrap;gap:6px}
-.tabs label,aside a{border-radius:8px;padding:7px 11px;cursor:pointer;color:#465c79}
-.tabs label{background:#f2f5fa}
+.tabs label,aside a{border-radius:8px;padding:7px 11px;cursor:pointer;color:var(--muted)}
+.tabs label{background:var(--raised)}
 .pane,.version{display:none}
 .version:target,.pane.active{display:block}
 main:has(.version:target) #projects{display:none}
-aside{align-items:center;font-size:13px;margin:20px 0 25px;padding:8px 12px;background:#eaf0f9;border-radius:10px}
+aside{align-items:center;font-size:13px;margin:20px 0 25px;padding:8px 12px;background:var(--raised);border-radius:10px}
 aside b{margin-right:4px}
-aside a[aria-current]{background:#fff;color:#245bc2;box-shadow:0 1px 4px #172e501a}
+aside a[aria-current]{background:var(--surface);color:var(--ink);box-shadow:none}
 fieldset{border:0;margin:16px 0 0;padding:0}
 legend{font-size:14px;font-weight:600;margin-bottom:6px}
 fieldset input{position:absolute;opacity:0;width:1px;height:1px}
 .pane{padding:16px 0 0}
-.item{margin-top:6px;padding:9px 13px;background:#f4f7fc;border-left:3px solid #739be1}
+.item{margin-top:6px;padding:9px 13px;background:var(--raised);border-left:3px solid var(--focus)}
 .launch{display:flex;align-items:center;gap:15px;max-width:570px;margin-top:20px}
-.launch:hover,.launch:focus-visible{border-color:#789cdb}
+.launch:hover,.launch:focus-visible{border-color:var(--focus)}
 .launch p{margin:0}
-.launch em{margin-left:auto;color:#45638a}
-.icon{border-radius:12px;padding:12px;background:#edf3fe;color:#356bd5}
+.launch em{margin-left:auto;color:var(--muted)}
+.icon{border-radius:12px;padding:12px;background:var(--raised);color:var(--ink)}
 .icon svg{display:block;width:24px;height:24px}
-summary{cursor:pointer;color:#30588c;font-weight:600;padding:12px 0}
-.caption{color:#60728c;font-size:14px}
-a:focus-visible,summary:focus-visible{outline:2px solid #3569de}
+summary{cursor:pointer;color:var(--ink);font-weight:600;padding:12px 0}
+.caption{color:var(--focus);font-size:14px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ink)}
 fieldset input:nth-of-type(1):checked~.p1{display:block}
-fieldset input:nth-of-type(1):checked~.tabs label:nth-child(1){background:#285ed0;color:white}
-fieldset input:nth-of-type(1):focus-visible~.tabs label:nth-child(1){outline:3px solid #90aff0}
+fieldset input:nth-of-type(1):checked~.tabs label:nth-child(1){background:var(--highlight);color:#131311}
+fieldset input:nth-of-type(1):focus-visible~.tabs label:nth-child(1){outline:3px solid var(--focus)}
 fieldset input:nth-of-type(2):checked~.p2{display:block}
-fieldset input:nth-of-type(2):checked~.tabs label:nth-child(2){background:#285ed0;color:white}
-fieldset input:nth-of-type(2):focus-visible~.tabs label:nth-child(2){outline:3px solid #90aff0}
+fieldset input:nth-of-type(2):checked~.tabs label:nth-child(2){background:var(--highlight);color:#131311}
+fieldset input:nth-of-type(2):focus-visible~.tabs label:nth-child(2){outline:3px solid var(--focus)}
 fieldset input:nth-of-type(3):checked~.p3{display:block}
-fieldset input:nth-of-type(3):checked~.tabs label:nth-child(3){background:#285ed0;color:white}
-fieldset input:nth-of-type(3):focus-visible~.tabs label:nth-child(3){outline:3px solid #90aff0}
+fieldset input:nth-of-type(3):checked~.tabs label:nth-child(3){background:var(--highlight);color:#131311}
+fieldset input:nth-of-type(3):focus-visible~.tabs label:nth-child(3){outline:3px solid var(--focus)}
 fieldset input:nth-of-type(4):checked~.p4{display:block}
-fieldset input:nth-of-type(4):checked~.tabs label:nth-child(4){background:#285ed0;color:white}
-fieldset input:nth-of-type(4):focus-visible~.tabs label:nth-child(4){outline:3px solid #90aff0}
+fieldset input:nth-of-type(4):checked~.tabs label:nth-child(4){background:var(--highlight);color:#131311}
+fieldset input:nth-of-type(4):focus-visible~.tabs label:nth-child(4){outline:3px solid var(--focus)}
 fieldset input:nth-of-type(5):checked~.p5{display:block}
-fieldset input:nth-of-type(5):checked~.tabs label:nth-child(5){background:#285ed0;color:white}
-fieldset input:nth-of-type(5):focus-visible~.tabs label:nth-child(5){outline:3px solid #90aff0}
+fieldset input:nth-of-type(5):checked~.tabs label:nth-child(5){background:var(--highlight);color:#131311}
+fieldset input:nth-of-type(5):focus-visible~.tabs label:nth-child(5){outline:3px solid var(--focus)}
 @media(max-width:700px){main{padding:24px 16px 52px}
 header div{padding:0 16px}
 h1{font-size:32px}
@@ -83,40 +83,40 @@ aside b{width:100%}
 aside a{padding:6px}
 thead{display:none}
 tbody,tr,td{display:block}
-tr{padding:12px 16px;border-top:1px solid #e3e8ef}
+tr{padding:12px 16px;border-top:1px solid var(--line)}
 td{padding:3px 0;border:0;display:grid;grid-template-columns:6em 1fr;gap:8px}
-td:before{content:attr(data-label);font-size:13px;color:#63748b}
+td:before{content:attr(data-label);font-size:13px;color:var(--focus)}
 section{margin:26px 0}
 }
 section{margin:38px 0}
-.kicker{display:block;color:#2859a1;font-size:13px;font-weight:650;letter-spacing:.025em}
-.subline{font-size:20px;color:#385271;margin:0 0 14px}
+.kicker{display:block;color:var(--ink);font-size:13px;font-weight:650;letter-spacing:.025em}
+.subline{font-size:20px;color:var(--ink);margin:0 0 14px}
 .lead{max-width:850px}
-.case{background:linear-gradient(112deg,#fff 40%,#edf4ff);border-color:#dce5f3}
+.case{background:linear-gradient(112deg,var(--surface) 40%,var(--raised));border-color:var(--raised)}
 .reportline{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0}
 .reportline span{display:block}
-.reportline strong{display:block;font-size:22px;line-height:1.4;color:#173560}
-.reportline small{color:#536881}
-.source a,.references a{color:#245bc2;text-decoration:underline;text-underline-offset:3px}
-.source,.note{font-size:14px;color:#526780}
+.reportline strong{display:block;font-size:22px;line-height:1.4;color:var(--ink)}
+.reportline small{color:var(--muted)}
+.source a,.references a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.source,.note{font-size:14px;color:var(--muted)}
 .grid{align-items:stretch}
 .process{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 .process article{padding:16px}
 .process h3{font-size:16px}
 h4{margin:16px 0 8px}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.tabs label{border:1px solid #dce4f0;text-align:center;padding:12px 4px;line-height:1.45}
+.tabs label{border:1px solid var(--raised);text-align:center;padding:12px 4px;line-height:1.45}
 .tabs label span{display:block;font-size:12px;opacity:.85}
 .pane{padding-top:18px}
 .pane .sheet{box-shadow:none}
-.mini{color:#48617c;font-size:14px}
-.delta{padding:10px 14px;border-left:3px solid #5885d7;background:#f3f7ff}
+.mini{color:var(--muted);font-size:14px}
+.delta{padding:10px 14px;border-left:3px solid var(--focus);background:var(--raised)}
 .totals{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.totals b{font-size:22px;color:#214f9e}
+.totals b{font-size:22px;color:var(--ink)}
 .references{padding-left:20px;line-height:1.9}
 .sheet td{vertical-align:top}
 .navrow{display:flex;gap:15px;flex-wrap:wrap}
-.navrow a{font-size:14px;font-weight:600;color:#285da6}
+.navrow a{font-size:14px;font-weight:600;color:var(--ink)}
 .version:has(:target){display:block}
 main:has(.version :target) #projects{display:none}
 section[id]{scroll-margin-top:16px}
@@ -126,69 +126,74 @@ section[id]{scroll-margin-top:16px}
 .demo{padding:14px}
 .subline{font-size:17px}
 .sheet td{grid-template-columns:5.8em minmax(0,1fr);overflow-wrap:anywhere}
-.sheet td:first-child{color:#1b416e}
+.sheet td:first-child{color:var(--ink)}
 .reportline strong{font-size:20px}
 }
-.scope{padding:12px 16px;border-left:3px solid #3a6cca;background:#edf3fd}
+.scope{padding:12px 16px;border-left:3px solid var(--ink);background:var(--raised)}
 .reading{margin-top:18px}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.checks div{border:1px solid #dce5f2;padding:14px;border-radius:10px;background:#f5f8fe}
+.checks div{border:1px solid var(--raised);padding:14px;border-radius:10px;background:var(--raised)}
 .checks small,.checks b{display:block}
-.checks small{color:#526580;margin-bottom:6px}
+.checks small{color:var(--muted);margin-bottom:6px}
 @media(max-width:700px){.checks{grid-template-columns:1fr}
 }
 @media(min-width:701px){#govern td:first-child{width:15%}
 #govern td:nth-child(2){width:49%}
 }
 </style>
-<style>@media screen{figure img{min-width:0!important}figure img.large{width:1100px!important;max-width:none}figure:has(.large){max-height:80vh}}@media print{section{break-before:auto!important}#risk{break-before:page!important}h3,h4,p{break-after:avoid}.sheet,figure{break-before:auto}.pair{break-inside:avoid}figure img{max-height:790px!important}figure{overflow:visible}h3.sub{margin-top:22px}th,td{padding:10px 17px}}</style><style>
+<style>@media screen{figure .business-graph{min-width:0}main figure .business-graph{cursor:zoom-in}
+main figure .business-graph.large{cursor:zoom-out;max-height:none!important;width:1100px!important;max-width:none}figure:has(.large){max-height:80vh;overflow:auto;text-align:left}
+main figure button.graph-size{position:sticky;top:0;left:0;z-index:1;display:block;margin:0 0 8px auto;background:var(--surface);color:inherit;font:inherit;font-size:.875rem;min-height:40px;padding:6px 12px;border:1px solid currentColor;border-radius:8px;cursor:pointer}
+main figure button.graph-size:focus-visible{outline:2px solid currentColor;outline-offset:2px}}@media print{.graph-size{display:none}section{break-before:auto!important}#risk{break-before:page!important}h3,h4,p{break-after:avoid}.sheet,figure{break-before:auto}.pair{break-inside:avoid}figure .business-graph{max-height:790px!important}figure{overflow:visible}h3.sub{margin-top:22px}th,td{padding:10px 17px}}</style><style>
 .relationship {padding:24px clamp(12px, 4vw, 40px); overflow:visible}
-.relationship-inner {max-width:760px; margin:auto; --connector:#7595c5; --line:1px solid var(--connector)}
-.relationship-label {font-size:14px; color:#485a73; margin-bottom:10px}
+.relationship-inner {max-width:760px; margin:auto; --connector:var(--focus); --line:1px solid var(--connector)}
+.relationship-label {font-size:14px; color:var(--muted); margin-bottom:10px}
 .relationship-tier {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px, 2vw, 20px); position:relative}
-.relationship-tier > div {position:relative; padding:12px 3px; border:1px solid #cadbf2; border-radius:10px; background:#edf3fd; color:#18345a; font-size:clamp(12px, 2.8vw, 16px); font-weight:650}
+.relationship-tier > div {position:relative; padding:12px 3px; border:1px solid var(--line); border-radius:10px; background:var(--raised); color:var(--ink); font-size:clamp(12px, 2.8vw, 16px); font-weight:650}
 .tax-tier > div::after {content:""; position:absolute; left:50%; top:100%; height:16px; border-left:var(--line)}
-.relationship-link {position:relative; margin:16px auto 0; padding:13px 0 17px; font-size:clamp(12px, 2.8vw, 14px); color:#405d81}
+.relationship-link {position:relative; margin:16px auto 0; padding:13px 0 17px; font-size:clamp(12px, 2.8vw, 14px); color:var(--ink)}
 .relationship-link::before, .relationship-branches::before {content:""; position:absolute; top:0; left:calc((100% - 2 * clamp(6px, 2vw, 20px)) / 6); right:calc((100% - 2 * clamp(6px, 2vw, 20px)) / 6); border-top:var(--line)}
 .relationship-link::after {content:""; position:absolute; bottom:2px; left:50%; width:6px; height:6px; border-right:var(--line); border-bottom:var(--line); transform:translateX(-50%) rotate(45deg)}
 .relationship-link span {display:block}
-.relationship-platform {position:relative; width:fit-content; margin:auto; padding:10px 16px; border-radius:10px; background:#2357ad; color:#fff}
+.relationship-platform {position:relative; width:fit-content; margin:auto; padding:10px 16px; border-radius:10px; background:var(--ink); color:var(--surface)}
 .relationship-platform strong {font-size:17px}
 .relationship-platform span, .role-tier span {display:block; font-size:clamp(11px, 2.55vw, 13px); font-weight:400; margin-top:3px}
 .relationship-platform::after {content:""; position:absolute; top:100%; left:50%; height:14px; border-left:var(--line)}
 .relationship-branches {position:relative; margin:14px auto 0; height:14px}
 .role-tier > div::before {content:""; position:absolute; left:50%; bottom:100%; height:14px; border-left:var(--line)}
-.relationship figcaption {font-size:14px; color:#485a73; margin:16px auto 0; max-width:760px}
+.relationship figcaption {font-size:14px; color:var(--muted); margin:16px auto 0; max-width:760px}
 .fee-tradeoffs {display:grid; gap:10px; margin:16px 0 0}
-.fee-tradeoffs div {padding:9px 12px; border-radius:8px; background:#edf7f2}
-.fee-tradeoffs div + div {background:#fff4e6}
-.fee-tradeoffs dt {font-size:14px; font-weight:700; color:#266344}
-.fee-tradeoffs div + div dt {color:#815019}
-.fee-tradeoffs dd {margin:3px 0 0; color:#485a73; font-size:14px}
+.fee-tradeoffs div {padding:9px 12px; border-radius:8px; background:var(--positive-bg)}
+.fee-tradeoffs div + div {background:var(--warning-bg)}
+.fee-tradeoffs dt {font-size:14px; font-weight:700; color:var(--positive)}
+.fee-tradeoffs div + div dt {color:var(--warning)}
+.fee-tradeoffs dd {margin:3px 0 0; color:var(--muted); font-size:14px}
 .calc-actions {display:flex; flex-wrap:wrap; gap:8px}
-.calc-primary {background:#245bc2; color:white; border-color:#245bc2}
-.calc-primary:hover {background:#1c4da8}
-#f :is(input,select,button):focus-visible {outline:2px solid #3569de; outline-offset:2px}
-#f input[aria-invalid="true"] {border-color:#a63737}
-#f .calc-error {color:#8d2626}
+.calc-primary {background:var(--ink); color:var(--surface); border-color:var(--ink)}
+.calc-primary:hover {background:var(--ink)}
+#f :is(input,select,button):focus-visible {outline:2px solid var(--ink); outline-offset:2px}
+#f input[aria-invalid="true"] {border-color:var(--danger)}
+#f .calc-error {color:var(--danger)}
 @media(max-width:380px) {.relationship {padding-inline:8px}}
 </style>
-<style>.chain{color:#214f91;line-height:1.9;font-weight:600;background:#f3f7ff}.chain div{color:#6789b8}.bad{color:#ac3029}.ok{color:#12684a}.metric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric div{background:white;padding:12px;border-radius:10px;overflow-wrap:anywhere}.metric strong{display:block;font-size:20px}#scenarios{margin-bottom:18px}#out{overflow-wrap:anywhere}#out .row{flex-wrap:wrap}</style><style>
+<style>.chain{color:var(--ink);line-height:1.9;font-weight:600;background:var(--raised)}.chain div{color:var(--focus)}.bad{color:var(--danger)}.ok{color:var(--positive)}.metric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric div{background:var(--surface);padding:12px;border-radius:10px;overflow-wrap:anywhere}.metric strong{display:block;font-size:20px}#scenarios{margin-bottom:18px}#out{overflow-wrap:anywhere}#out .row{flex-wrap:wrap}</style><style>
 .perspective{min-width:0}
 .perspective legend,.perspective>input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.switcher{display:flex;background:#e7edf7;padding:4px;border-radius:12px;max-width:360px}
+.switcher{display:flex;background:var(--raised);padding:4px;border-radius:12px;max-width:360px}
 .switcher label{flex:1;text-align:center;margin:0;padding:10px;cursor:pointer;border-radius:9px;font-weight:650}
-#platform-view:checked~.switcher label:first-child,#client-view:checked~.switcher label:last-child{background:#245bc2;color:white}
-.perspective input:focus-visible~.switcher{outline:2px solid #3569de;outline-offset:3px}
+#platform-view:checked~.switcher label:first-child,#client-view:checked~.switcher label:last-child{background:var(--highlight);color:#131311}
+.perspective input:focus-visible~.switcher{outline:2px solid var(--ink);outline-offset:3px}
 .viewpoint,.viewpoint>h4{display:none}
 #platform-view:checked~#panel0,#client-view:checked~#panel1{display:block}
 .viewpoint ul{padding-left:1.3em;margin:0;line-height:1.7}
 .viewpoint li:last-child{margin-bottom:0}
 @media print{.perspective .switcher{display:none}.perspective .viewpoint,.viewpoint>h4{display:block}}
-</style><link rel="stylesheet" href="../../portfolio-toc.css">
-<script defer src="../../portfolio-toc.js"></script>
+</style><link rel="stylesheet" href="/portfolio-v42/e01/portfolio-toc.css">
+
+<script defer src="/portfolio-v42/e03/detail-toc.js"></script>
 </head>
-<style>.pair,.demo form,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sheet,.pair,.flow{margin:16px 0}.flow{display:flex;align-items:center;gap:10px}.flow span,.tag{background:#eaf1ff;color:#204f9c;padding:10px;border-radius:9px;text-align:center}.flow span{flex:1}.flow b{color:#4978c6}.demo{background:white;padding:22px;border:1px solid #dfe5ef;border-radius:16px}.result{background:#f2f6fd;padding:20px;border-radius:12px;align-self:start}label{display:block;font-size:14px;margin:8px 0}.fields{gap:0 12px}input,select,button{width:100%;min-height:44px;border:1px solid #c7d4e6;color:#18345a;background:white;border-radius:9px;font:16px inherit;font-size:16px;padding:9px;margin-top:5px}button{width:auto;cursor:pointer;margin-right:6px;font-size:14px}button:hover{background:#edf3fd}.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #d5dfef;gap:8px}.big{font-size:32px;font-weight:700;color:#245bc2}.bar{display:flex;height:20px;overflow:hidden;border-radius:7px;margin:15px 0}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}em{font-style:normal;font-size:14px;color:#455c78}form{margin-top:15px}[hidden]{display:none!important}.tree{text-align:center;padding:20px;background:white;border:1px solid #dfe5ef;border-radius:16px}.tree div{padding:10px;background:#edf3fd;border-radius:10px;max-width:520px;margin:auto}.tree b{color:#245bc2}.demo small{color:#245bc2}section{scroll-margin-top:18px}@media(max-width:760px){.pair,.demo form{grid-template-columns:1fr}.flow{flex-direction:column}.flow span{width:100%}.flow b{transform:rotate(90deg)}.demo,.result{padding:15px}.row{flex-wrap:wrap}}@media print{article,tr,.flow{break-inside:avoid}body{print-color-adjust:exact}button,.navrow{display:none!important}}</style><body id=top><header><div>杨浩</div></header><main><a class=back href="../../#projects">← 返回代表项目</a><h1>灵活用工交易风控系统</h1><h2 class=subline>设计渠道分润体系，建立风控模型。</h2><style>figure{margin:18px 0;text-align:center;padding:20px 10px;background:white;border:1px solid #dfe5ef;border-radius:16px;overflow:auto}figure img{max-width:100%;height:auto}h4{margin:23px 0 10px;font-size:17px}.formula{background:#edf3fd;border-left:3px solid #3569de;padding:15px;color:#18345a;font-weight:650;border-radius:5px}.tags span{display:inline-block;padding:5px 12px;background:#eaf1ff;color:#244d92;border-radius:8px;margin:4px}summary{cursor:pointer}figure a{display:block}.sub{margin-top:36px}section{margin:50px 0}input,select,button{font-family:inherit}li{margin:8px 0}td{overflow-wrap:anywhere}html{scroll-padding-top:12px}@media print{figure,.demo,.pair,.sheet{break-inside:avoid}h2,h3,h4{break-after:avoid}figure img{max-height:880px}section{break-before:page}#intro{break-before:auto}.demo button{display:none}details{display:none}}@media(max-width:600px){figure img{min-width:var(--mobile)}figure{padding:12px 5px}.fields{grid-template-columns:1fr}.sub{line-height:1.55}} </style><p class=lead>围绕灵活用工平台的企业入驻、合同签约、资金充值、任务发布及资金结算等业务场景，设计多税地、多计费模式、三级渠道分润体系，并将不同税地的业务合规要求转化为可配置、可执行的风控规则。</p><div class=tags><span>交易系统</span><span>渠道分润</span><span>规则引擎</span><span>风险控制</span></div><div class="portfolio-reading portfolio-reading-after-hero">
+<style>.pair,.demo form,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sheet,.pair,.flow{margin:16px 0}.flow{display:flex;align-items:center;gap:10px}.flow span,.tag{background:var(--raised);color:var(--ink);padding:10px;border-radius:9px;text-align:center}.flow span{flex:1}.flow b{color:var(--muted)}.demo{background:var(--surface);padding:22px;border:1px solid var(--raised);border-radius:16px}.result{background:var(--raised);padding:20px;border-radius:12px;align-self:start}label{display:block;font-size:14px;margin:8px 0}.fields{gap:0 12px}input,select,button{width:100%;min-height:44px;border:1px solid var(--line);color:var(--ink);background:var(--surface);border-radius:9px;font:16px inherit;font-size:16px;padding:9px;margin-top:5px}button{width:auto;cursor:pointer;margin-right:6px;font-size:14px}button:hover{background:var(--raised)}.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);gap:8px}.big{font-size:32px;font-weight:700;color:var(--ink)}.bar{display:flex;height:20px;overflow:hidden;border-radius:7px;margin:15px 0}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}em{font-style:normal;font-size:14px;color:var(--muted)}form{margin-top:15px}[hidden]{display:none!important}.tree{text-align:center;padding:20px;background:var(--surface);border:1px solid var(--raised);border-radius:16px}.tree div{padding:10px;background:var(--raised);border-radius:10px;max-width:520px;margin:auto}.tree b{color:var(--ink)}.demo small{color:var(--ink)}section{scroll-margin-top:18px}@media(max-width:760px){.pair,.demo form{grid-template-columns:1fr}.flow{flex-direction:column}.flow span{width:100%}.flow b{transform:rotate(90deg)}.demo,.result{padding:15px}.row{flex-wrap:wrap}}@media print{article,tr,.flow{break-inside:avoid}body{print-color-adjust:exact}button,.navrow{display:none!important}}</style><body id=top><header><div>杨浩<button type="button" class="detail-theme" aria-label="切换主题"></button></div></header><main><a class=back href="/#projects">← 返回工作项目</a><h1>灵活用工交易风控系统</h1><h2 class=subline>设计渠道分润体系，建立风控模型。</h2><style>figure{margin:18px 0;text-align:center;padding:20px 10px;background:var(--surface);border:1px solid var(--raised);border-radius:16px;overflow:auto}figure .business-graph{max-width:100%;height:auto}h4{margin:23px 0 10px;font-size:17px}.formula{background:var(--raised);border-left:3px solid var(--ink);padding:15px;color:var(--ink);font-weight:650;border-radius:5px}.tags span{display:inline-block;padding:5px 12px;background:var(--raised);color:var(--ink);border-radius:8px;margin:4px}summary{cursor:pointer}figure a{display:block}.sub{margin-top:36px}section{margin:50px 0}input,select,button{font-family:inherit}li{margin:8px 0}td{overflow-wrap:anywhere}html{scroll-padding-top:12px}@media print{figure,.demo,.pair,.sheet{break-inside:avoid}h2,h3,h4{break-after:avoid}figure .business-graph{max-height:880px}section{break-before:page}#intro{break-before:auto}.demo button{display:none}details{display:none}}@media(max-width:600px){figure .business-graph{min-width:var(--mobile)}figure{padding:12px 5px}.fields{grid-template-columns:1fr}.sub{line-height:1.55}} </style><p class=lead>围绕灵活用工平台的企业入驻、合同签约、资金充值、任务发布及资金结算等业务场景，设计多税地、多计费模式、三级渠道分润体系，并将不同税地的业务合规要求转化为可配置、可执行的风控规则。</p><div class=tags><span>交易系统</span><span>渠道分润</span><span>规则引擎</span><span>风险控制</span></div><div class="detail-meta"><span>工作项目</span><div class="review-tags"></div></div>
+<div class="portfolio-reading portfolio-reading-after-hero">
 <aside class="portfolio-toc portfolio-toc-desktop"><div class="portfolio-toc-title">章节目录</div>
 <nav aria-label="章节目录"><ul>
   <li data-portfolio-toc-group="intro"><div class="portfolio-toc-group"><a href="#intro"><span class="portfolio-toc-number" aria-hidden="true">01</span><span class="portfolio-toc-label">项目背景</span></a>
@@ -301,7 +306,90 @@ section[id]{scroll-margin-top:16px}
 <input type=radio name=perspective id=platform-view checked aria-controls=panel0><input type=radio name=perspective id=client-view aria-controls=panel1>
 <div class=switcher><label for=platform-view>平台方</label><label for=client-view>用工企业</label></div><div class="viewpoint" id="panel0"><h4>平台方视角</h4><div class=pair><article><h3>前置收费</h3><dl class=fee-tradeoffs><div><dt>优势</dt><dd><ul><li>提前回款，便于预测本次收费。</li><li>集中计算服务费和渠道分润，减少逐笔核算。</li><li>企业留有待用余额时，迁移成本较高，有利于持续合作。</li></ul></dd></div><div><dt>劣势</dt><dd><ul><li>待结算余额需要明确资金权属、存管安排和使用边界。</li><li>收费与履约时间可能跨期，财务需分别核对开票和收入确认时点。</li><li>退款时需核算应退服务费，并处理已分配的渠道收益。</li></ul></dd></div></dl></article><article><h3>后置收费</h3><dl class=fee-tradeoffs><div><dt>优势</dt><dd><ul><li>每笔收费都能关联任务、合同、流水和发票，便于核查。</li><li>配合按需入金，可减少待结算资金沉淀。</li><li>未结算部分尚未收费，退费和分润冲正更简单。</li></ul></dd></div><div><dt>劣势</dt><dd><ul><li>回款取决于企业结算进度，业务暂停时服务费收入也会推迟。</li><li>高频小额交易需要逐笔计费、分润和对账，系统还要处理舍入差额及撤销。</li></ul></dd></div></dl></article></div></div><div class="viewpoint" id="panel1"><h4>用工企业视角</h4><div class=pair><article><h3>前置收费</h3><dl class=fee-tradeoffs><div><dt>优势</dt><dd><ul><li>一次充值可支持多次结算，减少重复付款审批。</li><li>充值时即可确定本笔费用，便于编制预算。</li><li>大额充值可作为协商合同费率的条件。</li></ul></dd></div><div><dt>劣势</dt><dd><ul><li>提前支付占用现金，项目延期时资金闲置时间更长。</li><li>待用余额的安全和回收取决于存管安排及平台履约能力。</li><li>项目终止时需办理退款。若服务费无法足额退回，实际用工成本会上升。</li></ul></dd></div></dl></article><article><h3>后置收费</h3><dl class=fee-tradeoffs><div><dt>优势</dt><dd><ul><li>按实际结算额付费，支出随业务量变化。</li><li>配合按需入金，企业可保留暂未使用的本金，降低资金回收风险。</li><li>每笔费用可归集至对应任务，方便核算项目成本。</li></ul></dd></div><div><dt>劣势</dt><dd><ul><li>若每笔都需单独付款，审批、明细核对和发票管理工作会增加，也可能拖慢批量结算。</li><li>若平台对大额预充值提供折扣，逐笔收费的议价空间可能较小，具体以合同为准。</li></ul></dd></div></dl></article></div></div></fieldset><h4>适用场景</h4><div class="sheet"><table><thead><tr><th>选择依据</th><th>前置收费</th><th>后置收费</th></tr></thead><tbody><tr><td data-label="选择依据">用工需求</td><td data-label="前置收费">长期稳定、频繁结算</td><td data-label="后置收费">用工量波动或短期项目</td></tr><tr><td data-label="选择依据">资金安排</td><td data-label="前置收费">预算明确，可提前安排资金</td><td data-label="后置收费">希望费用随实际结算发生</td></tr><tr><td data-label="选择依据">企业关注点</td><td data-label="前置收费">减少审批、协商批量费率</td><td data-label="后置收费">控制预付成本、按项目核算</td></tr><tr><td data-label="选择依据">平台关注点</td><td data-label="前置收费">提前回款、维持长期合作</td><td data-label="后置收费">逐笔追溯、减少未结算部分的退费争议</td></tr></tbody></table></div><p class=scope><b>产品设计</b>　合同中的收费模式决定何时计费和分润。入金方式决定本金何时转入。企业也可先充值、后逐笔扣费，因此评估资金占用时需同时考虑入金方式和存管安排。</p><h3 id="profit-model" class=sub data-portfolio-toc-target>2.4 三级渠道分润模型</h3>
 <p>每一级渠道都可以直接邀请企业。平台按企业实际归属确定分润起点，沿直属上级逐级计算，最多三级。</p>
-<figure><img style="width:410px" alt="平台下设三级渠道，各级分别拓展企业 A、B、C" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFRpdGxlOiBHIFBhZ2VzOiAxIC0tPgo8c3ZnIHdpZHRoPSIxOTVwdCIgaGVpZ2h0PSIyNDdwdCIKIHZpZXdCb3g9IjAuMDAgMC4wMCAxOTQuNjAgMjQ2LjYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9ImdyYXBoMCIgY2xhc3M9ImdyYXBoIiB0cmFuc2Zvcm09InNjYWxlKDEgMSkgcm90YXRlKDApIHRyYW5zbGF0ZSgxMC44IDIzNS44KSI+Cjx0aXRsZT5HPC90aXRsZT4KPCEtLSDlubPlj7AgLS0+CjxnIGlkPSJub2RlMSIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+5bmz5Y+wPC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNNTcuNSwtMjI1QzU3LjUsLTIyNSAyNi41LC0yMjUgMjYuNSwtMjI1IDIwLjUsLTIyNSAxNC41LC0yMTkgMTQuNSwtMjEzIDE0LjUsLTIxMyAxNC41LC0yMDEgMTQuNSwtMjAxIDE0LjUsLTE5NSAyMC41LC0xODkgMjYuNSwtMTg5IDI2LjUsLTE4OSA1Ny41LC0xODkgNTcuNSwtMTg5IDYzLjUsLTE4OSA2OS41LC0xOTUgNjkuNSwtMjAxIDY5LjUsLTIwMSA2OS41LC0yMTMgNjkuNSwtMjEzIDY5LjUsLTIxOSA2My41LC0yMjUgNTcuNSwtMjI1Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQyIiB5PSItMjAzLjMiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMTgzNDVhIj7lubPlj7A8L3RleHQ+CjwvZz4KPCEtLSDkuIDnuqfmuKDpgZMgLS0+CjxnIGlkPSJub2RlMiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+5LiA57qn5rig6YGTPC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNNzIsLTE2MkM3MiwtMTYyIDEyLC0xNjIgMTIsLTE2MiA2LC0xNjIgMCwtMTU2IDAsLTE1MCAwLC0xNTAgMCwtMTM4IDAsLTEzOCAwLC0xMzIgNiwtMTI2IDEyLC0xMjYgMTIsLTEyNiA3MiwtMTI2IDcyLC0xMjYgNzgsLTEyNiA4NCwtMTMyIDg0LC0xMzggODQsLTEzOCA4NCwtMTUwIDg0LC0xNTAgODQsLTE1NiA3OCwtMTYyIDcyLC0xNjIiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNDIiIHk9Ii0xNDAuMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuS4gOe6p+a4oOmBkzwvdGV4dD4KPC9nPgo8IS0tIOW5s+WPsCYjNDU7Jmd0O+S4gOe6p+a4oOmBkyAtLT4KPGcgaWQ9ImVkZ2UxIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7lubPlj7AmIzQ1OyZndDvkuIDnuqfmuKDpgZM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik00MiwtMTg4LjY4QzQyLC0xODMuNjIgNDIsLTE3Ny45NSA0MiwtMTcyLjQyIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSI0NS41LC0xNzIuMTUgNDIsLTE2Mi4xNSAzOC41LC0xNzIuMTUgNDUuNSwtMTcyLjE1Ii8+CjwvZz4KPCEtLSDkuoznuqfmuKDpgZMgLS0+CjxnIGlkPSJub2RlMyIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+5LqM57qn5rig6YGTPC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNNzIsLTk5QzcyLC05OSAxMiwtOTkgMTIsLTk5IDYsLTk5IDAsLTkzIDAsLTg3IDAsLTg3IDAsLTc1IDAsLTc1IDAsLTY5IDYsLTYzIDEyLC02MyAxMiwtNjMgNzIsLTYzIDcyLC02MyA3OCwtNjMgODQsLTY5IDg0LC03NSA4NCwtNzUgODQsLTg3IDg0LC04NyA4NCwtOTMgNzgsLTk5IDcyLC05OSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0MiIgeT0iLTc3LjMiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMTgzNDVhIj7kuoznuqfmuKDpgZM8L3RleHQ+CjwvZz4KPCEtLSDkuIDnuqfmuKDpgZMmIzQ1OyZndDvkuoznuqfmuKDpgZMgLS0+CjxnIGlkPSJlZGdlMiIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+5LiA57qn5rig6YGTJiM0NTsmZ3Q75LqM57qn5rig6YGTPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNNDIsLTEyNS42OEM0MiwtMTIwLjYyIDQyLC0xMTQuOTUgNDIsLTEwOS40MiIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iNDUuNSwtMTA5LjE1IDQyLC05OS4xNSAzOC41LC0xMDkuMTUgNDUuNSwtMTA5LjE1Ii8+CjwvZz4KPCEtLSDkvIHkuJpBIC0tPgo8ZyBpZD0ibm9kZTUiIGNsYXNzPSJub2RlIj4KPHRpdGxlPuS8geS4mkE8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNhYmM0ZWIiIGQ9Ik0xNjEsLTE2MkMxNjEsLTE2MiAxMjEsLTE2MiAxMjEsLTE2MiAxMTUsLTE2MiAxMDksLTE1NiAxMDksLTE1MCAxMDksLTE1MCAxMDksLTEzOCAxMDksLTEzOCAxMDksLTEzMiAxMTUsLTEyNiAxMjEsLTEyNiAxMjEsLTEyNiAxNjEsLTEyNiAxNjEsLTEyNiAxNjcsLTEyNiAxNzMsLTEzMiAxNzMsLTEzOCAxNzMsLTEzOCAxNzMsLTE1MCAxNzMsLTE1MCAxNzMsLTE1NiAxNjcsLTE2MiAxNjEsLTE2MiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxNDEiIHk9Ii0xNDAuMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuS8geS4mkE8L3RleHQ+CjwvZz4KPCEtLSDkuIDnuqfmuKDpgZMmIzQ1OyZndDvkvIHkuJpBIC0tPgo8ZyBpZD0iZWRnZTQiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPuS4gOe6p+a4oOmBkyYjNDU7Jmd0O+S8geS4mkE8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik04NC4xNSwtMTQ0Qzg4Ljg2LC0xNDQgOTMuNTcsLTE0NCA5OC4yNywtMTQ0Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSI5OC41OCwtMTQ3LjUgMTA4LjU4LC0xNDQgOTguNTgsLTE0MC41IDk4LjU4LC0xNDcuNSIvPgo8L2c+CjwhLS0g5LiJ57qn5rig6YGTIC0tPgo8ZyBpZD0ibm9kZTQiIGNsYXNzPSJub2RlIj4KPHRpdGxlPuS4iee6p+a4oOmBkzwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2FiYzRlYiIgZD0iTTcyLC0zNkM3MiwtMzYgMTIsLTM2IDEyLC0zNiA2LC0zNiAwLC0zMCAwLC0yNCAwLC0yNCAwLC0xMiAwLC0xMiAwLC02IDYsMCAxMiwwIDEyLDAgNzIsMCA3MiwwIDc4LDAgODQsLTYgODQsLTEyIDg0LC0xMiA4NCwtMjQgODQsLTI0IDg0LC0zMCA3OCwtMzYgNzIsLTM2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQyIiB5PSItMTQuMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuS4iee6p+a4oOmBkzwvdGV4dD4KPC9nPgo8IS0tIOS6jOe6p+a4oOmBkyYjNDU7Jmd0O+S4iee6p+a4oOmBkyAtLT4KPGcgaWQ9ImVkZ2UzIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7kuoznuqfmuKDpgZMmIzQ1OyZndDvkuInnuqfmuKDpgZM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik00MiwtNjIuNjhDNDIsLTU3LjYyIDQyLC01MS45NSA0MiwtNDYuNDIiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjQ1LjUsLTQ2LjE1IDQyLC0zNi4xNSAzOC41LC00Ni4xNSA0NS41LC00Ni4xNSIvPgo8L2c+CjwhLS0g5LyB5LiaQiAtLT4KPGcgaWQ9Im5vZGU2IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT7kvIHkuJpCPC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNMTYxLC05OUMxNjEsLTk5IDEyMSwtOTkgMTIxLC05OSAxMTUsLTk5IDEwOSwtOTMgMTA5LC04NyAxMDksLTg3IDEwOSwtNzUgMTA5LC03NSAxMDksLTY5IDExNSwtNjMgMTIxLC02MyAxMjEsLTYzIDE2MSwtNjMgMTYxLC02MyAxNjcsLTYzIDE3MywtNjkgMTczLC03NSAxNzMsLTc1IDE3MywtODcgMTczLC04NyAxNzMsLTkzIDE2NywtOTkgMTYxLC05OSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxNDEiIHk9Ii03Ny4zIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzE4MzQ1YSI+5LyB5LiaQjwvdGV4dD4KPC9nPgo8IS0tIOS6jOe6p+a4oOmBkyYjNDU7Jmd0O+S8geS4mkIgLS0+CjxnIGlkPSJlZGdlNSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+5LqM57qn5rig6YGTJiM0NTsmZ3Q75LyB5LiaQjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTg0LjE1LC04MUM4OC44NiwtODEgOTMuNTcsLTgxIDk4LjI3LC04MSIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iOTguNTgsLTg0LjUgMTA4LjU4LC04MSA5OC41OCwtNzcuNSA5OC41OCwtODQuNSIvPgo8L2c+CjwhLS0g5LyB5LiaQyAtLT4KPGcgaWQ9Im5vZGU3IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT7kvIHkuJpDPC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNMTYxLC0zNkMxNjEsLTM2IDEyMSwtMzYgMTIxLC0zNiAxMTUsLTM2IDEwOSwtMzAgMTA5LC0yNCAxMDksLTI0IDEwOSwtMTIgMTA5LC0xMiAxMDksLTYgMTE1LDAgMTIxLDAgMTIxLDAgMTYxLDAgMTYxLDAgMTY3LDAgMTczLC02IDE3MywtMTIgMTczLC0xMiAxNzMsLTI0IDE3MywtMjQgMTczLC0zMCAxNjcsLTM2IDE2MSwtMzYiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTQxIiB5PSItMTQuMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuS8geS4mkM8L3RleHQ+CjwvZz4KPCEtLSDkuInnuqfmuKDpgZMmIzQ1OyZndDvkvIHkuJpDIC0tPgo8ZyBpZD0iZWRnZTYiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPuS4iee6p+a4oOmBkyYjNDU7Jmd0O+S8geS4mkM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik04NC4xNSwtMThDODguODYsLTE4IDkzLjU3LC0xOCA5OC4yNywtMTgiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9Ijk4LjU4LC0yMS41IDEwOC41OCwtMTggOTguNTgsLTE0LjUgOTguNTgsLTIxLjUiLz4KPC9nPgo8L2c+Cjwvc3ZnPgo="></figure>
+<figure><svg class="business-graph" role="img" aria-label="平台下设三级渠道，各级分别拓展企业 A、B、C" style="width:410px" width="195pt" height="247pt"
+ viewBox="0.00 0.00 194.60 246.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="business-1-graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 235.8)">
+<title>G</title>
+<!-- 平台 -->
+<g id="business-1-node1" class="node">
+<title>平台</title>
+<path fill="var(--marker)" stroke="var(--line)" d="M57.5,-225C57.5,-225 26.5,-225 26.5,-225 20.5,-225 14.5,-219 14.5,-213 14.5,-213 14.5,-201 14.5,-201 14.5,-195 20.5,-189 26.5,-189 26.5,-189 57.5,-189 57.5,-189 63.5,-189 69.5,-195 69.5,-201 69.5,-201 69.5,-213 69.5,-213 69.5,-219 63.5,-225 57.5,-225"/>
+<text text-anchor="middle" x="42" y="-203.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">平台</text>
+</g>
+<!-- 一级渠道 -->
+<g id="business-1-node2" class="node">
+<title>一级渠道</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M72,-162C72,-162 12,-162 12,-162 6,-162 0,-156 0,-150 0,-150 0,-138 0,-138 0,-132 6,-126 12,-126 12,-126 72,-126 72,-126 78,-126 84,-132 84,-138 84,-138 84,-150 84,-150 84,-156 78,-162 72,-162"/>
+<text text-anchor="middle" x="42" y="-140.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">一级渠道</text>
+</g>
+<!-- 平台&#45;&gt;一级渠道 -->
+<g id="business-1-edge1" class="edge">
+<title>平台&#45;&gt;一级渠道</title>
+<path fill="none" stroke="var(--connector)" d="M42,-188.68C42,-183.62 42,-177.95 42,-172.42"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="45.5,-172.15 42,-162.15 38.5,-172.15 45.5,-172.15"/>
+</g>
+<!-- 二级渠道 -->
+<g id="business-1-node3" class="node">
+<title>二级渠道</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M72,-99C72,-99 12,-99 12,-99 6,-99 0,-93 0,-87 0,-87 0,-75 0,-75 0,-69 6,-63 12,-63 12,-63 72,-63 72,-63 78,-63 84,-69 84,-75 84,-75 84,-87 84,-87 84,-93 78,-99 72,-99"/>
+<text text-anchor="middle" x="42" y="-77.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">二级渠道</text>
+</g>
+<!-- 一级渠道&#45;&gt;二级渠道 -->
+<g id="business-1-edge2" class="edge">
+<title>一级渠道&#45;&gt;二级渠道</title>
+<path fill="none" stroke="var(--connector)" d="M42,-125.68C42,-120.62 42,-114.95 42,-109.42"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="45.5,-109.15 42,-99.15 38.5,-109.15 45.5,-109.15"/>
+</g>
+<!-- 企业A -->
+<g id="business-1-node5" class="node">
+<title>企业A</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M161,-162C161,-162 121,-162 121,-162 115,-162 109,-156 109,-150 109,-150 109,-138 109,-138 109,-132 115,-126 121,-126 121,-126 161,-126 161,-126 167,-126 173,-132 173,-138 173,-138 173,-150 173,-150 173,-156 167,-162 161,-162"/>
+<text text-anchor="middle" x="141" y="-140.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">企业A</text>
+</g>
+<!-- 一级渠道&#45;&gt;企业A -->
+<g id="business-1-edge4" class="edge">
+<title>一级渠道&#45;&gt;企业A</title>
+<path fill="none" stroke="var(--connector)" d="M84.15,-144C88.86,-144 93.57,-144 98.27,-144"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="98.58,-147.5 108.58,-144 98.58,-140.5 98.58,-147.5"/>
+</g>
+<!-- 三级渠道 -->
+<g id="business-1-node4" class="node">
+<title>三级渠道</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M72,-36C72,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 72,0 72,0 78,0 84,-6 84,-12 84,-12 84,-24 84,-24 84,-30 78,-36 72,-36"/>
+<text text-anchor="middle" x="42" y="-14.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">三级渠道</text>
+</g>
+<!-- 二级渠道&#45;&gt;三级渠道 -->
+<g id="business-1-edge3" class="edge">
+<title>二级渠道&#45;&gt;三级渠道</title>
+<path fill="none" stroke="var(--connector)" d="M42,-62.68C42,-57.62 42,-51.95 42,-46.42"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="45.5,-46.15 42,-36.15 38.5,-46.15 45.5,-46.15"/>
+</g>
+<!-- 企业B -->
+<g id="business-1-node6" class="node">
+<title>企业B</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M161,-99C161,-99 121,-99 121,-99 115,-99 109,-93 109,-87 109,-87 109,-75 109,-75 109,-69 115,-63 121,-63 121,-63 161,-63 161,-63 167,-63 173,-69 173,-75 173,-75 173,-87 173,-87 173,-93 167,-99 161,-99"/>
+<text text-anchor="middle" x="141" y="-77.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">企业B</text>
+</g>
+<!-- 二级渠道&#45;&gt;企业B -->
+<g id="business-1-edge5" class="edge">
+<title>二级渠道&#45;&gt;企业B</title>
+<path fill="none" stroke="var(--connector)" d="M84.15,-81C88.86,-81 93.57,-81 98.27,-81"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="98.58,-84.5 108.58,-81 98.58,-77.5 98.58,-84.5"/>
+</g>
+<!-- 企业C -->
+<g id="business-1-node7" class="node">
+<title>企业C</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M161,-36C161,-36 121,-36 121,-36 115,-36 109,-30 109,-24 109,-24 109,-12 109,-12 109,-6 115,0 121,0 121,0 161,0 161,0 167,0 173,-6 173,-12 173,-12 173,-24 173,-24 173,-30 167,-36 161,-36"/>
+<text text-anchor="middle" x="141" y="-14.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">企业C</text>
+</g>
+<!-- 三级渠道&#45;&gt;企业C -->
+<g id="business-1-edge6" class="edge">
+<title>三级渠道&#45;&gt;企业C</title>
+<path fill="none" stroke="var(--connector)" d="M84.15,-18C88.86,-18 93.57,-18 98.27,-18"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="98.58,-21.5 108.58,-18 98.58,-14.5 98.58,-21.5"/>
+</g>
+</g>
+</svg></figure>
 <div class=sheet><table><thead><tr><th>核算项目</th><th>单笔计算规则</th></tr></thead><tbody><tr><td data-label="核算项目">企业服务费</td><td data-label="单笔计算规则">企业合同费率 × 计费金额</td></tr><tr><td data-label="核算项目">直属渠道总收益</td><td data-label="单笔计算规则">（企业费率 − 直属渠道费率）× 计费金额</td></tr><tr><td data-label="核算项目">上级渠道总收益</td><td data-label="单笔计算规则">直接下级向本级分润的金额</td></tr><tr><td data-label="核算项目">向上级分润</td><td data-label="单笔计算规则">（本级费率 − 上级费率）× 计费金额，一级渠道为零</td></tr><tr><td data-label="核算项目">渠道剩余收益</td><td data-label="单笔计算规则">本级总收益 − 向上级分润</td></tr><tr><td data-label="核算项目">平台剩余服务费</td><td data-label="单笔计算规则">企业服务费 − 各级剩余收益之和，尚未扣除其他成本</td></tr></tbody></table></div>
 <p>前置收费按充值金额计算，后置收费按单笔结算金额计算。月度对账时，每个渠道分别汇总直属企业贡献、下级贡献和向上级分润。逐级转出的金额已计入上级总收益，最终分配只汇总各级剩余收益。</p>
 <h3 id="rate-validation" class=sub data-portfolio-toc-target>2.5 费率配置与前置校验</h3>
@@ -316,7 +404,92 @@ section[id]{scroll-margin-top:16px}
 <p class=scope>乙的链路校验失败，整次变更被拦截。两家企业继续使用原配置。</p>
 <h3 id="channel-onboarding" class=sub data-portfolio-toc-target>2.6 典型案例 · 三级渠道邀请企业入驻</h3>
 <p>企业在税地 A 采用前置收费，充值 100,000 元，合同费率为 8%。三级、二级、一级渠道费率依次为 6%、5%、4.5%。</p>
-<figure><img style="width:540px" alt="企业服务费八千元，平台留存六千元，三级留存一千元，二级和一级各留存五百元" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFRpdGxlOiBHIFBhZ2VzOiAxIC0tPgo8c3ZnIHdpZHRoPSI1MjlwdCIgaGVpZ2h0PSIyNzdwdCIKIHZpZXdCb3g9IjAuMDAgMC4wMCA1MjguNjAgMjc2LjYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9ImdyYXBoMCIgY2xhc3M9ImdyYXBoIiB0cmFuc2Zvcm09InNjYWxlKDEgMSkgcm90YXRlKDApIHRyYW5zbGF0ZSgxMC44IDI2NS44KSI+Cjx0aXRsZT5HPC90aXRsZT4KPCEtLSDkvIHkuJrmnI3liqHotLkgOCwwMDAg5YWDIC0tPgo8ZyBpZD0ibm9kZTEiIGNsYXNzPSJub2RlIj4KPHRpdGxlPuS8geS4muacjeWKoei0uSA4LDAwMCDlhYM8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNhYmM0ZWIiIGQ9Ik0xODgsLTI1NUMxODgsLTI1NSA1NiwtMjU1IDU2LC0yNTUgNTAsLTI1NSA0NCwtMjQ5IDQ0LC0yNDMgNDQsLTI0MyA0NCwtMjMxIDQ0LC0yMzEgNDQsLTIyNSA1MCwtMjE5IDU2LC0yMTkgNTYsLTIxOSAxODgsLTIxOSAxODgsLTIxOSAxOTQsLTIxOSAyMDAsLTIyNSAyMDAsLTIzMSAyMDAsLTIzMSAyMDAsLTI0MyAyMDAsLTI0MyAyMDAsLTI0OSAxOTQsLTI1NSAxODgsLTI1NSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxMjIiIHk9Ii0yMzMuMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuS8geS4muacjeWKoei0uSA4LDAwMCDlhYM8L3RleHQ+CjwvZz4KPCEtLSDlubPlj7DnlZnlrZggNiwwMDAg5YWDIC0tPgo8ZyBpZD0ibm9kZTIiIGNsYXNzPSJub2RlIj4KPHRpdGxlPuW5s+WPsOeVmeWtmCA2LDAwMCDlhYM8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNhYmM0ZWIiIGQ9Ik0xMzAsLTE5MEMxMzAsLTE5MCAxMiwtMTkwIDEyLC0xOTAgNiwtMTkwIDAsLTE4NCAwLC0xNzggMCwtMTc4IDAsLTE2NiAwLC0xNjYgMCwtMTYwIDYsLTE1NCAxMiwtMTU0IDEyLC0xNTQgMTMwLC0xNTQgMTMwLC0xNTQgMTM2LC0xNTQgMTQyLC0xNjAgMTQyLC0xNjYgMTQyLC0xNjYgMTQyLC0xNzggMTQyLC0xNzggMTQyLC0xODQgMTM2LC0xOTAgMTMwLC0xOTAiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNzEiIHk9Ii0xNjguMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuW5s+WPsOeVmeWtmCA2LDAwMCDlhYM8L3RleHQ+CjwvZz4KPCEtLSDkvIHkuJrmnI3liqHotLkgOCwwMDAg5YWDJiM0NTsmZ3Q75bmz5Y+w55WZ5a2YIDYsMDAwIOWFgyAtLT4KPGcgaWQ9ImVkZ2UxIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7kvIHkuJrmnI3liqHotLkgOCwwMDAg5YWDJiM0NTsmZ3Q75bmz5Y+w55WZ5a2YIDYsMDAwIOWFgzwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTEwOC4wNiwtMjE4Ljc4QzEwMi44OSwtMjEyLjQgOTYuOTEsLTIwNS4wMSA5MS4yOSwtMTk4LjA2Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSI5My45MywtMTk1Ljc2IDg0LjkyLC0xOTAuMTkgODguNDksLTIwMC4xNyA5My45MywtMTk1Ljc2Ii8+CjwvZz4KPCEtLSDkuInnuqfmgLvmlLbnm4ogMiwwMDAg5YWDIC0tPgo8ZyBpZD0ibm9kZTMiIGNsYXNzPSJub2RlIj4KPHRpdGxlPuS4iee6p+aAu+aUtuebiiAyLDAwMCDlhYM8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNhYmM0ZWIiIGQ9Ik0zMTEsLTE5MEMzMTEsLTE5MCAxNzksLTE5MCAxNzksLTE5MCAxNzMsLTE5MCAxNjcsLTE4NCAxNjcsLTE3OCAxNjcsLTE3OCAxNjcsLTE2NiAxNjcsLTE2NiAxNjcsLTE2MCAxNzMsLTE1NCAxNzksLTE1NCAxNzksLTE1NCAzMTEsLTE1NCAzMTEsLTE1NCAzMTcsLTE1NCAzMjMsLTE2MCAzMjMsLTE2NiAzMjMsLTE2NiAzMjMsLTE3OCAzMjMsLTE3OCAzMjMsLTE4NCAzMTcsLTE5MCAzMTEsLTE5MCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIyNDUiIHk9Ii0xNjguMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuS4iee6p+aAu+aUtuebiiAyLDAwMCDlhYM8L3RleHQ+CjwvZz4KPCEtLSDkvIHkuJrmnI3liqHotLkgOCwwMDAg5YWDJiM0NTsmZ3Q75LiJ57qn5oC75pS255uKIDIsMDAwIOWFgyAtLT4KPGcgaWQ9ImVkZ2UyIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7kvIHkuJrmnI3liqHotLkgOCwwMDAg5YWDJiM0NTsmZ3Q75LiJ57qn5oC75pS255uKIDIsMDAwIOWFgzwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTE1NS4yOSwtMjE4Ljk1QzE2OS43OCwtMjExLjUzIDE4Ni45NCwtMjAyLjc0IDIwMi4zNiwtMTk0Ljg0Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIyMDQuMzgsLTE5Ny43NCAyMTEuNjksLTE5MC4wNiAyMDEuMTksLTE5MS41MSAyMDQuMzgsLTE5Ny43NCIvPgo8L2c+CjwhLS0g5LiJ57qn55WZ5a2YIDEsMDAwIOWFgyAtLT4KPGcgaWQ9Im5vZGU0IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT7kuInnuqfnlZnlrZggMSwwMDAg5YWDPC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNMjUwLC0xMTNDMjUwLC0xMTMgMTMyLC0xMTMgMTMyLC0xMTMgMTI2LC0xMTMgMTIwLC0xMDcgMTIwLC0xMDEgMTIwLC0xMDEgMTIwLC04OSAxMjAsLTg5IDEyMCwtODMgMTI2LC03NyAxMzIsLTc3IDEzMiwtNzcgMjUwLC03NyAyNTAsLTc3IDI1NiwtNzcgMjYyLC04MyAyNjIsLTg5IDI2MiwtODkgMjYyLC0xMDEgMjYyLC0xMDEgMjYyLC0xMDcgMjU2LC0xMTMgMjUwLC0xMTMiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTkxIiB5PSItOTEuMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuS4iee6p+eVmeWtmCAxLDAwMCDlhYM8L3RleHQ+CjwvZz4KPCEtLSDkuInnuqfmgLvmlLbnm4ogMiwwMDAg5YWDJiM0NTsmZ3Q75LiJ57qn55WZ5a2YIDEsMDAwIOWFgyAtLT4KPGcgaWQ9ImVkZ2UzIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7kuInnuqfmgLvmlLbnm4ogMiwwMDAg5YWDJiM0NTsmZ3Q75LiJ57qn55WZ5a2YIDEsMDAwIOWFgzwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTIzMi43NSwtMTUzLjk4QzIyNS44MiwtMTQ0LjM2IDIxNy4wMywtMTMyLjE2IDIwOS4zLC0xMjEuNDIiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjIxMi4wOCwtMTE5LjI4IDIwMy4zOSwtMTEzLjIxIDIwNi4zOSwtMTIzLjM3IDIxMi4wOCwtMTE5LjI4Ii8+CjwvZz4KPCEtLSDkuoznuqfmgLvmlLbnm4ogMSwwMDAg5YWDIC0tPgo8ZyBpZD0ibm9kZTUiIGNsYXNzPSJub2RlIj4KPHRpdGxlPuS6jOe6p+aAu+aUtuebiiAxLDAwMCDlhYM8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNhYmM0ZWIiIGQ9Ik00MzEsLTExM0M0MzEsLTExMyAyOTksLTExMyAyOTksLTExMyAyOTMsLTExMyAyODcsLTEwNyAyODcsLTEwMSAyODcsLTEwMSAyODcsLTg5IDI4NywtODkgMjg3LC04MyAyOTMsLTc3IDI5OSwtNzcgMjk5LC03NyA0MzEsLTc3IDQzMSwtNzcgNDM3LC03NyA0NDMsLTgzIDQ0MywtODkgNDQzLC04OSA0NDMsLTEwMSA0NDMsLTEwMSA0NDMsLTEwNyA0MzcsLTExMyA0MzEsLTExMyIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzNjUiIHk9Ii05MS4zIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzE4MzQ1YSI+5LqM57qn5oC75pS255uKIDEsMDAwIOWFgzwvdGV4dD4KPC9nPgo8IS0tIOS4iee6p+aAu+aUtuebiiAyLDAwMCDlhYMmIzQ1OyZndDvkuoznuqfmgLvmlLbnm4ogMSwwMDAg5YWDIC0tPgo8ZyBpZD0iZWRnZTQiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPuS4iee6p+aAu+aUtuebiiAyLDAwMCDlhYMmIzQ1OyZndDvkuoznuqfmgLvmlLbnm4ogMSwwMDAg5YWDPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMjcyLjIzLC0xNTMuOThDMjg4Ljk5LC0xNDMuNTEgMzEwLjY3LC0xMjkuOTYgMzI4Ljg1LC0xMTguNTkiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjMzMC44NCwtMTIxLjQ4IDMzNy40NiwtMTEzLjIxIDMyNy4xMywtMTE1LjU0IDMzMC44NCwtMTIxLjQ4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjMzNi41IiB5PSItMTMwLjQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyLjAwIiBmaWxsPSIjNDA1ZDgxIj7lkJHkuIrliIbmtqY8L3RleHQ+CjwvZz4KPCEtLSDkuoznuqfnlZnlrZggNTAwIOWFgyAtLT4KPGcgaWQ9Im5vZGU2IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT7kuoznuqfnlZnlrZggNTAwIOWFgzwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2FiYzRlYiIgZD0iTTM0MCwtMzZDMzQwLC0zNiAyMzQsLTM2IDIzNCwtMzYgMjI4LC0zNiAyMjIsLTMwIDIyMiwtMjQgMjIyLC0yNCAyMjIsLTEyIDIyMiwtMTIgMjIyLC02IDIyOCwwIDIzNCwwIDIzNCwwIDM0MCwwIDM0MCwwIDM0NiwwIDM1MiwtNiAzNTIsLTEyIDM1MiwtMTIgMzUyLC0yNCAzNTIsLTI0IDM1MiwtMzAgMzQ2LC0zNiAzNDAsLTM2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI4NyIgeT0iLTE0LjMiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMTgzNDVhIj7kuoznuqfnlZnlrZggNTAwIOWFgzwvdGV4dD4KPC9nPgo8IS0tIOS6jOe6p+aAu+aUtuebiiAxLDAwMCDlhYMmIzQ1OyZndDvkuoznuqfnlZnlrZggNTAwIOWFgyAtLT4KPGcgaWQ9ImVkZ2U1IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7kuoznuqfmgLvmlLbnm4ogMSwwMDAg5YWDJiM0NTsmZ3Q75LqM57qn55WZ5a2YIDUwMCDlhYM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0zNDcuMywtNzYuOThDMzM2LjksLTY2Ljk4IDMyMy41OSwtNTQuMTggMzEyLjEyLC00My4xNiIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMzE0LjUzLC00MC42MiAzMDQuOSwtMzYuMjEgMzA5LjY4LC00NS42NiAzMTQuNTMsLTQwLjYyIi8+CjwvZz4KPCEtLSDkuIDnuqfnlZnlrZggNTAwIOWFgyAtLT4KPGcgaWQ9Im5vZGU3IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT7kuIDnuqfnlZnlrZggNTAwIOWFgzwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2FiYzRlYiIgZD0iTTQ5NSwtMzZDNDk1LC0zNiAzODksLTM2IDM4OSwtMzYgMzgzLC0zNiAzNzcsLTMwIDM3NywtMjQgMzc3LC0yNCAzNzcsLTEyIDM3NywtMTIgMzc3LC02IDM4MywwIDM4OSwwIDM4OSwwIDQ5NSwwIDQ5NSwwIDUwMSwwIDUwNywtNiA1MDcsLTEyIDUwNywtMTIgNTA3LC0yNCA1MDcsLTI0IDUwNywtMzAgNTAxLC0zNiA0OTUsLTM2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ0MiIgeT0iLTE0LjMiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMTgzNDVhIj7kuIDnuqfnlZnlrZggNTAwIOWFgzwvdGV4dD4KPC9nPgo8IS0tIOS6jOe6p+aAu+aUtuebiiAxLDAwMCDlhYMmIzQ1OyZndDvkuIDnuqfnlZnlrZggNTAwIOWFgyAtLT4KPGcgaWQ9ImVkZ2U2IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7kuoznuqfmgLvmlLbnm4ogMSwwMDAg5YWDJiM0NTsmZ3Q75LiA57qn55WZ5a2YIDUwMCDlhYM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0zODIuNDcsLTc2Ljk4QzM5Mi42NCwtNjcuMDggNDA1LjYzLC01NC40MyA0MTYuODgsLTQzLjQ3Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSI0MTkuNjEsLTQ1LjcgNDI0LjMzLC0zNi4yMSA0MTQuNzIsLTQwLjY4IDQxOS42MSwtNDUuNyIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0MzIuNSIgeT0iLTUzLjQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyLjAwIiBmaWxsPSIjNDA1ZDgxIj7lkJHkuIrliIbmtqY8L3RleHQ+CjwvZz4KPC9nPgo8L3N2Zz4K"></figure>
+<figure><svg class="business-graph" role="img" aria-label="企业服务费八千元，平台留存六千元，三级留存一千元，二级和一级各留存五百元" style="width:540px" width="529pt" height="277pt"
+ viewBox="0.00 0.00 528.60 276.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="business-2-graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 265.8)">
+<title>G</title>
+<!-- 企业服务费 8,000 元 -->
+<g id="business-2-node1" class="node">
+<title>企业服务费 8,000 元</title>
+<path fill="var(--marker)" stroke="var(--line)" d="M188,-255C188,-255 56,-255 56,-255 50,-255 44,-249 44,-243 44,-243 44,-231 44,-231 44,-225 50,-219 56,-219 56,-219 188,-219 188,-219 194,-219 200,-225 200,-231 200,-231 200,-243 200,-243 200,-249 194,-255 188,-255"/>
+<text text-anchor="middle" x="122" y="-233.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">企业服务费 8,000 元</text>
+</g>
+<!-- 平台留存 6,000 元 -->
+<g id="business-2-node2" class="node">
+<title>平台留存 6,000 元</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M130,-190C130,-190 12,-190 12,-190 6,-190 0,-184 0,-178 0,-178 0,-166 0,-166 0,-160 6,-154 12,-154 12,-154 130,-154 130,-154 136,-154 142,-160 142,-166 142,-166 142,-178 142,-178 142,-184 136,-190 130,-190"/>
+<text text-anchor="middle" x="71" y="-168.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">平台留存 6,000 元</text>
+</g>
+<!-- 企业服务费 8,000 元&#45;&gt;平台留存 6,000 元 -->
+<g id="business-2-edge1" class="edge">
+<title>企业服务费 8,000 元&#45;&gt;平台留存 6,000 元</title>
+<path fill="none" stroke="var(--connector)" d="M108.06,-218.78C102.89,-212.4 96.91,-205.01 91.29,-198.06"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="93.93,-195.76 84.92,-190.19 88.49,-200.17 93.93,-195.76"/>
+</g>
+<!-- 三级总收益 2,000 元 -->
+<g id="business-2-node3" class="node">
+<title>三级总收益 2,000 元</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M311,-190C311,-190 179,-190 179,-190 173,-190 167,-184 167,-178 167,-178 167,-166 167,-166 167,-160 173,-154 179,-154 179,-154 311,-154 311,-154 317,-154 323,-160 323,-166 323,-166 323,-178 323,-178 323,-184 317,-190 311,-190"/>
+<text text-anchor="middle" x="245" y="-168.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">三级总收益 2,000 元</text>
+</g>
+<!-- 企业服务费 8,000 元&#45;&gt;三级总收益 2,000 元 -->
+<g id="business-2-edge2" class="edge">
+<title>企业服务费 8,000 元&#45;&gt;三级总收益 2,000 元</title>
+<path fill="none" stroke="var(--connector)" d="M155.29,-218.95C169.78,-211.53 186.94,-202.74 202.36,-194.84"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="204.38,-197.74 211.69,-190.06 201.19,-191.51 204.38,-197.74"/>
+</g>
+<!-- 三级留存 1,000 元 -->
+<g id="business-2-node4" class="node">
+<title>三级留存 1,000 元</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M250,-113C250,-113 132,-113 132,-113 126,-113 120,-107 120,-101 120,-101 120,-89 120,-89 120,-83 126,-77 132,-77 132,-77 250,-77 250,-77 256,-77 262,-83 262,-89 262,-89 262,-101 262,-101 262,-107 256,-113 250,-113"/>
+<text text-anchor="middle" x="191" y="-91.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">三级留存 1,000 元</text>
+</g>
+<!-- 三级总收益 2,000 元&#45;&gt;三级留存 1,000 元 -->
+<g id="business-2-edge3" class="edge">
+<title>三级总收益 2,000 元&#45;&gt;三级留存 1,000 元</title>
+<path fill="none" stroke="var(--connector)" d="M232.75,-153.98C225.82,-144.36 217.03,-132.16 209.3,-121.42"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="212.08,-119.28 203.39,-113.21 206.39,-123.37 212.08,-119.28"/>
+</g>
+<!-- 二级总收益 1,000 元 -->
+<g id="business-2-node5" class="node">
+<title>二级总收益 1,000 元</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M431,-113C431,-113 299,-113 299,-113 293,-113 287,-107 287,-101 287,-101 287,-89 287,-89 287,-83 293,-77 299,-77 299,-77 431,-77 431,-77 437,-77 443,-83 443,-89 443,-89 443,-101 443,-101 443,-107 437,-113 431,-113"/>
+<text text-anchor="middle" x="365" y="-91.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">二级总收益 1,000 元</text>
+</g>
+<!-- 三级总收益 2,000 元&#45;&gt;二级总收益 1,000 元 -->
+<g id="business-2-edge4" class="edge">
+<title>三级总收益 2,000 元&#45;&gt;二级总收益 1,000 元</title>
+<path fill="none" stroke="var(--connector)" d="M272.23,-153.98C288.99,-143.51 310.67,-129.96 328.85,-118.59"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="330.84,-121.48 337.46,-113.21 327.13,-115.54 330.84,-121.48"/>
+<text text-anchor="middle" x="336.5" y="-130.4" font-family="sans-serif" font-size="12.00" fill="var(--muted)">向上分润</text>
+</g>
+<!-- 二级留存 500 元 -->
+<g id="business-2-node6" class="node">
+<title>二级留存 500 元</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M340,-36C340,-36 234,-36 234,-36 228,-36 222,-30 222,-24 222,-24 222,-12 222,-12 222,-6 228,0 234,0 234,0 340,0 340,0 346,0 352,-6 352,-12 352,-12 352,-24 352,-24 352,-30 346,-36 340,-36"/>
+<text text-anchor="middle" x="287" y="-14.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">二级留存 500 元</text>
+</g>
+<!-- 二级总收益 1,000 元&#45;&gt;二级留存 500 元 -->
+<g id="business-2-edge5" class="edge">
+<title>二级总收益 1,000 元&#45;&gt;二级留存 500 元</title>
+<path fill="none" stroke="var(--connector)" d="M347.3,-76.98C336.9,-66.98 323.59,-54.18 312.12,-43.16"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="314.53,-40.62 304.9,-36.21 309.68,-45.66 314.53,-40.62"/>
+</g>
+<!-- 一级留存 500 元 -->
+<g id="business-2-node7" class="node">
+<title>一级留存 500 元</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M495,-36C495,-36 389,-36 389,-36 383,-36 377,-30 377,-24 377,-24 377,-12 377,-12 377,-6 383,0 389,0 389,0 495,0 495,0 501,0 507,-6 507,-12 507,-12 507,-24 507,-24 507,-30 501,-36 495,-36"/>
+<text text-anchor="middle" x="442" y="-14.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">一级留存 500 元</text>
+</g>
+<!-- 二级总收益 1,000 元&#45;&gt;一级留存 500 元 -->
+<g id="business-2-edge6" class="edge">
+<title>二级总收益 1,000 元&#45;&gt;一级留存 500 元</title>
+<path fill="none" stroke="var(--connector)" d="M382.47,-76.98C392.64,-67.08 405.63,-54.43 416.88,-43.47"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="419.61,-45.7 424.33,-36.21 414.72,-40.68 419.61,-45.7"/>
+<text text-anchor="middle" x="432.5" y="-53.4" font-family="sans-serif" font-size="12.00" fill="var(--muted)">向上分润</text>
+</g>
+</g>
+</svg></figure>
 <div class=sheet><table><thead><tr><th>渠道</th><th>总收益</th><th>向上级分润</th><th>剩余收益</th><th>占企业服务费</th></tr></thead><tbody><tr><td data-label="渠道">三级</td><td data-label="总收益">¥2,000（8% − 6%）</td><td data-label="向上级分润">¥1,000</td><td data-label="剩余收益">¥1,000</td><td data-label="占企业服务费">12.5%</td></tr><tr><td data-label="渠道">二级</td><td data-label="总收益">¥1,000（6% − 5%）</td><td data-label="向上级分润">¥500</td><td data-label="剩余收益">¥500</td><td data-label="占企业服务费">6.25%</td></tr><tr><td data-label="渠道">一级</td><td data-label="总收益">¥500（5% − 4.5%）</td><td data-label="向上级分润">¥0</td><td data-label="剩余收益">¥500</td><td data-label="占企业服务费">6.25%</td></tr></tbody></table></div>
 <p class=formula>企业服务费 ¥8,000 = 平台 ¥6,000（75%）＋三级 ¥1,000＋二级 ¥500＋一级 ¥500</p>
 <h3 class=sub id=profit-calculator data-portfolio-toc-target>2.7 渠道分润计算器</h3>
@@ -347,9 +520,493 @@ section[id]{scroll-margin-top:16px}
 <h3 id="profit-workflow" class=sub data-portfolio-toc-target>2.8 渠道分润业务流程</h3>
 <div class=pair><article><h3>配置生效前</h3><ol><li>企业绑定税地合同，确定收费模式与费率。</li><li>识别渠道归属及所有受影响的分润链路。</li><li>逐条检查层级、费率差和剩余收益。</li><li>全部通过后统一生效。失败时返回异常链路，修正后重新校验。</li></ol></article>
 <article><h3>交易发生后</h3><ol><li>充值或单笔结算时读取生效配置并保存快照。</li><li>计算企业服务费，逐级分润并核算剩余收益。</li><li>核对总额，异常时暂停分润，通过后生成明细。</li><li>按月汇总，渠道确认对账后结算。</li></ol></article></div>
-<figure><img style="width:490px" alt="配置校验、前后置收费、快照、分润核算与月度对账" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFRpdGxlOiBHIFBhZ2VzOiAxIC0tPgo8c3ZnIHdpZHRoPSIzNjVwdCIgaGVpZ2h0PSI0ODRwdCIKIHZpZXdCb3g9IjAuMDAgMC4wMCAzNjUuMTAgNDgzLjYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9ImdyYXBoMCIgY2xhc3M9ImdyYXBoIiB0cmFuc2Zvcm09InNjYWxlKDEgMSkgcm90YXRlKDApIHRyYW5zbGF0ZSgxMC44IDQ3Mi44KSI+Cjx0aXRsZT5HPC90aXRsZT4KPCEtLSDphY3nva7lkIjlkIzkuI7muKDpgZPlhbPns7sgLS0+CjxnIGlkPSJub2RlMSIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+6YWN572u5ZCI5ZCM5LiO5rig6YGT5YWz57O7PC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNMTY3LjUsLTQ2MkMxNjcuNSwtNDYyIDM2LjUsLTQ2MiAzNi41LC00NjIgMzAuNSwtNDYyIDI0LjUsLTQ1NiAyNC41LC00NTAgMjQuNSwtNDUwIDI0LjUsLTQzOCAyNC41LC00MzggMjQuNSwtNDMyIDMwLjUsLTQyNiAzNi41LC00MjYgMzYuNSwtNDI2IDE2Ny41LC00MjYgMTY3LjUsLTQyNiAxNzMuNSwtNDI2IDE3OS41LC00MzIgMTc5LjUsLTQzOCAxNzkuNSwtNDM4IDE3OS41LC00NTAgMTc5LjUsLTQ1MCAxNzkuNSwtNDU2IDE3My41LC00NjIgMTY3LjUsLTQ2MiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxMDIiIHk9Ii00NDAuMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPumFjee9ruWQiOWQjOS4jua4oOmBk+WFs+ezuzwvdGV4dD4KPC9nPgo8IS0tIOagoemqjOWFqOmDqOWPl+W9seWTjemTvui3ryAtLT4KPGcgaWQ9Im5vZGUyIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT7moKHpqozlhajpg6jlj5flvbHlk43pk77ot688L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNhYmM0ZWIiIGQ9Ik0xNjcuNSwtMzk3QzE2Ny41LC0zOTcgMzYuNSwtMzk3IDM2LjUsLTM5NyAzMC41LC0zOTcgMjQuNSwtMzkxIDI0LjUsLTM4NSAyNC41LC0zODUgMjQuNSwtMzczIDI0LjUsLTM3MyAyNC41LC0zNjcgMzAuNSwtMzYxIDM2LjUsLTM2MSAzNi41LC0zNjEgMTY3LjUsLTM2MSAxNjcuNSwtMzYxIDE3My41LC0zNjEgMTc5LjUsLTM2NyAxNzkuNSwtMzczIDE3OS41LC0zNzMgMTc5LjUsLTM4NSAxNzkuNSwtMzg1IDE3OS41LC0zOTEgMTczLjUsLTM5NyAxNjcuNSwtMzk3Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjEwMiIgeT0iLTM3NS4zIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzE4MzQ1YSI+5qCh6aqM5YWo6YOo5Y+X5b2x5ZON6ZO+6LevPC90ZXh0Pgo8L2c+CjwhLS0g6YWN572u5ZCI5ZCM5LiO5rig6YGT5YWz57O7JiM0NTsmZ3Q75qCh6aqM5YWo6YOo5Y+X5b2x5ZON6ZO+6LevIC0tPgo8ZyBpZD0iZWRnZTEiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPumFjee9ruWQiOWQjOS4jua4oOmBk+WFs+ezuyYjNDU7Jmd0O+agoemqjOWFqOmDqOWPl+W9seWTjemTvui3rzwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTEwMiwtNDI1Ljc4QzEwMiwtNDIwLjA5IDEwMiwtNDEzLjYxIDEwMiwtNDA3LjM0Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIxMDUuNSwtNDA3LjE5IDEwMiwtMzk3LjE5IDk4LjUsLTQwNy4xOSAxMDUuNSwtNDA3LjE5Ii8+CjwvZz4KPCEtLSDmi6bmiKrlubbov5Tlm57lvILluLggLS0+CjxnIGlkPSJub2RlMyIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+5oum5oiq5bm26L+U5Zue5byC5bi4PC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNMTE0LC0zMjBDMTE0LC0zMjAgMTIsLTMyMCAxMiwtMzIwIDYsLTMyMCAwLC0zMTQgMCwtMzA4IDAsLTMwOCAwLC0yOTYgMCwtMjk2IDAsLTI5MCA2LC0yODQgMTIsLTI4NCAxMiwtMjg0IDExNCwtMjg0IDExNCwtMjg0IDEyMCwtMjg0IDEyNiwtMjkwIDEyNiwtMjk2IDEyNiwtMjk2IDEyNiwtMzA4IDEyNiwtMzA4IDEyNiwtMzE0IDEyMCwtMzIwIDExNCwtMzIwIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjYzIiB5PSItMjk4LjMiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMTgzNDVhIj7mi6bmiKrlubbov5Tlm57lvILluLg8L3RleHQ+CjwvZz4KPCEtLSDmoKHpqozlhajpg6jlj5flvbHlk43pk77ot68mIzQ1OyZndDvmi6bmiKrlubbov5Tlm57lvILluLggLS0+CjxnIGlkPSJlZGdlMiIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+5qCh6aqM5YWo6YOo5Y+X5b2x5ZON6ZO+6LevJiM0NTsmZ3Q75oum5oiq5bm26L+U5Zue5byC5bi4PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNOTMuMTUsLTM2MC45OEM4OC4zLC0zNTEuNjUgODIuMTgsLTMzOS44OCA3Ni43MiwtMzI5LjM4Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSI3OS42NywtMzI3LjQ3IDcxLjk1LC0zMjAuMjEgNzMuNDYsLTMzMC43IDc5LjY3LC0zMjcuNDciLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTA5LjUiIHk9Ii0zMzcuNCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuMDAiIGZpbGw9IiM0MDVkODEiPuS7u+S4gOWksei0pTwvdGV4dD4KPC9nPgo8IS0tIOe7n+S4gOeUn+aViCAtLT4KPGcgaWQ9Im5vZGU0IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT7nu5/kuIDnlJ/mlYg8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNhYmM0ZWIiIGQ9Ik0yMjMsLTMyMEMyMjMsLTMyMCAxNjMsLTMyMCAxNjMsLTMyMCAxNTcsLTMyMCAxNTEsLTMxNCAxNTEsLTMwOCAxNTEsLTMwOCAxNTEsLTI5NiAxNTEsLTI5NiAxNTEsLTI5MCAxNTcsLTI4NCAxNjMsLTI4NCAxNjMsLTI4NCAyMjMsLTI4NCAyMjMsLTI4NCAyMjksLTI4NCAyMzUsLTI5MCAyMzUsLTI5NiAyMzUsLTI5NiAyMzUsLTMwOCAyMzUsLTMwOCAyMzUsLTMxNCAyMjksLTMyMCAyMjMsLTMyMCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxOTMiIHk9Ii0yOTguMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPue7n+S4gOeUn+aViDwvdGV4dD4KPC9nPgo8IS0tIOagoemqjOWFqOmDqOWPl+W9seWTjemTvui3ryYjNDU7Jmd0O+e7n+S4gOeUn+aViCAtLT4KPGcgaWQ9ImVkZ2UzIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7moKHpqozlhajpg6jlj5flvbHlk43pk77ot68mIzQ1OyZndDvnu5/kuIDnlJ/mlYg8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0xMjIuNjUsLTM2MC45OEMxMzQuOSwtMzUwLjg5IDE1MC42MSwtMzM3Ljk0IDE2NC4wNywtMzI2Ljg0Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIxNjYuNjMsLTMyOS4yNyAxNzIuMTIsLTMyMC4yMSAxNjIuMTcsLTMyMy44NyAxNjYuNjMsLTMyOS4yNyIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxNzcuNSIgeT0iLTMzNy40IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMi4wMCIgZmlsbD0iIzQwNWQ4MSI+5YWo6YOo6YCa6L+HPC90ZXh0Pgo8L2c+CjwhLS0g5YWF5YC85pe25pS26LS5IC0tPgo8ZyBpZD0ibm9kZTUiIGNsYXNzPSJub2RlIj4KPHRpdGxlPuWFheWAvOaXtuaUtui0uTwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2FiYzRlYiIgZD0iTTE1MiwtMjQzQzE1MiwtMjQzIDc4LC0yNDMgNzgsLTI0MyA3MiwtMjQzIDY2LC0yMzcgNjYsLTIzMSA2NiwtMjMxIDY2LC0yMTkgNjYsLTIxOSA2NiwtMjEzIDcyLC0yMDcgNzgsLTIwNyA3OCwtMjA3IDE1MiwtMjA3IDE1MiwtMjA3IDE1OCwtMjA3IDE2NCwtMjEzIDE2NCwtMjE5IDE2NCwtMjE5IDE2NCwtMjMxIDE2NCwtMjMxIDE2NCwtMjM3IDE1OCwtMjQzIDE1MiwtMjQzIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjExNSIgeT0iLTIyMS4zIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzE4MzQ1YSI+5YWF5YC85pe25pS26LS5PC90ZXh0Pgo8L2c+CjwhLS0g57uf5LiA55Sf5pWIJiM0NTsmZ3Q75YWF5YC85pe25pS26LS5IC0tPgo8ZyBpZD0iZWRnZTQiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPue7n+S4gOeUn+aViCYjNDU7Jmd0O+WFheWAvOaXtuaUtui0uTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTE3NS4zLC0yODMuOThDMTY0LjksLTI3My45OCAxNTEuNTksLTI2MS4xOCAxNDAuMTIsLTI1MC4xNiIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMTQyLjUzLC0yNDcuNjIgMTMyLjksLTI0My4yMSAxMzcuNjgsLTI1Mi42NiAxNDIuNTMsLTI0Ny42MiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxNzEuNSIgeT0iLTI2MC40IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMi4wMCIgZmlsbD0iIzQwNWQ4MSI+5YmN572uPC90ZXh0Pgo8L2c+CjwhLS0g6YCQ56yU57uT566X5pe25pS26LS5IC0tPgo8ZyBpZD0ibm9kZTYiIGNsYXNzPSJub2RlIj4KPHRpdGxlPumAkOeslOe7k+eul+aXtuaUtui0uTwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2FiYzRlYiIgZD0iTTMwMywtMjQzQzMwMywtMjQzIDIwMSwtMjQzIDIwMSwtMjQzIDE5NSwtMjQzIDE4OSwtMjM3IDE4OSwtMjMxIDE4OSwtMjMxIDE4OSwtMjE5IDE4OSwtMjE5IDE4OSwtMjEzIDE5NSwtMjA3IDIwMSwtMjA3IDIwMSwtMjA3IDMwMywtMjA3IDMwMywtMjA3IDMwOSwtMjA3IDMxNSwtMjEzIDMxNSwtMjE5IDMxNSwtMjE5IDMxNSwtMjMxIDMxNSwtMjMxIDMxNSwtMjM3IDMwOSwtMjQzIDMwMywtMjQzIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI1MiIgeT0iLTIyMS4zIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzE4MzQ1YSI+6YCQ56yU57uT566X5pe25pS26LS5PC90ZXh0Pgo8L2c+CjwhLS0g57uf5LiA55Sf5pWIJiM0NTsmZ3Q76YCQ56yU57uT566X5pe25pS26LS5IC0tPgo8ZyBpZD0iZWRnZTUiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPue7n+S4gOeUn+aViCYjNDU7Jmd0O+mAkOeslOe7k+eul+aXtuaUtui0uTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTIwNi4zOSwtMjgzLjk4QzIxNC4wMywtMjc0LjI3IDIyMy43NSwtMjYxLjkxIDIzMi4yNSwtMjUxLjEiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjIzNS4wMywtMjUzLjIzIDIzOC40NiwtMjQzLjIxIDIyOS41MywtMjQ4LjkxIDIzNS4wMywtMjUzLjIzIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjIzOC41IiB5PSItMjYwLjQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyLjAwIiBmaWxsPSIjNDA1ZDgxIj7lkI7nva48L3RleHQ+CjwvZz4KPCEtLSDkv53lrZjlv6vnhaflubbpgJDnuqfmoLjnrpcgLS0+CjxnIGlkPSJub2RlNyIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+5L+d5a2Y5b+r54Wn5bm26YCQ57qn5qC4566XPC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNMjQ4LjUsLTE3OEMyNDguNSwtMTc4IDExNy41LC0xNzggMTE3LjUsLTE3OCAxMTEuNSwtMTc4IDEwNS41LC0xNzIgMTA1LjUsLTE2NiAxMDUuNSwtMTY2IDEwNS41LC0xNTQgMTA1LjUsLTE1NCAxMDUuNSwtMTQ4IDExMS41LC0xNDIgMTE3LjUsLTE0MiAxMTcuNSwtMTQyIDI0OC41LC0xNDIgMjQ4LjUsLTE0MiAyNTQuNSwtMTQyIDI2MC41LC0xNDggMjYwLjUsLTE1NCAyNjAuNSwtMTU0IDI2MC41LC0xNjYgMjYwLjUsLTE2NiAyNjAuNSwtMTcyIDI1NC41LC0xNzggMjQ4LjUsLTE3OCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxODMiIHk9Ii0xNTYuMyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMxODM0NWEiPuS/neWtmOW/q+eFp+W5tumAkOe6p+aguOeulzwvdGV4dD4KPC9nPgo8IS0tIOWFheWAvOaXtuaUtui0uSYjNDU7Jmd0O+S/neWtmOW/q+eFp+W5tumAkOe6p+aguOeulyAtLT4KPGcgaWQ9ImVkZ2U2IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7lhYXlgLzml7bmlLbotLkmIzQ1OyZndDvkv53lrZjlv6vnhaflubbpgJDnuqfmoLjnrpc8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0xMzMuNTgsLTIwNi43OEMxNDAuNzgsLTIwMC4xMiAxNDkuMTQsLTE5Mi4zNyAxNTYuOTIsLTE4NS4xNiIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMTU5LjQ4LC0xODcuNTYgMTY0LjQ0LC0xNzguMTkgMTU0LjczLC0xODIuNDIgMTU5LjQ4LC0xODcuNTYiLz4KPC9nPgo8IS0tIOmAkOeslOe7k+eul+aXtuaUtui0uSYjNDU7Jmd0O+S/neWtmOW/q+eFp+W5tumAkOe6p+aguOeulyAtLT4KPGcgaWQ9ImVkZ2U3IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7pgJDnrJTnu5Pnrpfml7bmlLbotLkmIzQ1OyZndDvkv53lrZjlv6vnhaflubbpgJDnuqfmoLjnrpc8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0yMzMuMTUsLTIwNi43OEMyMjUuODQsLTIwMC4xMiAyMTcuMzYsLTE5Mi4zNyAyMDkuNDYsLTE4NS4xNiIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMjExLjU4LC0xODIuMzUgMjAxLjgzLC0xNzguMTkgMjA2Ljg2LC0xODcuNTIgMjExLjU4LC0xODIuMzUiLz4KPC9nPgo8IS0tIOaguOWvueWIhumFjeaAu+minSAtLT4KPGcgaWQ9Im5vZGU4IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT7moLjlr7nliIbphY3mgLvpop08L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNhYmM0ZWIiIGQ9Ik0yMjcsLTExM0MyMjcsLTExMyAxMzksLTExMyAxMzksLTExMyAxMzMsLTExMyAxMjcsLTEwNyAxMjcsLTEwMSAxMjcsLTEwMSAxMjcsLTg5IDEyNywtODkgMTI3LC04MyAxMzMsLTc3IDEzOSwtNzcgMTM5LC03NyAyMjcsLTc3IDIyNywtNzcgMjMzLC03NyAyMzksLTgzIDIzOSwtODkgMjM5LC04OSAyMzksLTEwMSAyMzksLTEwMSAyMzksLTEwNyAyMzMsLTExMyAyMjcsLTExMyIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxODMiIHk9Ii05MS4zIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzE4MzQ1YSI+5qC45a+55YiG6YWN5oC76aKdPC90ZXh0Pgo8L2c+CjwhLS0g5L+d5a2Y5b+r54Wn5bm26YCQ57qn5qC4566XJiM0NTsmZ3Q75qC45a+55YiG6YWN5oC76aKdIC0tPgo8ZyBpZD0iZWRnZTgiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPuS/neWtmOW/q+eFp+W5tumAkOe6p+aguOeulyYjNDU7Jmd0O+aguOWvueWIhumFjeaAu+minTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTE4MywtMTQxLjc4QzE4MywtMTM2LjA5IDE4MywtMTI5LjYxIDE4MywtMTIzLjM0Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIxODYuNSwtMTIzLjE5IDE4MywtMTEzLjE5IDE3OS41LC0xMjMuMTkgMTg2LjUsLTEyMy4xOSIvPgo8L2c+CjwhLS0g5pqC5YGc5bm26K6w5b2V5byC5bi4IC0tPgo8ZyBpZD0ibm9kZTkiIGNsYXNzPSJub2RlIj4KPHRpdGxlPuaaguWBnOW5tuiusOW9leW8guW4uDwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2FiYzRlYiIgZD0iTTE1MSwtMzZDMTUxLC0zNiA0OSwtMzYgNDksLTM2IDQzLC0zNiAzNywtMzAgMzcsLTI0IDM3LC0yNCAzNywtMTIgMzcsLTEyIDM3LC02IDQzLDAgNDksMCA0OSwwIDE1MSwwIDE1MSwwIDE1NywwIDE2MywtNiAxNjMsLTEyIDE2MywtMTIgMTYzLC0yNCAxNjMsLTI0IDE2MywtMzAgMTU3LC0zNiAxNTEsLTM2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjEwMCIgeT0iLTE0LjMiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMTgzNDVhIj7mmoLlgZzlubborrDlvZXlvILluLg8L3RleHQ+CjwvZz4KPCEtLSDmoLjlr7nliIbphY3mgLvpop0mIzQ1OyZndDvmmoLlgZzlubborrDlvZXlvILluLggLS0+CjxnIGlkPSJlZGdlOSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+5qC45a+55YiG6YWN5oC76aKdJiM0NTsmZ3Q75pqC5YGc5bm26K6w5b2V5byC5bi4PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMTY0LjE3LC03Ni45OEMxNTMuMSwtNjYuOTggMTM4Ljk0LC01NC4xOCAxMjYuNzMsLTQzLjE2Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIxMjguODEsLTQwLjMyIDExOS4wNSwtMzYuMjEgMTI0LjEyLC00NS41MSAxMjguODEsLTQwLjMyIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjE1OS41IiB5PSItNTMuNCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuMDAiIGZpbGw9IiM0MDVkODEiPuW8guW4uDwvdGV4dD4KPC9nPgo8IS0tIOeUn+aIkOaYjue7huW5tuaMieaciOWvuei0piAtLT4KPGcgaWQ9Im5vZGUxMCIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+55Sf5oiQ5piO57uG5bm25oyJ5pyI5a+56LSmPC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYWJjNGViIiBkPSJNMzMxLjUsLTM2QzMzMS41LC0zNiAyMDAuNSwtMzYgMjAwLjUsLTM2IDE5NC41LC0zNiAxODguNSwtMzAgMTg4LjUsLTI0IDE4OC41LC0yNCAxODguNSwtMTIgMTg4LjUsLTEyIDE4OC41LC02IDE5NC41LDAgMjAwLjUsMCAyMDAuNSwwIDMzMS41LDAgMzMxLjUsMCAzMzcuNSwwIDM0My41LC02IDM0My41LC0xMiAzNDMuNSwtMTIgMzQzLjUsLTI0IDM0My41LC0yNCAzNDMuNSwtMzAgMzM3LjUsLTM2IDMzMS41LC0zNiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIyNjYiIHk9Ii0xNC4zIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzE4MzQ1YSI+55Sf5oiQ5piO57uG5bm25oyJ5pyI5a+56LSmPC90ZXh0Pgo8L2c+CjwhLS0g5qC45a+55YiG6YWN5oC76aKdJiM0NTsmZ3Q755Sf5oiQ5piO57uG5bm25oyJ5pyI5a+56LSmIC0tPgo8ZyBpZD0iZWRnZTEwIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT7moLjlr7nliIbphY3mgLvpop0mIzQ1OyZndDvnlJ/miJDmmI7nu4blubbmjInmnIjlr7notKY8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0yMDEuODMsLTc2Ljk4QzIxMi45LC02Ni45OCAyMjcuMDYsLTU0LjE4IDIzOS4yNywtNDMuMTYiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjI0MS44OCwtNDUuNTEgMjQ2Ljk1LC0zNi4yMSAyMzcuMTksLTQwLjMyIDI0MS44OCwtNDUuNTEiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMjQxLjUiIHk9Ii01My40IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMi4wMCIgZmlsbD0iIzQwNWQ4MSI+5LiA6Ie0PC90ZXh0Pgo8L2c+CjwvZz4KPC9zdmc+Cg=="></figure><h4>历史分润如何追溯？</h4><p>每笔交易保存税地、合同、收费模式、计费金额、交易时间、渠道归属、各级费率及分润结果。费率调整后，历史明细仍按交易时的快照核对。</p>
-</section><section id="risk" data-portfolio-toc-target><h2>03 交易风控模型</h2><h3 id="risk-problem" class=sub data-portfolio-toc-target>3.1 业务问题</h3><p>灵活用工平台在企业准入、自然人认证、任务执行及资金结算过程中，需要识别企业资质、人员身份、业务真实性及累计结算风险。</p><p>不同税地的业务要求存在差异，同一笔交易可能同时受到税地规则和平台整体规则的约束。</p><div class=sheet><table><thead><tr><th>业务问题</th><th>设计方案</th></tr></thead><tbody><tr><td data-label="业务问题">如何判断企业是否符合入驻要求？</td><td data-label="设计方案">企业准入风控</td></tr><tr><td data-label="业务问题">如何判断自然人是否符合结算要求？</td><td data-label="设计方案">自然人资质校验</td></tr><tr><td data-label="业务问题">如何控制单个税地的结算风险？</td><td data-label="设计方案">单人单税地累计限额</td></tr><tr><td data-label="业务问题">如何识别跨税地累计结算风险？</td><td data-label="设计方案">平台累计风险预警</td></tr><tr><td data-label="业务问题">如何判断业务真实性？</td><td data-label="设计方案">四流一致性审核</td></tr><tr><td data-label="业务问题">如何适配不同税地的业务规则？</td><td data-label="设计方案">风控规则配置模型</td></tr></tbody></table></div><h3 id="risk-approach" class=sub data-portfolio-toc-target>3.2 我的设计思路</h3><p>按照业务发生阶段划分风险场景，将每一项风控要求拆解为判断对象、统计范围、判断条件、风险阈值及处置动作。</p><p>对于能够明确量化的规则，由系统自动判断。对于涉及业务真实性、材料合理性等复杂场景，由审核人员介入处理。</p><h4>风控模型架构</h4><div class=sheet><table><thead><tr><th>层级</th><th>主要内容</th></tr></thead><tbody><tr><td data-label="层级">数据层</td><td data-label="主要内容">企业信息、自然人信息、合同、任务、发票、资金流水</td></tr><tr><td data-label="层级">指标层</td><td data-label="主要内容">企业成立时间、社保缴纳人数、年龄、认证状态、累计结算金额</td></tr><tr><td data-label="层级">规则层</td><td data-label="主要内容">准入规则、身份规则、年龄规则、限额规则、业务一致性规则</td></tr><tr><td data-label="层级">决策层</td><td data-label="主要内容">根据适用税地、统计范围及判断条件识别风险</td></tr><tr><td data-label="层级">处置层</td><td data-label="主要内容">正常放行、风险预警、交易拦截、人工审核</td></tr></tbody></table></div><figure><img style="width:614.6800000000001px;--mobile:416.24px" alt="业务数据|风险指标|匹配风控规则|风险判断|正常放行|风险预警|交易拦截|人工审核|风险记录与复盘" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFRpdGxlOiBHIFBhZ2VzOiAxIC0tPgo8c3ZnIHdpZHRoPSI0ODRwdCIgaGVpZ2h0PSIzNzBwdCIKIHZpZXdCb3g9IjAuMDAgMC4wMCA0ODQuNDUgMzcwLjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9ImdyYXBoMCIgY2xhc3M9ImdyYXBoIiB0cmFuc2Zvcm09InNjYWxlKDEgMSkgcm90YXRlKDApIHRyYW5zbGF0ZSg3LjIgMzYzLjIpIj4KPHRpdGxlPkc8L3RpdGxlPgo8IS0tIG4wIC0tPgo8ZyBpZD0ibm9kZTEiIGNsYXNzPSJub2RlIj4KPHRpdGxlPm4wPC90aXRsZT4KPHBhdGggZmlsbD0iIzIzNTdhZCIgc3Ryb2tlPSIjYjhjZGVmIiBkPSJNNDIwLC0zNTZDNDIwLC0zNTYgMzQ4LC0zNTYgMzQ4LC0zNTYgMzQyLC0zNTYgMzM2LC0zNTAgMzM2LC0zNDQgMzM2LC0zNDQgMzM2LC0zMzIgMzM2LC0zMzIgMzM2LC0zMjYgMzQyLC0zMjAgMzQ4LC0zMjAgMzQ4LC0zMjAgNDIwLC0zMjAgNDIwLC0zMjAgNDI2LC0zMjAgNDMyLC0zMjYgNDMyLC0zMzIgNDMyLC0zMzIgNDMyLC0zNDQgNDMyLC0zNDQgNDMyLC0zNTAgNDI2LC0zNTYgNDIwLC0zNTYiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMzg0IiB5PSItMzM0LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSJ3aGl0ZSI+5Lia5Yqh5pWw5o2uPC90ZXh0Pgo8L2c+CjwhLS0gbjEgLS0+CjxnIGlkPSJub2RlMiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjE8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik00MjAsLTI5MkM0MjAsLTI5MiAzNDgsLTI5MiAzNDgsLTI5MiAzNDIsLTI5MiAzMzYsLTI4NiAzMzYsLTI4MCAzMzYsLTI4MCAzMzYsLTI2OCAzMzYsLTI2OCAzMzYsLTI2MiAzNDIsLTI1NiAzNDgsLTI1NiAzNDgsLTI1NiA0MjAsLTI1NiA0MjAsLTI1NiA0MjYsLTI1NiA0MzIsLTI2MiA0MzIsLTI2OCA0MzIsLTI2OCA0MzIsLTI4MCA0MzIsLTI4MCA0MzIsLTI4NiA0MjYsLTI5MiA0MjAsLTI5MiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzODQiIHk9Ii0yNzAuMiIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MiIGZvbnQtc2l6ZT0iMTYuMDAiIGZpbGw9IiMxODM0NWEiPumjjumZqeaMh+aghzwvdGV4dD4KPC9nPgo8IS0tIG4wJiM0NTsmZ3Q7bjEgLS0+CjxnIGlkPSJlZGdlMSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+bjAmIzQ1OyZndDtuMTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTM4NCwtMzE5LjczQzM4NCwtMzEzLjQxIDM4NCwtMzA2LjE1IDM4NCwtMjk5LjMzIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIzODYuNDUsLTI5OS4xOCAzODQsLTI5Mi4xOCAzODEuNTUsLTI5OS4xOCAzODYuNDUsLTI5OS4xOCIvPgo8L2c+CjwhLS0gbjIgLS0+CjxnIGlkPSJub2RlMyIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjI8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik00MzUuNSwtMjI4QzQzNS41LC0yMjggMzMyLjUsLTIyOCAzMzIuNSwtMjI4IDMyNi41LC0yMjggMzIwLjUsLTIyMiAzMjAuNSwtMjE2IDMyMC41LC0yMTYgMzIwLjUsLTIwNCAzMjAuNSwtMjA0IDMyMC41LC0xOTggMzI2LjUsLTE5MiAzMzIuNSwtMTkyIDMzMi41LC0xOTIgNDM1LjUsLTE5MiA0MzUuNSwtMTkyIDQ0MS41LC0xOTIgNDQ3LjUsLTE5OCA0NDcuNSwtMjA0IDQ0Ny41LC0yMDQgNDQ3LjUsLTIxNiA0NDcuNSwtMjE2IDQ0Ny41LC0yMjIgNDQxLjUsLTIyOCA0MzUuNSwtMjI4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjM4NCIgeT0iLTIwNi4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+5Yy56YWN6aOO5o6n6KeE5YiZPC90ZXh0Pgo8L2c+CjwhLS0gbjEmIzQ1OyZndDtuMiAtLT4KPGcgaWQ9ImVkZ2UyIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uMSYjNDU7Jmd0O24yPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMzg0LC0yNTUuNzNDMzg0LC0yNDkuNDEgMzg0LC0yNDIuMTUgMzg0LC0yMzUuMzMiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjM4Ni40NSwtMjM1LjE4IDM4NCwtMjI4LjE4IDM4MS41NSwtMjM1LjE4IDM4Ni40NSwtMjM1LjE4Ii8+CjwvZz4KPCEtLSBuMyAtLT4KPGcgaWQ9Im5vZGU0IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uMzwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTMyMCwtMTY0QzMyMCwtMTY0IDI0OCwtMTY0IDI0OCwtMTY0IDI0MiwtMTY0IDIzNiwtMTU4IDIzNiwtMTUyIDIzNiwtMTUyIDIzNiwtMTQwIDIzNiwtMTQwIDIzNiwtMTM0IDI0MiwtMTI4IDI0OCwtMTI4IDI0OCwtMTI4IDMyMCwtMTI4IDMyMCwtMTI4IDMyNiwtMTI4IDMzMiwtMTM0IDMzMiwtMTQwIDMzMiwtMTQwIDMzMiwtMTUyIDMzMiwtMTUyIDMzMiwtMTU4IDMyNiwtMTY0IDMyMCwtMTY0Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI4NCIgeT0iLTE0Mi4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+6aOO6Zmp5Yik5patPC90ZXh0Pgo8L2c+CjwhLS0gbjImIzQ1OyZndDtuMyAtLT4KPGcgaWQ9ImVkZ2UzIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uMiYjNDU7Jmd0O24zPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMzU2LjQxLC0xOTEuODlDMzQ0LjM5LC0xODQuNDQgMzMwLjE4LC0xNzUuNjMgMzE3LjU2LC0xNjcuOCIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMzE4Ljc0LC0xNjUuNjYgMzExLjUsLTE2NC4wNSAzMTYuMTYsLTE2OS44MiAzMTguNzQsLTE2NS42NiIvPgo8L2c+CjwhLS0gbjQgLS0+CjxnIGlkPSJub2RlNSIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjQ8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik04NCwtMTAwQzg0LC0xMDAgMTIsLTEwMCAxMiwtMTAwIDYsLTEwMCAwLC05NCAwLC04OCAwLC04OCAwLC03NiAwLC03NiAwLC03MCA2LC02NCAxMiwtNjQgMTIsLTY0IDg0LC02NCA4NCwtNjQgOTAsLTY0IDk2LC03MCA5NiwtNzYgOTYsLTc2IDk2LC04OCA5NiwtODggOTYsLTk0IDkwLC0xMDAgODQsLTEwMCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0OCIgeT0iLTc4LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7mraPluLjmlL7ooYw8L3RleHQ+CjwvZz4KPCEtLSBuMyYjNDU7Jmd0O240IC0tPgo8ZyBpZD0iZWRnZTQiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm4zJiM0NTsmZ3Q7bjQ8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0yMzUuODEsLTEzMy4xOUMyMDAuMTYsLTEyNC4zNCAxNTAuNDUsLTExMS43OCAxMDcsLTEwMCAxMDUuNjksLTk5LjY0IDEwNC4zNiwtOTkuMjggMTAzLjAyLC05OC45MSIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMTAzLjY2LC05Ni41NSA5Ni4yNiwtOTcuMDQgMTAyLjM1LC0xMDEuMjcgMTAzLjY2LC05Ni41NSIvPgo8L2c+CjwhLS0gbjUgLS0+CjxnIGlkPSJub2RlNiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjU8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik0yMDIsLTEwMEMyMDIsLTEwMCAxMzAsLTEwMCAxMzAsLTEwMCAxMjQsLTEwMCAxMTgsLTk0IDExOCwtODggMTE4LC04OCAxMTgsLTc2IDExOCwtNzYgMTE4LC03MCAxMjQsLTY0IDEzMCwtNjQgMTMwLC02NCAyMDIsLTY0IDIwMiwtNjQgMjA4LC02NCAyMTQsLTcwIDIxNCwtNzYgMjE0LC03NiAyMTQsLTg4IDIxNCwtODggMjE0LC05NCAyMDgsLTEwMCAyMDIsLTEwMCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxNjYiIHk9Ii03OC4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+6aOO6Zmp6aKE6K2mPC90ZXh0Pgo8L2c+CjwhLS0gbjMmIzQ1OyZndDtuNSAtLT4KPGcgaWQ9ImVkZ2U1IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uMyYjNDU7Jmd0O241PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMjUxLjQ0LC0xMjcuODlDMjM3LC0xMjAuMyAyMTkuODksLTExMS4zMSAyMDQuNzksLTEwMy4zOCIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMjA1Ljc5LC0xMDEuMTQgMTk4LjQ1LC0xMDAuMDUgMjAzLjUxLC0xMDUuNDcgMjA1Ljc5LC0xMDEuMTQiLz4KPC9nPgo8IS0tIG42IC0tPgo8ZyBpZD0ibm9kZTciIGNsYXNzPSJub2RlIj4KPHRpdGxlPm42PC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYjhjZGVmIiBkPSJNMzIwLC0xMDBDMzIwLC0xMDAgMjQ4LC0xMDAgMjQ4LC0xMDAgMjQyLC0xMDAgMjM2LC05NCAyMzYsLTg4IDIzNiwtODggMjM2LC03NiAyMzYsLTc2IDIzNiwtNzAgMjQyLC02NCAyNDgsLTY0IDI0OCwtNjQgMzIwLC02NCAzMjAsLTY0IDMyNiwtNjQgMzMyLC03MCAzMzIsLTc2IDMzMiwtNzYgMzMyLC04OCAzMzIsLTg4IDMzMiwtOTQgMzI2LC0xMDAgMzIwLC0xMDAiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMjg0IiB5PSItNzguMiIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MiIGZvbnQtc2l6ZT0iMTYuMDAiIGZpbGw9IiMxODM0NWEiPuS6pOaYk+aLpuaIqjwvdGV4dD4KPC9nPgo8IS0tIG4zJiM0NTsmZ3Q7bjYgLS0+CjxnIGlkPSJlZGdlNiIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+bjMmIzQ1OyZndDtuNjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTI4NCwtMTI3LjczQzI4NCwtMTIxLjQxIDI4NCwtMTE0LjE1IDI4NCwtMTA3LjMzIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIyODYuNDUsLTEwNy4xOCAyODQsLTEwMC4xOCAyODEuNTUsLTEwNy4xOCAyODYuNDUsLTEwNy4xOCIvPgo8L2c+CjwhLS0gbjcgLS0+CjxnIGlkPSJub2RlOCIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjc8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik00MzgsLTEwMEM0MzgsLTEwMCAzNjYsLTEwMCAzNjYsLTEwMCAzNjAsLTEwMCAzNTQsLTk0IDM1NCwtODggMzU0LC04OCAzNTQsLTc2IDM1NCwtNzYgMzU0LC03MCAzNjAsLTY0IDM2NiwtNjQgMzY2LC02NCA0MzgsLTY0IDQzOCwtNjQgNDQ0LC02NCA0NTAsLTcwIDQ1MCwtNzYgNDUwLC03NiA0NTAsLTg4IDQ1MCwtODggNDUwLC05NCA0NDQsLTEwMCA0MzgsLTEwMCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0MDIiIHk9Ii03OC4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+5Lq65bel5a6h5qC4PC90ZXh0Pgo8L2c+CjwhLS0gbjMmIzQ1OyZndDtuNyAtLT4KPGcgaWQ9ImVkZ2U3IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uMyYjNDU7Jmd0O243PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMzE2LjU2LC0xMjcuODlDMzMxLC0xMjAuMyAzNDguMTEsLTExMS4zMSAzNjMuMjEsLTEwMy4zOCIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMzY0LjQ5LC0xMDUuNDcgMzY5LjU1LC0xMDAuMDUgMzYyLjIxLC0xMDEuMTQgMzY0LjQ5LC0xMDUuNDciLz4KPC9nPgo8IS0tIG44IC0tPgo8ZyBpZD0ibm9kZTkiIGNsYXNzPSJub2RlIj4KPHRpdGxlPm44PC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYjhjZGVmIiBkPSJNNDAyLjUsLTM2QzQwMi41LC0zNiAyODMuNSwtMzYgMjgzLjUsLTM2IDI3Ny41LC0zNiAyNzEuNSwtMzAgMjcxLjUsLTI0IDI3MS41LC0yNCAyNzEuNSwtMTIgMjcxLjUsLTEyIDI3MS41LC02IDI3Ny41LDAgMjgzLjUsMCAyODMuNSwwIDQwMi41LDAgNDAyLjUsMCA0MDguNSwwIDQxNC41LC02IDQxNC41LC0xMiA0MTQuNSwtMTIgNDE0LjUsLTI0IDQxNC41LC0yNCA0MTQuNSwtMzAgNDA4LjUsLTM2IDQwMi41LC0zNiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzNDMiIHk9Ii0xNC4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+6aOO6Zmp6K6w5b2V5LiO5aSN55uYPC90ZXh0Pgo8L2c+CjwhLS0gbjUmIzQ1OyZndDtuOCAtLT4KPGcgaWQ9ImVkZ2U4IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uNSYjNDU7Jmd0O244PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMjE0LjM3LC02NC4wNkMyMzcsLTU2LjEzIDI2NC4wOSwtNDYuNjQgMjg3LjU1LC0zOC40MiIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMjg4LjU5LC00MC42NiAyOTQuMzksLTM2LjAzIDI4Ni45NywtMzYuMDMgMjg4LjU5LC00MC42NiIvPgo8L2c+CjwhLS0gbjYmIzQ1OyZndDtuOCAtLT4KPGcgaWQ9ImVkZ2U5IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uNiYjNDU7Jmd0O244PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMzAwLjQzLC02My43M0MzMDYuOTYsLTU2Ljg4IDMxNC41NCwtNDguOSAzMjEuNDksLTQxLjYiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjMyMy42LC00Mi45NCAzMjYuNjUsLTM2LjE4IDMyMC4wNSwtMzkuNTYgMzIzLjYsLTQyLjk0Ii8+CjwvZz4KPCEtLSBuNyYjNDU7Jmd0O244IC0tPgo8ZyBpZD0iZWRnZTEwIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uNyYjNDU7Jmd0O244PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMzg1LjU3LC02My43M0MzNzkuMDQsLTU2Ljg4IDM3MS40NiwtNDguOSAzNjQuNTEsLTQxLjYiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjM2NS45NSwtMzkuNTYgMzU5LjM1LC0zNi4xOCAzNjIuNCwtNDIuOTQgMzY1Ljk1LC0zOS41NiIvPgo8L2c+CjwhLS0gbjgmIzQ1OyZndDtuMiAtLT4KPGcgaWQ9ImVkZ2UxMSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+bjgmIzQ1OyZndDtuMjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTQxNC42MSwtMzEuMThDNDMyLjY5LC0zNy44MyA0NTAuMDUsLTQ4LjExIDQ2MSwtNjQgNDg5LjM1LC0xMDUuMTYgNDQyLjc0LC0xNTcuOTcgNDEwLjU1LC0xODcuMTUiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjQwOC43MywtMTg1LjQ5IDQwNS4xMywtMTkxLjk3IDQxMS45OSwtMTg5LjE1IDQwOC43MywtMTg1LjQ5Ii8+CjwvZz4KPC9nPgo8L3N2Zz4K"></figure><h3 id="risk-scenes" class=sub data-portfolio-toc-target>3.3 风险场景与规则设计</h3><div class=sheet><table><thead><tr><th>风险场景</th><th>风险指标</th><th>判断逻辑</th><th>处置方式</th></tr></thead><tbody><tr><td data-label="风险场景">企业准入</td><td data-label="风险指标">企业成立时间</td><td data-label="判断逻辑">是否满足准入要求</td><td data-label="处置方式">人工审核</td></tr><tr><td data-label="风险场景">企业准入</td><td data-label="风险指标">社保缴纳人数</td><td data-label="判断逻辑">是否存在异常</td><td data-label="处置方式">人工审核</td></tr><tr><td data-label="风险场景">人员资质</td><td data-label="风险指标">实名认证状态</td><td data-label="判断逻辑">是否完成实名认证</td><td data-label="处置方式">未认证禁止下发</td></tr><tr><td data-label="风险场景">人员资质</td><td data-label="风险指标">自然人年龄</td><td data-label="判断逻辑">是否超过当前税地年龄限制</td><td data-label="处置方式">超限禁止下发</td></tr><tr><td data-label="风险场景">交易限额</td><td data-label="风险指标">单人单税地月累计金额</td><td data-label="判断逻辑">是否超过税地结算限额</td><td data-label="处置方式">超限禁止下发</td></tr><tr><td data-label="风险场景">跨税地交易</td><td data-label="风险指标">单人平台月累计金额</td><td data-label="判断逻辑">是否超过平台预警阈值</td><td data-label="处置方式">风险预警</td></tr><tr><td data-label="风险场景">业务真实性</td><td data-label="风险指标">四流一致性</td><td data-label="判断逻辑">合同、任务、发票、资金是否匹配</td><td data-label="处置方式">异常转人工审核</td></tr></tbody></table></div><h4>风险处置方式</h4><div class=sheet><table><thead><tr><th>处置方式</th><th>适用场景</th></tr></thead><tbody><tr><td data-label="处置方式">正常放行</td><td data-label="适用场景">当前业务符合适用规则</td></tr><tr><td data-label="处置方式">风险预警</td><td data-label="适用场景">存在潜在风险，需要关注或进一步核查</td></tr><tr><td data-label="处置方式">交易拦截</td><td data-label="适用场景">明确违反限制性规则，禁止资金下发</td></tr><tr><td data-label="处置方式">人工审核</td><td data-label="适用场景">系统无法独立判断业务真实性或合理性</td></tr></tbody></table></div><h3 id="risk-configuration" class=sub data-portfolio-toc-target>3.4 风控规则配置模型</h3><p>由于不同税地的业务要求存在差异，需要将具体风控要求抽象为可配置规则。</p><h4>规则配置要素</h4><div class=sheet><table><thead><tr><th>配置项</th><th>示例</th></tr></thead><tbody><tr><td data-label="配置项">规则名称</td><td data-label="示例">自然人单税地月累计结算限额</td></tr><tr><td data-label="配置项">风险类型</td><td data-label="示例">交易金额风险</td></tr><tr><td data-label="配置项">适用范围</td><td data-label="示例">税地 A</td></tr><tr><td data-label="配置项">触发节点</td><td data-label="示例">资金下发前</td></tr><tr><td data-label="配置项">判断对象</td><td data-label="示例">自然人</td></tr><tr><td data-label="配置项">统计维度</td><td data-label="示例">自然人＋税地</td></tr><tr><td data-label="配置项">统计周期</td><td data-label="示例">自然月</td></tr><tr><td data-label="配置项">风险指标</td><td data-label="示例">本月累计结算金额＋本次申请金额</td></tr><tr><td data-label="配置项">判断条件</td><td data-label="示例">大于</td></tr><tr><td data-label="配置项">风险阈值</td><td data-label="示例">88,000 元</td></tr><tr><td data-label="配置项">处置动作</td><td data-label="示例">禁止下发</td></tr><tr><td data-label="配置项">规则状态</td><td data-label="示例">启用</td></tr></tbody></table></div><h4>不同税地规则配置示例</h4><div class=sheet><table><thead><tr><th>风控规则</th><th>税地 A</th><th>税地 B</th></tr></thead><tbody><tr><td data-label="风控规则">实名认证</td><td data-label="税地 A">必须认证</td><td data-label="税地 B">必须认证</td></tr><tr><td data-label="风控规则">年龄上限</td><td data-label="税地 A">65 岁</td><td data-label="税地 B">60 岁</td></tr><tr><td data-label="风控规则">单人单月结算限额</td><td data-label="税地 A">¥88,000</td><td data-label="税地 B">¥80,000</td></tr><tr><td data-label="风控规则">超限处置</td><td data-label="税地 A">禁止下发</td><td data-label="税地 B">禁止下发</td></tr></tbody></table></div><p>通过统一规则结构，不同税地可以独立配置适用条件及风险阈值。</p><em>上述差异化参数为业务演示示例。</em><h3 id="cross-region-risk" class=sub data-portfolio-toc-target>3.5 典型案例一：跨税地累计结算风控</h3><h4>业务场景</h4><p>某自然人在同一个自然月内，通过平台在两个不同税地获得任务报酬。</p><p>假设两个税地的单人月结算限额均为88,000元，平台跨税地累计预警阈值也为88,000元。</p><p>该自然人本月已在税地 A 结算50,000元，在税地 B 结算30,000元，现在申请通过税地 B 再结算20,000元。</p><div class=sheet><table><thead><tr><th>统计范围</th><th>已结算金额</th><th>本次申请</th><th>预计累计金额</th></tr></thead><tbody><tr><td data-label="统计范围">税地 A</td><td data-label="已结算金额">¥50,000</td><td data-label="本次申请">¥0</td><td data-label="预计累计金额">¥50,000</td></tr><tr><td data-label="统计范围">税地 B</td><td data-label="已结算金额">¥30,000</td><td data-label="本次申请">¥20,000</td><td data-label="预计累计金额">¥50,000</td></tr><tr><td data-label="统计范围">平台合计</td><td data-label="已结算金额">¥80,000</td><td data-label="本次申请">¥20,000</td><td data-label="预计累计金额">¥100,000</td></tr></tbody></table></div><h4>风控判断逻辑</h4><div class=pair><article><h3>规则一：单人单税地月累计结算限额</h3><p class=formula>当前税地本月已结算金额 + 本次申请金额</p><p>30,000 + 20,000 = 50,000 元</p><p>未超过88,000元，当前税地限额校验通过。</p></article><article><h3>规则二：单人平台月累计风险预警</h3><p class=formula>平台内所有税地本月已结算金额 + 本次申请金额</p><p>50,000 + 30,000 + 20,000 = 100,000 元</p><p>超过88,000元，触发平台累计风险预警。</p></article></div><h4>系统判断结果</h4><div class=sheet><table><thead><tr><th>风控规则</th><th>判断结果</th><th>处置动作</th></tr></thead><tbody><tr><td data-label="风控规则">税地 B 月累计限额</td><td data-label="判断结果">50,000 ≤ 88,000</td><td data-label="处置动作">通过校验</td></tr><tr><td data-label="风控规则">平台月累计预警</td><td data-label="判断结果">100,000 ＞ 88,000</td><td data-label="处置动作">触发预警</td></tr></tbody></table></div><h4>设计价值</h4><p>同一笔交易需要在不同统计范围下分别判断。</p><ul><li><b>税地维度</b>，控制单一税地的结算风险。</li><li><b>平台维度</b>，识别自然人在平台内跨税地累计结算风险。</li><li><b>处置维度</b>，区分强制拦截与风险预警。</li></ul><p>平台累计统计仅覆盖本平台掌握的交易数据。</p><h4>交互演示：交易风控模拟器</h4><div class=sheet><table><thead><tr><th>可调参数</th><th>默认值</th></tr></thead><tbody><tr><td data-label="可调参数">是否实名认证</td><td data-label="默认值">已认证</td></tr><tr><td data-label="可调参数">自然人年龄</td><td data-label="默认值">35 岁</td></tr><tr><td data-label="可调参数">当前税地年龄上限</td><td data-label="默认值">65 岁</td></tr><tr><td data-label="可调参数">税地 A 本月已结算金额</td><td data-label="默认值">¥50,000</td></tr><tr><td data-label="可调参数">税地 B 本月已结算金额</td><td data-label="默认值">¥30,000</td></tr><tr><td data-label="可调参数">税地 B 本次申请金额</td><td data-label="默认值">¥20,000</td></tr><tr><td data-label="可调参数">单税地月累计结算限额</td><td data-label="默认值">¥88,000</td></tr><tr><td data-label="可调参数">平台累计预警阈值</td><td data-label="默认值">¥88,000</td></tr></tbody></table></div><p>模拟器实时展示规则执行结果。</p><div class=sheet><table><thead><tr><th>风控规则</th><th>当前结果</th></tr></thead><tbody><tr><td data-label="风控规则">实名认证校验</td><td data-label="当前结果">通过</td></tr><tr><td data-label="风控规则">年龄限制校验</td><td data-label="当前结果">通过</td></tr><tr><td data-label="风控规则">单税地累计限额校验</td><td data-label="当前结果">通过</td></tr><tr><td data-label="风控规则">平台累计风险校验</td><td data-label="当前结果">触发预警</td></tr><tr><td data-label="风控规则">综合判断</td><td data-label="当前结果">风险预警</td></tr></tbody></table></div><p>提供三种快捷演示场景。</p><ul><li>正常交易</li><li>跨税地累计预警</li><li>单税地超限拦截</li></ul><div class=demo><small>交互演示　 /　 02</small><h3 id="trade-risk-simulator" data-portfolio-toc-target>交易风控模拟器</h3><p>同一自然人本月在税地 A 已结算 5 万元，在 B 已结算 3 万元。现在从 B 再申请一笔结算。试着调整金额，观察两条规则如何分别判断。</p>
-<form class=grid id=g><div><button type=button onclick="preset(8000)">正常交易</button><button type=button onclick="preset(20000)">跨税地预警</button><button type=button onclick="preset(60000)">单税地拦截</button><div class=fields id=nums></div><label>实名认证<select id=auth><option>已认证</option><option>未认证</option></select></label><button type=reset>恢复示例</button></div><div class=result id=verdict aria-live=polite></div></form><em>仅统计本平台内同一自然人的数据。年龄和金额为项目规则示例。等于上限时不触发“超过”条件。</em></div><h3 id="four-flows" class=sub data-portfolio-toc-target>3.6 典型案例二：四流一致性审核</h3><p>业务真实性审核是灵活用工交易风控中的重要环节。</p><p>围绕同一项业务，将合同、任务、发票、资金四类数据进行关联核验，识别业务主体、交易内容及资金关系中的异常。</p><h4>四流一致性核验</h4><div class=sheet><table><thead><tr><th>核验维度</th><th>核验内容</th><th>典型异常</th></tr></thead><tbody><tr><td data-label="核验维度">合同流</td><td data-label="核验内容">签约主体、业务范围、合同有效期</td><td data-label="典型异常">交易与合同约定不符</td></tr><tr><td data-label="核验维度">任务流</td><td data-label="核验内容">任务内容、执行人员、完成记录</td><td data-label="典型异常">缺少任务执行依据</td></tr><tr><td data-label="核验维度">发票流</td><td data-label="核验内容">开票主体、开票内容、开票金额</td><td data-label="典型异常">发票与业务记录不匹配</td></tr><tr><td data-label="核验维度">资金流</td><td data-label="核验内容">付款主体、收款主体、结算金额</td><td data-label="典型异常">资金与结算记录不匹配</td></tr></tbody></table></div><h4>四流关联关系</h4><figure><img style="width:508.0px;--mobile:344.0px" alt="业务真实性审核|合同流|任务流|发票流|资金流|关联核验|识别异常|人工审核" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFRpdGxlOiBHIFBhZ2VzOiAxIC0tPgo8c3ZnIHdpZHRoPSI0MDBwdCIgaGVpZ2h0PSIzMDZwdCIKIHZpZXdCb3g9IjAuMDAgMC4wMCA0MDAuNDAgMzA2LjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9ImdyYXBoMCIgY2xhc3M9ImdyYXBoIiB0cmFuc2Zvcm09InNjYWxlKDEgMSkgcm90YXRlKDApIHRyYW5zbGF0ZSg3LjIgMjk5LjIpIj4KPHRpdGxlPkc8L3RpdGxlPgo8IS0tIG4wIC0tPgo8ZyBpZD0ibm9kZTEiIGNsYXNzPSJub2RlIj4KPHRpdGxlPm4wPC90aXRsZT4KPHBhdGggZmlsbD0iIzIzNTdhZCIgc3Ryb2tlPSIjYjhjZGVmIiBkPSJNMjUyLjUsLTI5MkMyNTIuNSwtMjkyIDEzMy41LC0yOTIgMTMzLjUsLTI5MiAxMjcuNSwtMjkyIDEyMS41LC0yODYgMTIxLjUsLTI4MCAxMjEuNSwtMjgwIDEyMS41LC0yNjggMTIxLjUsLTI2OCAxMjEuNSwtMjYyIDEyNy41LC0yNTYgMTMzLjUsLTI1NiAxMzMuNSwtMjU2IDI1Mi41LC0yNTYgMjUyLjUsLTI1NiAyNTguNSwtMjU2IDI2NC41LC0yNjIgMjY0LjUsLTI2OCAyNjQuNSwtMjY4IDI2NC41LC0yODAgMjY0LjUsLTI4MCAyNjQuNSwtMjg2IDI1OC41LC0yOTIgMjUyLjUsLTI5MiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxOTMiIHk9Ii0yNzAuMiIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MiIGZvbnQtc2l6ZT0iMTYuMDAiIGZpbGw9IndoaXRlIj7kuJrliqHnnJ/lrp7mgKflrqHmoLg8L3RleHQ+CjwvZz4KPCEtLSBuMSAtLT4KPGcgaWQ9Im5vZGUyIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uMTwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTY4LC0yMjhDNjgsLTIyOCAxMiwtMjI4IDEyLC0yMjggNiwtMjI4IDAsLTIyMiAwLC0yMTYgMCwtMjE2IDAsLTIwNCAwLC0yMDQgMCwtMTk4IDYsLTE5MiAxMiwtMTkyIDEyLC0xOTIgNjgsLTE5MiA2OCwtMTkyIDc0LC0xOTIgODAsLTE5OCA4MCwtMjA0IDgwLC0yMDQgODAsLTIxNiA4MCwtMjE2IDgwLC0yMjIgNzQsLTIyOCA2OCwtMjI4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQwIiB5PSItMjA2LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7lkIjlkIzmtYE8L3RleHQ+CjwvZz4KPCEtLSBuMCYjNDU7Jmd0O24xIC0tPgo8ZyBpZD0iZWRnZTEiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm4wJiM0NTsmZ3Q7bjE8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0xNTAuNzksLTI1NS44OUMxMzAuOTEsLTI0Ny44NCAxMDcuMTUsLTIzOC4yMSA4Ni43MywtMjI5Ljk0Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSI4Ny42NCwtMjI3LjY2IDgwLjIzLC0yMjcuMyA4NS44LC0yMzIuMiA4Ny42NCwtMjI3LjY2Ii8+CjwvZz4KPCEtLSBuMiAtLT4KPGcgaWQ9Im5vZGUzIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uMjwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTE3MCwtMjI4QzE3MCwtMjI4IDExNCwtMjI4IDExNCwtMjI4IDEwOCwtMjI4IDEwMiwtMjIyIDEwMiwtMjE2IDEwMiwtMjE2IDEwMiwtMjA0IDEwMiwtMjA0IDEwMiwtMTk4IDEwOCwtMTkyIDExNCwtMTkyIDExNCwtMTkyIDE3MCwtMTkyIDE3MCwtMTkyIDE3NiwtMTkyIDE4MiwtMTk4IDE4MiwtMjA0IDE4MiwtMjA0IDE4MiwtMjE2IDE4MiwtMjE2IDE4MiwtMjIyIDE3NiwtMjI4IDE3MCwtMjI4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjE0MiIgeT0iLTIwNi4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+5Lu75Yqh5rWBPC90ZXh0Pgo8L2c+CjwhLS0gbjAmIzQ1OyZndDtuMiAtLT4KPGcgaWQ9ImVkZ2UyIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uMCYjNDU7Jmd0O24yPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMTc4Ljc5LC0yNTUuNzNDMTczLjE2LC0yNDguODggMTY2LjYsLTI0MC45IDE2MC41OSwtMjMzLjYiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjE2Mi40NywtMjMyLjAzIDE1Ni4xMywtMjI4LjE4IDE1OC42OCwtMjM1LjE0IDE2Mi40NywtMjMyLjAzIi8+CjwvZz4KPCEtLSBuMyAtLT4KPGcgaWQ9Im5vZGU0IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uMzwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTI3MiwtMjI4QzI3MiwtMjI4IDIxNiwtMjI4IDIxNiwtMjI4IDIxMCwtMjI4IDIwNCwtMjIyIDIwNCwtMjE2IDIwNCwtMjE2IDIwNCwtMjA0IDIwNCwtMjA0IDIwNCwtMTk4IDIxMCwtMTkyIDIxNiwtMTkyIDIxNiwtMTkyIDI3MiwtMTkyIDI3MiwtMTkyIDI3OCwtMTkyIDI4NCwtMTk4IDI4NCwtMjA0IDI4NCwtMjA0IDI4NCwtMjE2IDI4NCwtMjE2IDI4NCwtMjIyIDI3OCwtMjI4IDI3MiwtMjI4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI0NCIgeT0iLTIwNi4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+5Y+R56Wo5rWBPC90ZXh0Pgo8L2c+CjwhLS0gbjAmIzQ1OyZndDtuMyAtLT4KPGcgaWQ9ImVkZ2UzIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uMCYjNDU7Jmd0O24zPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMjA3LjIxLC0yNTUuNzNDMjEyLjg0LC0yNDguODggMjE5LjQsLTI0MC45IDIyNS40MSwtMjMzLjYiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjIyNy4zMiwtMjM1LjE0IDIyOS44NywtMjI4LjE4IDIyMy41MywtMjMyLjAzIDIyNy4zMiwtMjM1LjE0Ii8+CjwvZz4KPCEtLSBuNCAtLT4KPGcgaWQ9Im5vZGU1IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uNDwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTM3NCwtMjI4QzM3NCwtMjI4IDMxOCwtMjI4IDMxOCwtMjI4IDMxMiwtMjI4IDMwNiwtMjIyIDMwNiwtMjE2IDMwNiwtMjE2IDMwNiwtMjA0IDMwNiwtMjA0IDMwNiwtMTk4IDMxMiwtMTkyIDMxOCwtMTkyIDMxOCwtMTkyIDM3NCwtMTkyIDM3NCwtMTkyIDM4MCwtMTkyIDM4NiwtMTk4IDM4NiwtMjA0IDM4NiwtMjA0IDM4NiwtMjE2IDM4NiwtMjE2IDM4NiwtMjIyIDM4MCwtMjI4IDM3NCwtMjI4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjM0NiIgeT0iLTIwNi4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+6LWE6YeR5rWBPC90ZXh0Pgo8L2c+CjwhLS0gbjAmIzQ1OyZndDtuNCAtLT4KPGcgaWQ9ImVkZ2U0IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uMCYjNDU7Jmd0O240PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMjM1LjIxLC0yNTUuODlDMjU1LjA5LC0yNDcuODQgMjc4Ljg1LC0yMzguMjEgMjk5LjI3LC0yMjkuOTQiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjMwMC4yLC0yMzIuMiAzMDUuNzcsLTIyNy4zIDI5OC4zNiwtMjI3LjY2IDMwMC4yLC0yMzIuMiIvPgo8L2c+CjwhLS0gbjUgLS0+CjxnIGlkPSJub2RlNiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjU8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik0yMjksLTE2NEMyMjksLTE2NCAxNTcsLTE2NCAxNTcsLTE2NCAxNTEsLTE2NCAxNDUsLTE1OCAxNDUsLTE1MiAxNDUsLTE1MiAxNDUsLTE0MCAxNDUsLTE0MCAxNDUsLTEzNCAxNTEsLTEyOCAxNTcsLTEyOCAxNTcsLTEyOCAyMjksLTEyOCAyMjksLTEyOCAyMzUsLTEyOCAyNDEsLTEzNCAyNDEsLTE0MCAyNDEsLTE0MCAyNDEsLTE1MiAyNDEsLTE1MiAyNDEsLTE1OCAyMzUsLTE2NCAyMjksLTE2NCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxOTMiIHk9Ii0xNDIuMiIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MiIGZvbnQtc2l6ZT0iMTYuMDAiIGZpbGw9IiMxODM0NWEiPuWFs+iBlOaguOmqjDwvdGV4dD4KPC9nPgo8IS0tIG4xJiM0NTsmZ3Q7bjUgLS0+CjxnIGlkPSJlZGdlNSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+bjEmIzQ1OyZndDtuNTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTgwLjIsLTE5Mi43MUM5OS44NSwtMTg0Ljc1IDEyMy42NywtMTc1LjEgMTQ0LjM0LC0xNjYuNzIiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjE0NS4zNywtMTY4Ljk1IDE1MC45MywtMTY0LjA1IDE0My41MywtMTY0LjQxIDE0NS4zNywtMTY4Ljk1Ii8+CjwvZz4KPCEtLSBuMiYjNDU7Jmd0O241IC0tPgo8ZyBpZD0iZWRnZTYiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm4yJiM0NTsmZ3Q7bjU8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0xNTYuMjEsLTE5MS43M0MxNjEuODQsLTE4NC44OCAxNjguNCwtMTc2LjkgMTc0LjQxLC0xNjkuNiIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMTc2LjMyLC0xNzEuMTQgMTc4Ljg3LC0xNjQuMTggMTcyLjUzLC0xNjguMDMgMTc2LjMyLC0xNzEuMTQiLz4KPC9nPgo8IS0tIG4zJiM0NTsmZ3Q7bjUgLS0+CjxnIGlkPSJlZGdlNyIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+bjMmIzQ1OyZndDtuNTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTIyOS43OSwtMTkxLjczQzIyNC4xNiwtMTg0Ljg4IDIxNy42LC0xNzYuOSAyMTEuNTksLTE2OS42Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIyMTMuNDcsLTE2OC4wMyAyMDcuMTMsLTE2NC4xOCAyMDkuNjgsLTE3MS4xNCAyMTMuNDcsLTE2OC4wMyIvPgo8L2c+CjwhLS0gbjQmIzQ1OyZndDtuNSAtLT4KPGcgaWQ9ImVkZ2U4IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uNCYjNDU7Jmd0O241PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMzA1LjgsLTE5Mi43MUMyODYuMTUsLTE4NC43NSAyNjIuMzMsLTE3NS4xIDI0MS42NiwtMTY2LjcyIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIyNDIuNDcsLTE2NC40MSAyMzUuMDcsLTE2NC4wNSAyNDAuNjMsLTE2OC45NSAyNDIuNDcsLTE2NC40MSIvPgo8L2c+CjwhLS0gbjYgLS0+CjxnIGlkPSJub2RlNyIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjY8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik0yMjksLTEwMEMyMjksLTEwMCAxNTcsLTEwMCAxNTcsLTEwMCAxNTEsLTEwMCAxNDUsLTk0IDE0NSwtODggMTQ1LC04OCAxNDUsLTc2IDE0NSwtNzYgMTQ1LC03MCAxNTEsLTY0IDE1NywtNjQgMTU3LC02NCAyMjksLTY0IDIyOSwtNjQgMjM1LC02NCAyNDEsLTcwIDI0MSwtNzYgMjQxLC03NiAyNDEsLTg4IDI0MSwtODggMjQxLC05NCAyMzUsLTEwMCAyMjksLTEwMCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxOTMiIHk9Ii03OC4yIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxNi4wMCIgZmlsbD0iIzE4MzQ1YSI+6K+G5Yir5byC5bi4PC90ZXh0Pgo8L2c+CjwhLS0gbjUmIzQ1OyZndDtuNiAtLT4KPGcgaWQ9ImVkZ2U5IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uNSYjNDU7Jmd0O242PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMTkzLC0xMjcuNzNDMTkzLC0xMjEuNDEgMTkzLC0xMTQuMTUgMTkzLC0xMDcuMzMiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjE5NS40NSwtMTA3LjE4IDE5MywtMTAwLjE4IDE5MC41NSwtMTA3LjE4IDE5NS40NSwtMTA3LjE4Ii8+CjwvZz4KPCEtLSBuNyAtLT4KPGcgaWQ9Im5vZGU4IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uNzwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTIyOSwtMzZDMjI5LC0zNiAxNTcsLTM2IDE1NywtMzYgMTUxLC0zNiAxNDUsLTMwIDE0NSwtMjQgMTQ1LC0yNCAxNDUsLTEyIDE0NSwtMTIgMTQ1LC02IDE1MSwwIDE1NywwIDE1NywwIDIyOSwwIDIyOSwwIDIzNSwwIDI0MSwtNiAyNDEsLTEyIDI0MSwtMTIgMjQxLC0yNCAyNDEsLTI0IDI0MSwtMzAgMjM1LC0zNiAyMjksLTM2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjE5MyIgeT0iLTE0LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7kurrlt6XlrqHmoLg8L3RleHQ+CjwvZz4KPCEtLSBuNiYjNDU7Jmd0O243IC0tPgo8ZyBpZD0iZWRnZTEwIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5uNiYjNDU7Jmd0O243PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzI5MmJlIiBkPSJNMTkzLC02My43M0MxOTMsLTU3LjQxIDE5MywtNTAuMTUgMTkzLC00My4zMyIvPgo8cG9seWdvbiBmaWxsPSIjNzI5MmJlIiBzdHJva2U9IiM3MjkyYmUiIHBvaW50cz0iMTk1LjQ1LC00My4xOCAxOTMsLTM2LjE4IDE5MC41NSwtNDMuMTggMTk1LjQ1LC00My4xOCIvPgo8L2c+CjwvZz4KPC9zdmc+Cg=="></figure><h4>人机协作机制</h4><figure><img style="width:499.11px;--mobile:337.98px" alt="关联四类业务数据|系统规则核验|是否发现异常|通过当前核验|生成异常记录|人工核验业务材料|审核通过|补充材料|审核驳回" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFRpdGxlOiBHIFBhZ2VzOiAxIC0tPgo8c3ZnIHdpZHRoPSIzOTNwdCIgaGVpZ2h0PSIzODhwdCIKIHZpZXdCb3g9IjAuMDAgMC4wMCAzOTIuOTAgMzg4LjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9ImdyYXBoMCIgY2xhc3M9ImdyYXBoIiB0cmFuc2Zvcm09InNjYWxlKDEgMSkgcm90YXRlKDApIHRyYW5zbGF0ZSg3LjIgMzgxLjIpIj4KPHRpdGxlPkc8L3RpdGxlPgo8IS0tIG4wIC0tPgo8ZyBpZD0ibm9kZTEiIGNsYXNzPSJub2RlIj4KPHRpdGxlPm4wPC90aXRsZT4KPHBhdGggZmlsbD0iIzIzNTdhZCIgc3Ryb2tlPSIjYjhjZGVmIiBkPSJNMTc4LC0zNzRDMTc4LC0zNzQgNDMsLTM3NCA0MywtMzc0IDM3LC0zNzQgMzEsLTM2OCAzMSwtMzYyIDMxLC0zNjIgMzEsLTM1MCAzMSwtMzUwIDMxLC0zNDQgMzcsLTMzOCA0MywtMzM4IDQzLC0zMzggMTc4LC0zMzggMTc4LC0zMzggMTg0LC0zMzggMTkwLC0zNDQgMTkwLC0zNTAgMTkwLC0zNTAgMTkwLC0zNjIgMTkwLC0zNjIgMTkwLC0zNjggMTg0LC0zNzQgMTc4LC0zNzQiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTEwLjUiIHk9Ii0zNTIuMiIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MiIGZvbnQtc2l6ZT0iMTYuMDAiIGZpbGw9IndoaXRlIj7lhbPogZTlm5vnsbvkuJrliqHmlbDmja48L3RleHQ+CjwvZz4KPCEtLSBuMSAtLT4KPGcgaWQ9Im5vZGUyIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uMTwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTE2MiwtMzA5QzE2MiwtMzA5IDU5LC0zMDkgNTksLTMwOSA1MywtMzA5IDQ3LC0zMDMgNDcsLTI5NyA0NywtMjk3IDQ3LC0yODUgNDcsLTI4NSA0NywtMjc5IDUzLC0yNzMgNTksLTI3MyA1OSwtMjczIDE2MiwtMjczIDE2MiwtMjczIDE2OCwtMjczIDE3NCwtMjc5IDE3NCwtMjg1IDE3NCwtMjg1IDE3NCwtMjk3IDE3NCwtMjk3IDE3NCwtMzAzIDE2OCwtMzA5IDE2MiwtMzA5Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjExMC41IiB5PSItMjg3LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7ns7vnu5/op4TliJnmoLjpqow8L3RleHQ+CjwvZz4KPCEtLSBuMCYjNDU7Jmd0O24xIC0tPgo8ZyBpZD0iZWRnZTEiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm4wJiM0NTsmZ3Q7bjE8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0xMTAuNSwtMzM3Ljc4QzExMC41LC0zMzEuMjYgMTEwLjUsLTMyMy42OSAxMTAuNSwtMzE2LjYxIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIxMTIuOTUsLTMxNi4xOSAxMTAuNSwtMzA5LjE5IDEwOC4wNSwtMzE2LjE5IDExMi45NSwtMzE2LjE5Ii8+CjwvZz4KPCEtLSBuMiAtLT4KPGcgaWQ9Im5vZGUzIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uMjwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTE2MiwtMjQ0QzE2MiwtMjQ0IDU5LC0yNDQgNTksLTI0NCA1MywtMjQ0IDQ3LC0yMzggNDcsLTIzMiA0NywtMjMyIDQ3LC0yMjAgNDcsLTIyMCA0NywtMjE0IDUzLC0yMDggNTksLTIwOCA1OSwtMjA4IDE2MiwtMjA4IDE2MiwtMjA4IDE2OCwtMjA4IDE3NCwtMjE0IDE3NCwtMjIwIDE3NCwtMjIwIDE3NCwtMjMyIDE3NCwtMjMyIDE3NCwtMjM4IDE2OCwtMjQ0IDE2MiwtMjQ0Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjExMC41IiB5PSItMjIyLjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7mmK/lkKblj5HnjrDlvILluLg8L3RleHQ+CjwvZz4KPCEtLSBuMSYjNDU7Jmd0O24yIC0tPgo8ZyBpZD0iZWRnZTIiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm4xJiM0NTsmZ3Q7bjI8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0xMTAuNSwtMjcyLjc4QzExMC41LC0yNjYuMjYgMTEwLjUsLTI1OC42OSAxMTAuNSwtMjUxLjYxIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIxMTIuOTUsLTI1MS4xOSAxMTAuNSwtMjQ0LjE5IDEwOC4wNSwtMjUxLjE5IDExMi45NSwtMjUxLjE5Ii8+CjwvZz4KPCEtLSBuMyAtLT4KPGcgaWQ9Im5vZGU0IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uMzwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTExNSwtMTY2QzExNSwtMTY2IDEyLC0xNjYgMTIsLTE2NiA2LC0xNjYgMCwtMTYwIDAsLTE1NCAwLC0xNTQgMCwtMTQyIDAsLTE0MiAwLC0xMzYgNiwtMTMwIDEyLC0xMzAgMTIsLTEzMCAxMTUsLTEzMCAxMTUsLTEzMCAxMjEsLTEzMCAxMjcsLTEzNiAxMjcsLTE0MiAxMjcsLTE0MiAxMjcsLTE1NCAxMjcsLTE1NCAxMjcsLTE2MCAxMjEsLTE2NiAxMTUsLTE2NiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI2My41IiB5PSItMTQ0LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7pgJrov4flvZPliY3moLjpqow8L3RleHQ+CjwvZz4KPCEtLSBuMiYjNDU7Jmd0O24zIC0tPgo8ZyBpZD0iZWRnZTMiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm4yJiM0NTsmZ3Q7bjM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik05OS44MywtMjA3Ljc1QzkzLjM0LC0xOTcuMjYgODQuOTcsLTE4My43MiA3Ny45LC0xNzIuMjgiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9Ijc5Ljg5LC0xNzAuODQgNzQuMTIsLTE2Ni4xOCA3NS43MiwtMTczLjQyIDc5Ljg5LC0xNzAuODQiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iOTgiIHk9Ii0xODMuNiIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MiIGZvbnQtc2l6ZT0iMTMuMDAiIGZpbGw9IiM0MDVkODEiPuWQpjwvdGV4dD4KPC9nPgo8IS0tIG40IC0tPgo8ZyBpZD0ibm9kZTUiIGNsYXNzPSJub2RlIj4KPHRpdGxlPm40PC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYjhjZGVmIiBkPSJNMjY0LC0xNjZDMjY0LC0xNjYgMTYxLC0xNjYgMTYxLC0xNjYgMTU1LC0xNjYgMTQ5LC0xNjAgMTQ5LC0xNTQgMTQ5LC0xNTQgMTQ5LC0xNDIgMTQ5LC0xNDIgMTQ5LC0xMzYgMTU1LC0xMzAgMTYxLC0xMzAgMTYxLC0xMzAgMjY0LC0xMzAgMjY0LC0xMzAgMjcwLC0xMzAgMjc2LC0xMzYgMjc2LC0xNDIgMjc2LC0xNDIgMjc2LC0xNTQgMjc2LC0xNTQgMjc2LC0xNjAgMjcwLC0xNjYgMjY0LC0xNjYiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMjEyLjUiIHk9Ii0xNDQuMiIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MiIGZvbnQtc2l6ZT0iMTYuMDAiIGZpbGw9IiMxODM0NWEiPueUn+aIkOW8guW4uOiusOW9lTwvdGV4dD4KPC9nPgo8IS0tIG4yJiM0NTsmZ3Q7bjQgLS0+CjxnIGlkPSJlZGdlNCIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+bjImIzQ1OyZndDtuNDwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTEzMy4zOSwtMjA3Ljk0QzE0OC4yNSwtMTk2Ljg3IDE2Ny43MywtMTgyLjM2IDE4My42NSwtMTcwLjUiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjE4NS4xOCwtMTcyLjQxIDE4OS4zMywtMTY2LjI2IDE4Mi4yNiwtMTY4LjQ4IDE4NS4xOCwtMTcyLjQxIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjE3NyIgeT0iLTE4My42IiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQyIgZm9udC1zaXplPSIxMy4wMCIgZmlsbD0iIzQwNWQ4MSI+5pivPC90ZXh0Pgo8L2c+CjwhLS0gbjUgLS0+CjxnIGlkPSJub2RlNiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjU8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik0yODAsLTEwMUMyODAsLTEwMSAxNDUsLTEwMSAxNDUsLTEwMSAxMzksLTEwMSAxMzMsLTk1IDEzMywtODkgMTMzLC04OSAxMzMsLTc3IDEzMywtNzcgMTMzLC03MSAxMzksLTY1IDE0NSwtNjUgMTQ1LC02NSAyODAsLTY1IDI4MCwtNjUgMjg2LC02NSAyOTIsLTcxIDI5MiwtNzcgMjkyLC03NyAyOTIsLTg5IDI5MiwtODkgMjkyLC05NSAyODYsLTEwMSAyODAsLTEwMSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIyMTIuNSIgeT0iLTc5LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7kurrlt6XmoLjpqozkuJrliqHmnZDmlpk8L3RleHQ+CjwvZz4KPCEtLSBuNCYjNDU7Jmd0O241IC0tPgo8ZyBpZD0iZWRnZTUiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm40JiM0NTsmZ3Q7bjU8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0yMTIuNSwtMTI5Ljc4QzIxMi41LC0xMjMuMjYgMjEyLjUsLTExNS42OSAyMTIuNSwtMTA4LjYxIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIyMTQuOTUsLTEwOC4xOSAyMTIuNSwtMTAxLjE5IDIxMC4wNSwtMTA4LjE5IDIxNC45NSwtMTA4LjE5Ii8+CjwvZz4KPCEtLSBuNiAtLT4KPGcgaWQ9Im5vZGU3IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5uNjwvdGl0bGU+CjxwYXRoIGZpbGw9IiNlZGYzZmQiIHN0cm9rZT0iI2I4Y2RlZiIgZD0iTTEzMC41LC0zNkMxMzAuNSwtMzYgNTguNSwtMzYgNTguNSwtMzYgNTIuNSwtMzYgNDYuNSwtMzAgNDYuNSwtMjQgNDYuNSwtMjQgNDYuNSwtMTIgNDYuNSwtMTIgNDYuNSwtNiA1Mi41LDAgNTguNSwwIDU4LjUsMCAxMzAuNSwwIDEzMC41LDAgMTM2LjUsMCAxNDIuNSwtNiAxNDIuNSwtMTIgMTQyLjUsLTEyIDE0Mi41LC0yNCAxNDIuNSwtMjQgMTQyLjUsLTMwIDEzNi41LC0zNiAxMzAuNSwtMzYiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iOTQuNSIgeT0iLTE0LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7lrqHmoLjpgJrov4c8L3RleHQ+CjwvZz4KPCEtLSBuNSYjNDU7Jmd0O242IC0tPgo8ZyBpZD0iZWRnZTYiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm41JiM0NTsmZ3Q7bjY8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0xODAuNTcsLTY0Ljk1QzE2NS44OCwtNTcuMTEgMTQ4LjMzLC00Ny43NCAxMzIuOTIsLTM5LjUxIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIxMzMuNzksLTM3LjIgMTI2LjQ2LC0zNi4wNiAxMzEuNDgsLTQxLjUyIDEzMy43OSwtMzcuMiIvPgo8L2c+CjwhLS0gbjcgLS0+CjxnIGlkPSJub2RlOCIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bjc8L3RpdGxlPgo8cGF0aCBmaWxsPSIjZWRmM2ZkIiBzdHJva2U9IiNiOGNkZWYiIGQ9Ik0yNDguNSwtMzZDMjQ4LjUsLTM2IDE3Ni41LC0zNiAxNzYuNSwtMzYgMTcwLjUsLTM2IDE2NC41LC0zMCAxNjQuNSwtMjQgMTY0LjUsLTI0IDE2NC41LC0xMiAxNjQuNSwtMTIgMTY0LjUsLTYgMTcwLjUsMCAxNzYuNSwwIDE3Ni41LDAgMjQ4LjUsMCAyNDguNSwwIDI1NC41LDAgMjYwLjUsLTYgMjYwLjUsLTEyIDI2MC41LC0xMiAyNjAuNSwtMjQgMjYwLjUsLTI0IDI2MC41LC0zMCAyNTQuNSwtMzYgMjQ4LjUsLTM2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjIxMi41IiB5PSItMTQuMiIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBDSksgU0MiIGZvbnQtc2l6ZT0iMTYuMDAiIGZpbGw9IiMxODM0NWEiPuihpeWFheadkOaWmTwvdGV4dD4KPC9nPgo8IS0tIG41JiM0NTsmZ3Q7bjcgLS0+CjxnIGlkPSJlZGdlNyIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+bjUmIzQ1OyZndDtuNzwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTIwNS4wNiwtNjQuNzhDMjA0LjI3LC01OC4yNiAyMDQuMDYsLTUwLjY5IDIwNC40MywtNDMuNjEiLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjIwNi45MSwtNDMuMzggMjA1LjA2LC0zNi4xOSAyMDIuMDIsLTQyLjk2IDIwNi45MSwtNDMuMzgiLz4KPC9nPgo8IS0tIG44IC0tPgo8ZyBpZD0ibm9kZTkiIGNsYXNzPSJub2RlIj4KPHRpdGxlPm44PC90aXRsZT4KPHBhdGggZmlsbD0iI2VkZjNmZCIgc3Ryb2tlPSIjYjhjZGVmIiBkPSJNMzY2LjUsLTM2QzM2Ni41LC0zNiAyOTQuNSwtMzYgMjk0LjUsLTM2IDI4OC41LC0zNiAyODIuNSwtMzAgMjgyLjUsLTI0IDI4Mi41LC0yNCAyODIuNSwtMTIgMjgyLjUsLTEyIDI4Mi41LC02IDI4OC41LDAgMjk0LjUsMCAyOTQuNSwwIDM2Ni41LDAgMzY2LjUsMCAzNzIuNSwwIDM3OC41LC02IDM3OC41LC0xMiAzNzguNSwtMTIgMzc4LjUsLTI0IDM3OC41LC0yNCAzNzguNSwtMzAgMzcyLjUsLTM2IDM2Ni41LC0zNiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzMzAuNSIgeT0iLTE0LjIiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgQ0pLIFNDIiBmb250LXNpemU9IjE2LjAwIiBmaWxsPSIjMTgzNDVhIj7lrqHmoLjpqbPlm548L3RleHQ+CjwvZz4KPCEtLSBuNSYjNDU7Jmd0O244IC0tPgo8ZyBpZD0iZWRnZTgiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPm41JiM0NTsmZ3Q7bjg8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3MjkyYmUiIGQ9Ik0yNDQuNDMsLTY0Ljk1QzI1OS4xMiwtNTcuMTEgMjc2LjY3LC00Ny43NCAyOTIuMDgsLTM5LjUxIi8+Cjxwb2x5Z29uIGZpbGw9IiM3MjkyYmUiIHN0cm9rZT0iIzcyOTJiZSIgcG9pbnRzPSIyOTMuNTIsLTQxLjUyIDI5OC41NCwtMzYuMDYgMjkxLjIxLC0zNy4yIDI5My41MiwtNDEuNTIiLz4KPC9nPgo8IS0tIG43JiM0NTsmZ3Q7bjUgLS0+CjxnIGlkPSJlZGdlOSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+bjcmIzQ1OyZndDtuNTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyOTJiZSIgZD0iTTIxOS45NCwtMzYuMTlDMjIwLjczLC00Mi43MiAyMjAuOTQsLTUwLjI5IDIyMC41NywtNTcuMzciLz4KPHBvbHlnb24gZmlsbD0iIzcyOTJiZSIgc3Ryb2tlPSIjNzI5MmJlIiBwb2ludHM9IjIxOC4wOSwtNTcuNiAyMTkuOTQsLTY0Ljc4IDIyMi45OCwtNTguMDIgMjE4LjA5LC01Ny42Ii8+CjwvZz4KPC9nPgo8L3N2Zz4K"></figure><div class=sheet><table><thead><tr><th>处理主体</th><th>主要职责</th></tr></thead><tbody><tr><td data-label="处理主体">系统</td><td data-label="主要职责">数据关联、规则校验、异常识别、风险提示</td></tr><tr><td data-label="处理主体">审核人员</td><td data-label="主要职责">核实业务材料、判断异常原因、确认处置结果</td></tr></tbody></table></div><p>系统负责发现可识别的数据异常，审核人员结合实际业务材料判断交易真实性，并记录审核结果。</p></section><section id="end" data-portfolio-toc-target><h2>04 核心设计总结</h2><div class=pair><article><h3>01 合同驱动交易</h3><p>以合同为基础组织企业、渠道与税地之间的关系，为服务费计算、扣费方式及业务规则匹配提供依据。</p></article><article><h3>02 渠道分润规则抽象</h3><p>将复杂的渠道合作模式拆解为计费基数、合同费率、渠道费率及渠道层级，逐级核算剩余收益。配置生效前校验全部受影响链路，交易时保存分润快照。</p></article><article><h3>03 多维度风险控制</h3><p>通过自然人、税地、平台、时间周期等维度识别不同范围的交易风险，支持不同税地差异化规则配置。</p></article><article><h3>04 人机协同审核</h3><p>由系统执行明确的规则判断，将涉及业务真实性、材料合理性及复杂异常的场景交由人工审核。</p></article></div></section><a class=link href=#top>返回顶部 ↑</a><a class="portfolio-toc-contact" href="../../#contact">联系与合作 →</a></div></div></main><script>
+<figure><svg class="business-graph" role="img" aria-label="配置校验、前后置收费、快照、分润核算与月度对账" style="width:490px" width="365pt" height="484pt"
+ viewBox="0.00 0.00 365.10 483.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="business-3-graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 472.8)">
+<title>G</title>
+<!-- 配置合同与渠道关系 -->
+<g id="business-3-node1" class="node">
+<title>配置合同与渠道关系</title>
+<path fill="var(--marker)" stroke="var(--line)" d="M167.5,-462C167.5,-462 36.5,-462 36.5,-462 30.5,-462 24.5,-456 24.5,-450 24.5,-450 24.5,-438 24.5,-438 24.5,-432 30.5,-426 36.5,-426 36.5,-426 167.5,-426 167.5,-426 173.5,-426 179.5,-432 179.5,-438 179.5,-438 179.5,-450 179.5,-450 179.5,-456 173.5,-462 167.5,-462"/>
+<text text-anchor="middle" x="102" y="-440.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">配置合同与渠道关系</text>
+</g>
+<!-- 校验全部受影响链路 -->
+<g id="business-3-node2" class="node">
+<title>校验全部受影响链路</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M167.5,-397C167.5,-397 36.5,-397 36.5,-397 30.5,-397 24.5,-391 24.5,-385 24.5,-385 24.5,-373 24.5,-373 24.5,-367 30.5,-361 36.5,-361 36.5,-361 167.5,-361 167.5,-361 173.5,-361 179.5,-367 179.5,-373 179.5,-373 179.5,-385 179.5,-385 179.5,-391 173.5,-397 167.5,-397"/>
+<text text-anchor="middle" x="102" y="-375.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">校验全部受影响链路</text>
+</g>
+<!-- 配置合同与渠道关系&#45;&gt;校验全部受影响链路 -->
+<g id="business-3-edge1" class="edge">
+<title>配置合同与渠道关系&#45;&gt;校验全部受影响链路</title>
+<path fill="none" stroke="var(--connector)" d="M102,-425.78C102,-420.09 102,-413.61 102,-407.34"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="105.5,-407.19 102,-397.19 98.5,-407.19 105.5,-407.19"/>
+</g>
+<!-- 拦截并返回异常 -->
+<g id="business-3-node3" class="node">
+<title>拦截并返回异常</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M114,-320C114,-320 12,-320 12,-320 6,-320 0,-314 0,-308 0,-308 0,-296 0,-296 0,-290 6,-284 12,-284 12,-284 114,-284 114,-284 120,-284 126,-290 126,-296 126,-296 126,-308 126,-308 126,-314 120,-320 114,-320"/>
+<text text-anchor="middle" x="63" y="-298.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">拦截并返回异常</text>
+</g>
+<!-- 校验全部受影响链路&#45;&gt;拦截并返回异常 -->
+<g id="business-3-edge2" class="edge">
+<title>校验全部受影响链路&#45;&gt;拦截并返回异常</title>
+<path fill="none" stroke="var(--connector)" d="M93.15,-360.98C88.3,-351.65 82.18,-339.88 76.72,-329.38"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="79.67,-327.47 71.95,-320.21 73.46,-330.7 79.67,-327.47"/>
+<text text-anchor="middle" x="109.5" y="-337.4" font-family="sans-serif" font-size="12.00" fill="var(--muted)">任一失败</text>
+</g>
+<!-- 统一生效 -->
+<g id="business-3-node4" class="node">
+<title>统一生效</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M223,-320C223,-320 163,-320 163,-320 157,-320 151,-314 151,-308 151,-308 151,-296 151,-296 151,-290 157,-284 163,-284 163,-284 223,-284 223,-284 229,-284 235,-290 235,-296 235,-296 235,-308 235,-308 235,-314 229,-320 223,-320"/>
+<text text-anchor="middle" x="193" y="-298.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">统一生效</text>
+</g>
+<!-- 校验全部受影响链路&#45;&gt;统一生效 -->
+<g id="business-3-edge3" class="edge">
+<title>校验全部受影响链路&#45;&gt;统一生效</title>
+<path fill="none" stroke="var(--connector)" d="M122.65,-360.98C134.9,-350.89 150.61,-337.94 164.07,-326.84"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="166.63,-329.27 172.12,-320.21 162.17,-323.87 166.63,-329.27"/>
+<text text-anchor="middle" x="177.5" y="-337.4" font-family="sans-serif" font-size="12.00" fill="var(--muted)">全部通过</text>
+</g>
+<!-- 充值时收费 -->
+<g id="business-3-node5" class="node">
+<title>充值时收费</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M152,-243C152,-243 78,-243 78,-243 72,-243 66,-237 66,-231 66,-231 66,-219 66,-219 66,-213 72,-207 78,-207 78,-207 152,-207 152,-207 158,-207 164,-213 164,-219 164,-219 164,-231 164,-231 164,-237 158,-243 152,-243"/>
+<text text-anchor="middle" x="115" y="-221.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">充值时收费</text>
+</g>
+<!-- 统一生效&#45;&gt;充值时收费 -->
+<g id="business-3-edge4" class="edge">
+<title>统一生效&#45;&gt;充值时收费</title>
+<path fill="none" stroke="var(--connector)" d="M175.3,-283.98C164.9,-273.98 151.59,-261.18 140.12,-250.16"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="142.53,-247.62 132.9,-243.21 137.68,-252.66 142.53,-247.62"/>
+<text text-anchor="middle" x="171.5" y="-260.4" font-family="sans-serif" font-size="12.00" fill="var(--muted)">前置</text>
+</g>
+<!-- 逐笔结算时收费 -->
+<g id="business-3-node6" class="node">
+<title>逐笔结算时收费</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M303,-243C303,-243 201,-243 201,-243 195,-243 189,-237 189,-231 189,-231 189,-219 189,-219 189,-213 195,-207 201,-207 201,-207 303,-207 303,-207 309,-207 315,-213 315,-219 315,-219 315,-231 315,-231 315,-237 309,-243 303,-243"/>
+<text text-anchor="middle" x="252" y="-221.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">逐笔结算时收费</text>
+</g>
+<!-- 统一生效&#45;&gt;逐笔结算时收费 -->
+<g id="business-3-edge5" class="edge">
+<title>统一生效&#45;&gt;逐笔结算时收费</title>
+<path fill="none" stroke="var(--connector)" d="M206.39,-283.98C214.03,-274.27 223.75,-261.91 232.25,-251.1"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="235.03,-253.23 238.46,-243.21 229.53,-248.91 235.03,-253.23"/>
+<text text-anchor="middle" x="238.5" y="-260.4" font-family="sans-serif" font-size="12.00" fill="var(--muted)">后置</text>
+</g>
+<!-- 保存快照并逐级核算 -->
+<g id="business-3-node7" class="node">
+<title>保存快照并逐级核算</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M248.5,-178C248.5,-178 117.5,-178 117.5,-178 111.5,-178 105.5,-172 105.5,-166 105.5,-166 105.5,-154 105.5,-154 105.5,-148 111.5,-142 117.5,-142 117.5,-142 248.5,-142 248.5,-142 254.5,-142 260.5,-148 260.5,-154 260.5,-154 260.5,-166 260.5,-166 260.5,-172 254.5,-178 248.5,-178"/>
+<text text-anchor="middle" x="183" y="-156.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">保存快照并逐级核算</text>
+</g>
+<!-- 充值时收费&#45;&gt;保存快照并逐级核算 -->
+<g id="business-3-edge6" class="edge">
+<title>充值时收费&#45;&gt;保存快照并逐级核算</title>
+<path fill="none" stroke="var(--connector)" d="M133.58,-206.78C140.78,-200.12 149.14,-192.37 156.92,-185.16"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="159.48,-187.56 164.44,-178.19 154.73,-182.42 159.48,-187.56"/>
+</g>
+<!-- 逐笔结算时收费&#45;&gt;保存快照并逐级核算 -->
+<g id="business-3-edge7" class="edge">
+<title>逐笔结算时收费&#45;&gt;保存快照并逐级核算</title>
+<path fill="none" stroke="var(--connector)" d="M233.15,-206.78C225.84,-200.12 217.36,-192.37 209.46,-185.16"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="211.58,-182.35 201.83,-178.19 206.86,-187.52 211.58,-182.35"/>
+</g>
+<!-- 核对分配总额 -->
+<g id="business-3-node8" class="node">
+<title>核对分配总额</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M227,-113C227,-113 139,-113 139,-113 133,-113 127,-107 127,-101 127,-101 127,-89 127,-89 127,-83 133,-77 139,-77 139,-77 227,-77 227,-77 233,-77 239,-83 239,-89 239,-89 239,-101 239,-101 239,-107 233,-113 227,-113"/>
+<text text-anchor="middle" x="183" y="-91.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">核对分配总额</text>
+</g>
+<!-- 保存快照并逐级核算&#45;&gt;核对分配总额 -->
+<g id="business-3-edge8" class="edge">
+<title>保存快照并逐级核算&#45;&gt;核对分配总额</title>
+<path fill="none" stroke="var(--connector)" d="M183,-141.78C183,-136.09 183,-129.61 183,-123.34"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="186.5,-123.19 183,-113.19 179.5,-123.19 186.5,-123.19"/>
+</g>
+<!-- 暂停并记录异常 -->
+<g id="business-3-node9" class="node">
+<title>暂停并记录异常</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M151,-36C151,-36 49,-36 49,-36 43,-36 37,-30 37,-24 37,-24 37,-12 37,-12 37,-6 43,0 49,0 49,0 151,0 151,0 157,0 163,-6 163,-12 163,-12 163,-24 163,-24 163,-30 157,-36 151,-36"/>
+<text text-anchor="middle" x="100" y="-14.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">暂停并记录异常</text>
+</g>
+<!-- 核对分配总额&#45;&gt;暂停并记录异常 -->
+<g id="business-3-edge9" class="edge">
+<title>核对分配总额&#45;&gt;暂停并记录异常</title>
+<path fill="none" stroke="var(--connector)" d="M164.17,-76.98C153.1,-66.98 138.94,-54.18 126.73,-43.16"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="128.81,-40.32 119.05,-36.21 124.12,-45.51 128.81,-40.32"/>
+<text text-anchor="middle" x="159.5" y="-53.4" font-family="sans-serif" font-size="12.00" fill="var(--muted)">异常</text>
+</g>
+<!-- 生成明细并按月对账 -->
+<g id="business-3-node10" class="node">
+<title>生成明细并按月对账</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M331.5,-36C331.5,-36 200.5,-36 200.5,-36 194.5,-36 188.5,-30 188.5,-24 188.5,-24 188.5,-12 188.5,-12 188.5,-6 194.5,0 200.5,0 200.5,0 331.5,0 331.5,0 337.5,0 343.5,-6 343.5,-12 343.5,-12 343.5,-24 343.5,-24 343.5,-30 337.5,-36 331.5,-36"/>
+<text text-anchor="middle" x="266" y="-14.3" font-family="sans-serif" font-size="14.00" fill="var(--ink)">生成明细并按月对账</text>
+</g>
+<!-- 核对分配总额&#45;&gt;生成明细并按月对账 -->
+<g id="business-3-edge10" class="edge">
+<title>核对分配总额&#45;&gt;生成明细并按月对账</title>
+<path fill="none" stroke="var(--connector)" d="M201.83,-76.98C212.9,-66.98 227.06,-54.18 239.27,-43.16"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="241.88,-45.51 246.95,-36.21 237.19,-40.32 241.88,-45.51"/>
+<text text-anchor="middle" x="241.5" y="-53.4" font-family="sans-serif" font-size="12.00" fill="var(--muted)">一致</text>
+</g>
+</g>
+</svg></figure><h4>历史分润如何追溯？</h4><p>每笔交易保存税地、合同、收费模式、计费金额、交易时间、渠道归属、各级费率及分润结果。费率调整后，历史明细仍按交易时的快照核对。</p>
+</section><section id="risk" data-portfolio-toc-target><h2>03 交易风控模型</h2><h3 id="risk-problem" class=sub data-portfolio-toc-target>3.1 业务问题</h3><p>灵活用工平台在企业准入、自然人认证、任务执行及资金结算过程中，需要识别企业资质、人员身份、业务真实性及累计结算风险。</p><p>不同税地的业务要求存在差异，同一笔交易可能同时受到税地规则和平台整体规则的约束。</p><div class=sheet><table><thead><tr><th>业务问题</th><th>设计方案</th></tr></thead><tbody><tr><td data-label="业务问题">如何判断企业是否符合入驻要求？</td><td data-label="设计方案">企业准入风控</td></tr><tr><td data-label="业务问题">如何判断自然人是否符合结算要求？</td><td data-label="设计方案">自然人资质校验</td></tr><tr><td data-label="业务问题">如何控制单个税地的结算风险？</td><td data-label="设计方案">单人单税地累计限额</td></tr><tr><td data-label="业务问题">如何识别跨税地累计结算风险？</td><td data-label="设计方案">平台累计风险预警</td></tr><tr><td data-label="业务问题">如何判断业务真实性？</td><td data-label="设计方案">四流一致性审核</td></tr><tr><td data-label="业务问题">如何适配不同税地的业务规则？</td><td data-label="设计方案">风控规则配置模型</td></tr></tbody></table></div><h3 id="risk-approach" class=sub data-portfolio-toc-target>3.2 我的设计思路</h3><p>按照业务发生阶段划分风险场景，将每一项风控要求拆解为判断对象、统计范围、判断条件、风险阈值及处置动作。</p><p>对于能够明确量化的规则，由系统自动判断。对于涉及业务真实性、材料合理性等复杂场景，由审核人员介入处理。</p><h4>风控模型架构</h4><div class=sheet><table><thead><tr><th>层级</th><th>主要内容</th></tr></thead><tbody><tr><td data-label="层级">数据层</td><td data-label="主要内容">企业信息、自然人信息、合同、任务、发票、资金流水</td></tr><tr><td data-label="层级">指标层</td><td data-label="主要内容">企业成立时间、社保缴纳人数、年龄、认证状态、累计结算金额</td></tr><tr><td data-label="层级">规则层</td><td data-label="主要内容">准入规则、身份规则、年龄规则、限额规则、业务一致性规则</td></tr><tr><td data-label="层级">决策层</td><td data-label="主要内容">根据适用税地、统计范围及判断条件识别风险</td></tr><tr><td data-label="层级">处置层</td><td data-label="主要内容">正常放行、风险预警、交易拦截、人工审核</td></tr></tbody></table></div><figure><svg class="business-graph" role="img" aria-label="业务数据|风险指标|匹配风控规则|风险判断|正常放行|风险预警|交易拦截|人工审核|风险记录与复盘" style="width:614.6800000000001px;--mobile:416.24px" width="484pt" height="370pt"
+ viewBox="0.00 0.00 484.45 370.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="business-4-graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 363.2)">
+<title>G</title>
+<!-- n0 -->
+<g id="business-4-node1" class="node">
+<title>n0</title>
+<path fill="var(--ink)" stroke="var(--line)" d="M420,-356C420,-356 348,-356 348,-356 342,-356 336,-350 336,-344 336,-344 336,-332 336,-332 336,-326 342,-320 348,-320 348,-320 420,-320 420,-320 426,-320 432,-326 432,-332 432,-332 432,-344 432,-344 432,-350 426,-356 420,-356"/>
+<text text-anchor="middle" x="384" y="-334.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--surface)">业务数据</text>
+</g>
+<!-- n1 -->
+<g id="business-4-node2" class="node">
+<title>n1</title>
+<path fill="var(--marker)" stroke="var(--line)" d="M420,-292C420,-292 348,-292 348,-292 342,-292 336,-286 336,-280 336,-280 336,-268 336,-268 336,-262 342,-256 348,-256 348,-256 420,-256 420,-256 426,-256 432,-262 432,-268 432,-268 432,-280 432,-280 432,-286 426,-292 420,-292"/>
+<text text-anchor="middle" x="384" y="-270.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">风险指标</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="business-4-edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="var(--connector)" d="M384,-319.73C384,-313.41 384,-306.15 384,-299.33"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="386.45,-299.18 384,-292.18 381.55,-299.18 386.45,-299.18"/>
+</g>
+<!-- n2 -->
+<g id="business-4-node3" class="node">
+<title>n2</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M435.5,-228C435.5,-228 332.5,-228 332.5,-228 326.5,-228 320.5,-222 320.5,-216 320.5,-216 320.5,-204 320.5,-204 320.5,-198 326.5,-192 332.5,-192 332.5,-192 435.5,-192 435.5,-192 441.5,-192 447.5,-198 447.5,-204 447.5,-204 447.5,-216 447.5,-216 447.5,-222 441.5,-228 435.5,-228"/>
+<text text-anchor="middle" x="384" y="-206.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">匹配风控规则</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="business-4-edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="var(--connector)" d="M384,-255.73C384,-249.41 384,-242.15 384,-235.33"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="386.45,-235.18 384,-228.18 381.55,-235.18 386.45,-235.18"/>
+</g>
+<!-- n3 -->
+<g id="business-4-node4" class="node">
+<title>n3</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M320,-164C320,-164 248,-164 248,-164 242,-164 236,-158 236,-152 236,-152 236,-140 236,-140 236,-134 242,-128 248,-128 248,-128 320,-128 320,-128 326,-128 332,-134 332,-140 332,-140 332,-152 332,-152 332,-158 326,-164 320,-164"/>
+<text text-anchor="middle" x="284" y="-142.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">风险判断</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="business-4-edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="var(--connector)" d="M356.41,-191.89C344.39,-184.44 330.18,-175.63 317.56,-167.8"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="318.74,-165.66 311.5,-164.05 316.16,-169.82 318.74,-165.66"/>
+</g>
+<!-- n4 -->
+<g id="business-4-node5" class="node">
+<title>n4</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M84,-100C84,-100 12,-100 12,-100 6,-100 0,-94 0,-88 0,-88 0,-76 0,-76 0,-70 6,-64 12,-64 12,-64 84,-64 84,-64 90,-64 96,-70 96,-76 96,-76 96,-88 96,-88 96,-94 90,-100 84,-100"/>
+<text text-anchor="middle" x="48" y="-78.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">正常放行</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="business-4-edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="var(--connector)" d="M235.81,-133.19C200.16,-124.34 150.45,-111.78 107,-100 105.69,-99.64 104.36,-99.28 103.02,-98.91"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="103.66,-96.55 96.26,-97.04 102.35,-101.27 103.66,-96.55"/>
+</g>
+<!-- n5 -->
+<g id="business-4-node6" class="node">
+<title>n5</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M202,-100C202,-100 130,-100 130,-100 124,-100 118,-94 118,-88 118,-88 118,-76 118,-76 118,-70 124,-64 130,-64 130,-64 202,-64 202,-64 208,-64 214,-70 214,-76 214,-76 214,-88 214,-88 214,-94 208,-100 202,-100"/>
+<text text-anchor="middle" x="166" y="-78.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">风险预警</text>
+</g>
+<!-- n3&#45;&gt;n5 -->
+<g id="business-4-edge5" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="var(--connector)" d="M251.44,-127.89C237,-120.3 219.89,-111.31 204.79,-103.38"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="205.79,-101.14 198.45,-100.05 203.51,-105.47 205.79,-101.14"/>
+</g>
+<!-- n6 -->
+<g id="business-4-node7" class="node">
+<title>n6</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M320,-100C320,-100 248,-100 248,-100 242,-100 236,-94 236,-88 236,-88 236,-76 236,-76 236,-70 242,-64 248,-64 248,-64 320,-64 320,-64 326,-64 332,-70 332,-76 332,-76 332,-88 332,-88 332,-94 326,-100 320,-100"/>
+<text text-anchor="middle" x="284" y="-78.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">交易拦截</text>
+</g>
+<!-- n3&#45;&gt;n6 -->
+<g id="business-4-edge6" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="var(--connector)" d="M284,-127.73C284,-121.41 284,-114.15 284,-107.33"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="286.45,-107.18 284,-100.18 281.55,-107.18 286.45,-107.18"/>
+</g>
+<!-- n7 -->
+<g id="business-4-node8" class="node">
+<title>n7</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M438,-100C438,-100 366,-100 366,-100 360,-100 354,-94 354,-88 354,-88 354,-76 354,-76 354,-70 360,-64 366,-64 366,-64 438,-64 438,-64 444,-64 450,-70 450,-76 450,-76 450,-88 450,-88 450,-94 444,-100 438,-100"/>
+<text text-anchor="middle" x="402" y="-78.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">人工审核</text>
+</g>
+<!-- n3&#45;&gt;n7 -->
+<g id="business-4-edge7" class="edge">
+<title>n3&#45;&gt;n7</title>
+<path fill="none" stroke="var(--connector)" d="M316.56,-127.89C331,-120.3 348.11,-111.31 363.21,-103.38"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="364.49,-105.47 369.55,-100.05 362.21,-101.14 364.49,-105.47"/>
+</g>
+<!-- n8 -->
+<g id="business-4-node9" class="node">
+<title>n8</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M402.5,-36C402.5,-36 283.5,-36 283.5,-36 277.5,-36 271.5,-30 271.5,-24 271.5,-24 271.5,-12 271.5,-12 271.5,-6 277.5,0 283.5,0 283.5,0 402.5,0 402.5,0 408.5,0 414.5,-6 414.5,-12 414.5,-12 414.5,-24 414.5,-24 414.5,-30 408.5,-36 402.5,-36"/>
+<text text-anchor="middle" x="343" y="-14.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">风险记录与复盘</text>
+</g>
+<!-- n5&#45;&gt;n8 -->
+<g id="business-4-edge8" class="edge">
+<title>n5&#45;&gt;n8</title>
+<path fill="none" stroke="var(--connector)" d="M214.37,-64.06C237,-56.13 264.09,-46.64 287.55,-38.42"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="288.59,-40.66 294.39,-36.03 286.97,-36.03 288.59,-40.66"/>
+</g>
+<!-- n6&#45;&gt;n8 -->
+<g id="business-4-edge9" class="edge">
+<title>n6&#45;&gt;n8</title>
+<path fill="none" stroke="var(--connector)" d="M300.43,-63.73C306.96,-56.88 314.54,-48.9 321.49,-41.6"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="323.6,-42.94 326.65,-36.18 320.05,-39.56 323.6,-42.94"/>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="business-4-edge10" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="var(--connector)" d="M385.57,-63.73C379.04,-56.88 371.46,-48.9 364.51,-41.6"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="365.95,-39.56 359.35,-36.18 362.4,-42.94 365.95,-39.56"/>
+</g>
+<!-- n8&#45;&gt;n2 -->
+<g id="business-4-edge11" class="edge">
+<title>n8&#45;&gt;n2</title>
+<path fill="none" stroke="var(--connector)" d="M414.61,-31.18C432.69,-37.83 450.05,-48.11 461,-64 489.35,-105.16 442.74,-157.97 410.55,-187.15"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="408.73,-185.49 405.13,-191.97 411.99,-189.15 408.73,-185.49"/>
+</g>
+</g>
+</svg></figure><h3 id="risk-scenes" class=sub data-portfolio-toc-target>3.3 风险场景与规则设计</h3><div class=sheet><table><thead><tr><th>风险场景</th><th>风险指标</th><th>判断逻辑</th><th>处置方式</th></tr></thead><tbody><tr><td data-label="风险场景">企业准入</td><td data-label="风险指标">企业成立时间</td><td data-label="判断逻辑">是否满足准入要求</td><td data-label="处置方式">人工审核</td></tr><tr><td data-label="风险场景">企业准入</td><td data-label="风险指标">社保缴纳人数</td><td data-label="判断逻辑">是否存在异常</td><td data-label="处置方式">人工审核</td></tr><tr><td data-label="风险场景">人员资质</td><td data-label="风险指标">实名认证状态</td><td data-label="判断逻辑">是否完成实名认证</td><td data-label="处置方式">未认证禁止下发</td></tr><tr><td data-label="风险场景">人员资质</td><td data-label="风险指标">自然人年龄</td><td data-label="判断逻辑">是否超过当前税地年龄限制</td><td data-label="处置方式">超限禁止下发</td></tr><tr><td data-label="风险场景">交易限额</td><td data-label="风险指标">单人单税地月累计金额</td><td data-label="判断逻辑">是否超过税地结算限额</td><td data-label="处置方式">超限禁止下发</td></tr><tr><td data-label="风险场景">跨税地交易</td><td data-label="风险指标">单人平台月累计金额</td><td data-label="判断逻辑">是否超过平台预警阈值</td><td data-label="处置方式">风险预警</td></tr><tr><td data-label="风险场景">业务真实性</td><td data-label="风险指标">四流一致性</td><td data-label="判断逻辑">合同、任务、发票、资金是否匹配</td><td data-label="处置方式">异常转人工审核</td></tr></tbody></table></div><h4>风险处置方式</h4><div class=sheet><table><thead><tr><th>处置方式</th><th>适用场景</th></tr></thead><tbody><tr><td data-label="处置方式">正常放行</td><td data-label="适用场景">当前业务符合适用规则</td></tr><tr><td data-label="处置方式">风险预警</td><td data-label="适用场景">存在潜在风险，需要关注或进一步核查</td></tr><tr><td data-label="处置方式">交易拦截</td><td data-label="适用场景">明确违反限制性规则，禁止资金下发</td></tr><tr><td data-label="处置方式">人工审核</td><td data-label="适用场景">系统无法独立判断业务真实性或合理性</td></tr></tbody></table></div><h3 id="risk-configuration" class=sub data-portfolio-toc-target>3.4 风控规则配置模型</h3><p>由于不同税地的业务要求存在差异，需要将具体风控要求抽象为可配置规则。</p><h4>规则配置要素</h4><div class=sheet><table><thead><tr><th>配置项</th><th>示例</th></tr></thead><tbody><tr><td data-label="配置项">规则名称</td><td data-label="示例">自然人单税地月累计结算限额</td></tr><tr><td data-label="配置项">风险类型</td><td data-label="示例">交易金额风险</td></tr><tr><td data-label="配置项">适用范围</td><td data-label="示例">税地 A</td></tr><tr><td data-label="配置项">触发节点</td><td data-label="示例">资金下发前</td></tr><tr><td data-label="配置项">判断对象</td><td data-label="示例">自然人</td></tr><tr><td data-label="配置项">统计维度</td><td data-label="示例">自然人＋税地</td></tr><tr><td data-label="配置项">统计周期</td><td data-label="示例">自然月</td></tr><tr><td data-label="配置项">风险指标</td><td data-label="示例">本月累计结算金额＋本次申请金额</td></tr><tr><td data-label="配置项">判断条件</td><td data-label="示例">大于</td></tr><tr><td data-label="配置项">风险阈值</td><td data-label="示例">88,000 元</td></tr><tr><td data-label="配置项">处置动作</td><td data-label="示例">禁止下发</td></tr><tr><td data-label="配置项">规则状态</td><td data-label="示例">启用</td></tr></tbody></table></div><h4>不同税地规则配置示例</h4><div class=sheet><table><thead><tr><th>风控规则</th><th>税地 A</th><th>税地 B</th></tr></thead><tbody><tr><td data-label="风控规则">实名认证</td><td data-label="税地 A">必须认证</td><td data-label="税地 B">必须认证</td></tr><tr><td data-label="风控规则">年龄上限</td><td data-label="税地 A">65 岁</td><td data-label="税地 B">60 岁</td></tr><tr><td data-label="风控规则">单人单月结算限额</td><td data-label="税地 A">¥88,000</td><td data-label="税地 B">¥80,000</td></tr><tr><td data-label="风控规则">超限处置</td><td data-label="税地 A">禁止下发</td><td data-label="税地 B">禁止下发</td></tr></tbody></table></div><p>通过统一规则结构，不同税地可以独立配置适用条件及风险阈值。</p><em>上述差异化参数为业务演示示例。</em><h3 id="cross-region-risk" class=sub data-portfolio-toc-target>3.5 典型案例一：跨税地累计结算风控</h3><h4>业务场景</h4><p>某自然人在同一个自然月内，通过平台在两个不同税地获得任务报酬。</p><p>假设两个税地的单人月结算限额均为88,000元，平台跨税地累计预警阈值也为88,000元。</p><p>该自然人本月已在税地 A 结算50,000元，在税地 B 结算30,000元，现在申请通过税地 B 再结算20,000元。</p><div class=sheet><table><thead><tr><th>统计范围</th><th>已结算金额</th><th>本次申请</th><th>预计累计金额</th></tr></thead><tbody><tr><td data-label="统计范围">税地 A</td><td data-label="已结算金额">¥50,000</td><td data-label="本次申请">¥0</td><td data-label="预计累计金额">¥50,000</td></tr><tr><td data-label="统计范围">税地 B</td><td data-label="已结算金额">¥30,000</td><td data-label="本次申请">¥20,000</td><td data-label="预计累计金额">¥50,000</td></tr><tr><td data-label="统计范围">平台合计</td><td data-label="已结算金额">¥80,000</td><td data-label="本次申请">¥20,000</td><td data-label="预计累计金额">¥100,000</td></tr></tbody></table></div><h4>风控判断逻辑</h4><div class=pair><article><h3>规则一：单人单税地月累计结算限额</h3><p class=formula>当前税地本月已结算金额 + 本次申请金额</p><p>30,000 + 20,000 = 50,000 元</p><p>未超过88,000元，当前税地限额校验通过。</p></article><article><h3>规则二：单人平台月累计风险预警</h3><p class=formula>平台内所有税地本月已结算金额 + 本次申请金额</p><p>50,000 + 30,000 + 20,000 = 100,000 元</p><p>超过88,000元，触发平台累计风险预警。</p></article></div><h4>系统判断结果</h4><div class=sheet><table><thead><tr><th>风控规则</th><th>判断结果</th><th>处置动作</th></tr></thead><tbody><tr><td data-label="风控规则">税地 B 月累计限额</td><td data-label="判断结果">50,000 ≤ 88,000</td><td data-label="处置动作">通过校验</td></tr><tr><td data-label="风控规则">平台月累计预警</td><td data-label="判断结果">100,000 ＞ 88,000</td><td data-label="处置动作">触发预警</td></tr></tbody></table></div><h4>设计价值</h4><p>同一笔交易需要在不同统计范围下分别判断。</p><ul><li><b>税地维度</b>，控制单一税地的结算风险。</li><li><b>平台维度</b>，识别自然人在平台内跨税地累计结算风险。</li><li><b>处置维度</b>，区分强制拦截与风险预警。</li></ul><p>平台累计统计仅覆盖本平台掌握的交易数据。</p><h4>交互演示：交易风控模拟器</h4><div class=sheet><table><thead><tr><th>可调参数</th><th>默认值</th></tr></thead><tbody><tr><td data-label="可调参数">是否实名认证</td><td data-label="默认值">已认证</td></tr><tr><td data-label="可调参数">自然人年龄</td><td data-label="默认值">35 岁</td></tr><tr><td data-label="可调参数">当前税地年龄上限</td><td data-label="默认值">65 岁</td></tr><tr><td data-label="可调参数">税地 A 本月已结算金额</td><td data-label="默认值">¥50,000</td></tr><tr><td data-label="可调参数">税地 B 本月已结算金额</td><td data-label="默认值">¥30,000</td></tr><tr><td data-label="可调参数">税地 B 本次申请金额</td><td data-label="默认值">¥20,000</td></tr><tr><td data-label="可调参数">单税地月累计结算限额</td><td data-label="默认值">¥88,000</td></tr><tr><td data-label="可调参数">平台累计预警阈值</td><td data-label="默认值">¥88,000</td></tr></tbody></table></div><p>模拟器实时展示规则执行结果。</p><div class=sheet><table><thead><tr><th>风控规则</th><th>当前结果</th></tr></thead><tbody><tr><td data-label="风控规则">实名认证校验</td><td data-label="当前结果">通过</td></tr><tr><td data-label="风控规则">年龄限制校验</td><td data-label="当前结果">通过</td></tr><tr><td data-label="风控规则">单税地累计限额校验</td><td data-label="当前结果">通过</td></tr><tr><td data-label="风控规则">平台累计风险校验</td><td data-label="当前结果">触发预警</td></tr><tr><td data-label="风控规则">综合判断</td><td data-label="当前结果">风险预警</td></tr></tbody></table></div><p>提供三种快捷演示场景。</p><ul><li>正常交易</li><li>跨税地累计预警</li><li>单税地超限拦截</li></ul><div class=demo><small>交互演示　 /　 02</small><h3 id="trade-risk-simulator" data-portfolio-toc-target>交易风控模拟器</h3><p>同一自然人本月在税地 A 已结算 5 万元，在 B 已结算 3 万元。现在从 B 再申请一笔结算。试着调整金额，观察两条规则如何分别判断。</p>
+<form class=grid id=g><div><button type=button onclick="preset(8000)">正常交易</button><button type=button onclick="preset(20000)">跨税地预警</button><button type=button onclick="preset(60000)">单税地拦截</button><div class=fields id=nums></div><label>实名认证<select id=auth><option>已认证</option><option>未认证</option></select></label><button type=reset>恢复示例</button></div><div class=result id=verdict aria-live=polite></div></form><em>仅统计本平台内同一自然人的数据。年龄和金额为项目规则示例。等于上限时不触发“超过”条件。</em></div><h3 id="four-flows" class=sub data-portfolio-toc-target>3.6 典型案例二：四流一致性审核</h3><p>业务真实性审核是灵活用工交易风控中的重要环节。</p><p>围绕同一项业务，将合同、任务、发票、资金四类数据进行关联核验，识别业务主体、交易内容及资金关系中的异常。</p><h4>四流一致性核验</h4><div class=sheet><table><thead><tr><th>核验维度</th><th>核验内容</th><th>典型异常</th></tr></thead><tbody><tr><td data-label="核验维度">合同流</td><td data-label="核验内容">签约主体、业务范围、合同有效期</td><td data-label="典型异常">交易与合同约定不符</td></tr><tr><td data-label="核验维度">任务流</td><td data-label="核验内容">任务内容、执行人员、完成记录</td><td data-label="典型异常">缺少任务执行依据</td></tr><tr><td data-label="核验维度">发票流</td><td data-label="核验内容">开票主体、开票内容、开票金额</td><td data-label="典型异常">发票与业务记录不匹配</td></tr><tr><td data-label="核验维度">资金流</td><td data-label="核验内容">付款主体、收款主体、结算金额</td><td data-label="典型异常">资金与结算记录不匹配</td></tr></tbody></table></div><h4>四流关联关系</h4><figure><svg class="business-graph" role="img" aria-label="业务真实性审核|合同流|任务流|发票流|资金流|关联核验|识别异常|人工审核" style="width:508.0px;--mobile:344.0px" width="400pt" height="306pt"
+ viewBox="0.00 0.00 400.40 306.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="business-5-graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 299.2)">
+<title>G</title>
+<!-- n0 -->
+<g id="business-5-node1" class="node">
+<title>n0</title>
+<path fill="var(--ink)" stroke="var(--line)" d="M252.5,-292C252.5,-292 133.5,-292 133.5,-292 127.5,-292 121.5,-286 121.5,-280 121.5,-280 121.5,-268 121.5,-268 121.5,-262 127.5,-256 133.5,-256 133.5,-256 252.5,-256 252.5,-256 258.5,-256 264.5,-262 264.5,-268 264.5,-268 264.5,-280 264.5,-280 264.5,-286 258.5,-292 252.5,-292"/>
+<text text-anchor="middle" x="193" y="-270.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--surface)">业务真实性审核</text>
+</g>
+<!-- n1 -->
+<g id="business-5-node2" class="node">
+<title>n1</title>
+<path fill="var(--marker)" stroke="var(--line)" d="M68,-228C68,-228 12,-228 12,-228 6,-228 0,-222 0,-216 0,-216 0,-204 0,-204 0,-198 6,-192 12,-192 12,-192 68,-192 68,-192 74,-192 80,-198 80,-204 80,-204 80,-216 80,-216 80,-222 74,-228 68,-228"/>
+<text text-anchor="middle" x="40" y="-206.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">合同流</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="business-5-edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="var(--connector)" d="M150.79,-255.89C130.91,-247.84 107.15,-238.21 86.73,-229.94"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="87.64,-227.66 80.23,-227.3 85.8,-232.2 87.64,-227.66"/>
+</g>
+<!-- n2 -->
+<g id="business-5-node3" class="node">
+<title>n2</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M170,-228C170,-228 114,-228 114,-228 108,-228 102,-222 102,-216 102,-216 102,-204 102,-204 102,-198 108,-192 114,-192 114,-192 170,-192 170,-192 176,-192 182,-198 182,-204 182,-204 182,-216 182,-216 182,-222 176,-228 170,-228"/>
+<text text-anchor="middle" x="142" y="-206.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">任务流</text>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="business-5-edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="var(--connector)" d="M178.79,-255.73C173.16,-248.88 166.6,-240.9 160.59,-233.6"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="162.47,-232.03 156.13,-228.18 158.68,-235.14 162.47,-232.03"/>
+</g>
+<!-- n3 -->
+<g id="business-5-node4" class="node">
+<title>n3</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M272,-228C272,-228 216,-228 216,-228 210,-228 204,-222 204,-216 204,-216 204,-204 204,-204 204,-198 210,-192 216,-192 216,-192 272,-192 272,-192 278,-192 284,-198 284,-204 284,-204 284,-216 284,-216 284,-222 278,-228 272,-228"/>
+<text text-anchor="middle" x="244" y="-206.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">发票流</text>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="business-5-edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="var(--connector)" d="M207.21,-255.73C212.84,-248.88 219.4,-240.9 225.41,-233.6"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="227.32,-235.14 229.87,-228.18 223.53,-232.03 227.32,-235.14"/>
+</g>
+<!-- n4 -->
+<g id="business-5-node5" class="node">
+<title>n4</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M374,-228C374,-228 318,-228 318,-228 312,-228 306,-222 306,-216 306,-216 306,-204 306,-204 306,-198 312,-192 318,-192 318,-192 374,-192 374,-192 380,-192 386,-198 386,-204 386,-204 386,-216 386,-216 386,-222 380,-228 374,-228"/>
+<text text-anchor="middle" x="346" y="-206.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">资金流</text>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="business-5-edge4" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="var(--connector)" d="M235.21,-255.89C255.09,-247.84 278.85,-238.21 299.27,-229.94"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="300.2,-232.2 305.77,-227.3 298.36,-227.66 300.2,-232.2"/>
+</g>
+<!-- n5 -->
+<g id="business-5-node6" class="node">
+<title>n5</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M229,-164C229,-164 157,-164 157,-164 151,-164 145,-158 145,-152 145,-152 145,-140 145,-140 145,-134 151,-128 157,-128 157,-128 229,-128 229,-128 235,-128 241,-134 241,-140 241,-140 241,-152 241,-152 241,-158 235,-164 229,-164"/>
+<text text-anchor="middle" x="193" y="-142.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">关联核验</text>
+</g>
+<!-- n1&#45;&gt;n5 -->
+<g id="business-5-edge5" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="var(--connector)" d="M80.2,-192.71C99.85,-184.75 123.67,-175.1 144.34,-166.72"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="145.37,-168.95 150.93,-164.05 143.53,-164.41 145.37,-168.95"/>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="business-5-edge6" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="var(--connector)" d="M156.21,-191.73C161.84,-184.88 168.4,-176.9 174.41,-169.6"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="176.32,-171.14 178.87,-164.18 172.53,-168.03 176.32,-171.14"/>
+</g>
+<!-- n3&#45;&gt;n5 -->
+<g id="business-5-edge7" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="var(--connector)" d="M229.79,-191.73C224.16,-184.88 217.6,-176.9 211.59,-169.6"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="213.47,-168.03 207.13,-164.18 209.68,-171.14 213.47,-168.03"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="business-5-edge8" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="var(--connector)" d="M305.8,-192.71C286.15,-184.75 262.33,-175.1 241.66,-166.72"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="242.47,-164.41 235.07,-164.05 240.63,-168.95 242.47,-164.41"/>
+</g>
+<!-- n6 -->
+<g id="business-5-node7" class="node">
+<title>n6</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M229,-100C229,-100 157,-100 157,-100 151,-100 145,-94 145,-88 145,-88 145,-76 145,-76 145,-70 151,-64 157,-64 157,-64 229,-64 229,-64 235,-64 241,-70 241,-76 241,-76 241,-88 241,-88 241,-94 235,-100 229,-100"/>
+<text text-anchor="middle" x="193" y="-78.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">识别异常</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="business-5-edge9" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="var(--connector)" d="M193,-127.73C193,-121.41 193,-114.15 193,-107.33"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="195.45,-107.18 193,-100.18 190.55,-107.18 195.45,-107.18"/>
+</g>
+<!-- n7 -->
+<g id="business-5-node8" class="node">
+<title>n7</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M229,-36C229,-36 157,-36 157,-36 151,-36 145,-30 145,-24 145,-24 145,-12 145,-12 145,-6 151,0 157,0 157,0 229,0 229,0 235,0 241,-6 241,-12 241,-12 241,-24 241,-24 241,-30 235,-36 229,-36"/>
+<text text-anchor="middle" x="193" y="-14.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">人工审核</text>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="business-5-edge10" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="var(--connector)" d="M193,-63.73C193,-57.41 193,-50.15 193,-43.33"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="195.45,-43.18 193,-36.18 190.55,-43.18 195.45,-43.18"/>
+</g>
+</g>
+</svg></figure><h4>人机协作机制</h4><figure><svg class="business-graph" role="img" aria-label="关联四类业务数据|系统规则核验|是否发现异常|通过当前核验|生成异常记录|人工核验业务材料|审核通过|补充材料|审核驳回" style="width:499.11px;--mobile:337.98px" width="393pt" height="388pt"
+ viewBox="0.00 0.00 392.90 388.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="business-6-graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 381.2)">
+<title>G</title>
+<!-- n0 -->
+<g id="business-6-node1" class="node">
+<title>n0</title>
+<path fill="var(--ink)" stroke="var(--line)" d="M178,-374C178,-374 43,-374 43,-374 37,-374 31,-368 31,-362 31,-362 31,-350 31,-350 31,-344 37,-338 43,-338 43,-338 178,-338 178,-338 184,-338 190,-344 190,-350 190,-350 190,-362 190,-362 190,-368 184,-374 178,-374"/>
+<text text-anchor="middle" x="110.5" y="-352.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--surface)">关联四类业务数据</text>
+</g>
+<!-- n1 -->
+<g id="business-6-node2" class="node">
+<title>n1</title>
+<path fill="var(--marker)" stroke="var(--line)" d="M162,-309C162,-309 59,-309 59,-309 53,-309 47,-303 47,-297 47,-297 47,-285 47,-285 47,-279 53,-273 59,-273 59,-273 162,-273 162,-273 168,-273 174,-279 174,-285 174,-285 174,-297 174,-297 174,-303 168,-309 162,-309"/>
+<text text-anchor="middle" x="110.5" y="-287.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">系统规则核验</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="business-6-edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="var(--connector)" d="M110.5,-337.78C110.5,-331.26 110.5,-323.69 110.5,-316.61"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="112.95,-316.19 110.5,-309.19 108.05,-316.19 112.95,-316.19"/>
+</g>
+<!-- n2 -->
+<g id="business-6-node3" class="node">
+<title>n2</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M162,-244C162,-244 59,-244 59,-244 53,-244 47,-238 47,-232 47,-232 47,-220 47,-220 47,-214 53,-208 59,-208 59,-208 162,-208 162,-208 168,-208 174,-214 174,-220 174,-220 174,-232 174,-232 174,-238 168,-244 162,-244"/>
+<text text-anchor="middle" x="110.5" y="-222.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">是否发现异常</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="business-6-edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="var(--connector)" d="M110.5,-272.78C110.5,-266.26 110.5,-258.69 110.5,-251.61"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="112.95,-251.19 110.5,-244.19 108.05,-251.19 112.95,-251.19"/>
+</g>
+<!-- n3 -->
+<g id="business-6-node4" class="node">
+<title>n3</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M115,-166C115,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-142 0,-142 0,-136 6,-130 12,-130 12,-130 115,-130 115,-130 121,-130 127,-136 127,-142 127,-142 127,-154 127,-154 127,-160 121,-166 115,-166"/>
+<text text-anchor="middle" x="63.5" y="-144.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">通过当前核验</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="business-6-edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="var(--connector)" d="M99.83,-207.75C93.34,-197.26 84.97,-183.72 77.9,-172.28"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="79.89,-170.84 74.12,-166.18 75.72,-173.42 79.89,-170.84"/>
+<text text-anchor="middle" x="98" y="-183.6" font-family="Noto Sans CJK SC" font-size="13.00" fill="var(--muted)">否</text>
+</g>
+<!-- n4 -->
+<g id="business-6-node5" class="node">
+<title>n4</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M264,-166C264,-166 161,-166 161,-166 155,-166 149,-160 149,-154 149,-154 149,-142 149,-142 149,-136 155,-130 161,-130 161,-130 264,-130 264,-130 270,-130 276,-136 276,-142 276,-142 276,-154 276,-154 276,-160 270,-166 264,-166"/>
+<text text-anchor="middle" x="212.5" y="-144.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">生成异常记录</text>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="business-6-edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="var(--connector)" d="M133.39,-207.94C148.25,-196.87 167.73,-182.36 183.65,-170.5"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="185.18,-172.41 189.33,-166.26 182.26,-168.48 185.18,-172.41"/>
+<text text-anchor="middle" x="177" y="-183.6" font-family="Noto Sans CJK SC" font-size="13.00" fill="var(--muted)">是</text>
+</g>
+<!-- n5 -->
+<g id="business-6-node6" class="node">
+<title>n5</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M280,-101C280,-101 145,-101 145,-101 139,-101 133,-95 133,-89 133,-89 133,-77 133,-77 133,-71 139,-65 145,-65 145,-65 280,-65 280,-65 286,-65 292,-71 292,-77 292,-77 292,-89 292,-89 292,-95 286,-101 280,-101"/>
+<text text-anchor="middle" x="212.5" y="-79.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">人工核验业务材料</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="business-6-edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="var(--connector)" d="M212.5,-129.78C212.5,-123.26 212.5,-115.69 212.5,-108.61"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="214.95,-108.19 212.5,-101.19 210.05,-108.19 214.95,-108.19"/>
+</g>
+<!-- n6 -->
+<g id="business-6-node7" class="node">
+<title>n6</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M130.5,-36C130.5,-36 58.5,-36 58.5,-36 52.5,-36 46.5,-30 46.5,-24 46.5,-24 46.5,-12 46.5,-12 46.5,-6 52.5,0 58.5,0 58.5,0 130.5,0 130.5,0 136.5,0 142.5,-6 142.5,-12 142.5,-12 142.5,-24 142.5,-24 142.5,-30 136.5,-36 130.5,-36"/>
+<text text-anchor="middle" x="94.5" y="-14.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">审核通过</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="business-6-edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="var(--connector)" d="M180.57,-64.95C165.88,-57.11 148.33,-47.74 132.92,-39.51"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="133.79,-37.2 126.46,-36.06 131.48,-41.52 133.79,-37.2"/>
+</g>
+<!-- n7 -->
+<g id="business-6-node8" class="node">
+<title>n7</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M248.5,-36C248.5,-36 176.5,-36 176.5,-36 170.5,-36 164.5,-30 164.5,-24 164.5,-24 164.5,-12 164.5,-12 164.5,-6 170.5,0 176.5,0 176.5,0 248.5,0 248.5,0 254.5,0 260.5,-6 260.5,-12 260.5,-12 260.5,-24 260.5,-24 260.5,-30 254.5,-36 248.5,-36"/>
+<text text-anchor="middle" x="212.5" y="-14.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">补充材料</text>
+</g>
+<!-- n5&#45;&gt;n7 -->
+<g id="business-6-edge7" class="edge">
+<title>n5&#45;&gt;n7</title>
+<path fill="none" stroke="var(--connector)" d="M205.06,-64.78C204.27,-58.26 204.06,-50.69 204.43,-43.61"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="206.91,-43.38 205.06,-36.19 202.02,-42.96 206.91,-43.38"/>
+</g>
+<!-- n8 -->
+<g id="business-6-node9" class="node">
+<title>n8</title>
+<path fill="var(--raised)" stroke="var(--line)" d="M366.5,-36C366.5,-36 294.5,-36 294.5,-36 288.5,-36 282.5,-30 282.5,-24 282.5,-24 282.5,-12 282.5,-12 282.5,-6 288.5,0 294.5,0 294.5,0 366.5,0 366.5,0 372.5,0 378.5,-6 378.5,-12 378.5,-12 378.5,-24 378.5,-24 378.5,-30 372.5,-36 366.5,-36"/>
+<text text-anchor="middle" x="330.5" y="-14.2" font-family="Noto Sans CJK SC" font-size="16.00" fill="var(--ink)">审核驳回</text>
+</g>
+<!-- n5&#45;&gt;n8 -->
+<g id="business-6-edge8" class="edge">
+<title>n5&#45;&gt;n8</title>
+<path fill="none" stroke="var(--connector)" d="M244.43,-64.95C259.12,-57.11 276.67,-47.74 292.08,-39.51"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="293.52,-41.52 298.54,-36.06 291.21,-37.2 293.52,-41.52"/>
+</g>
+<!-- n7&#45;&gt;n5 -->
+<g id="business-6-edge9" class="edge">
+<title>n7&#45;&gt;n5</title>
+<path fill="none" stroke="var(--connector)" d="M219.94,-36.19C220.73,-42.72 220.94,-50.29 220.57,-57.37"/>
+<polygon fill="var(--connector)" stroke="var(--connector)" points="218.09,-57.6 219.94,-64.78 222.98,-58.02 218.09,-57.6"/>
+</g>
+</g>
+</svg></figure><div class=sheet><table><thead><tr><th>处理主体</th><th>主要职责</th></tr></thead><tbody><tr><td data-label="处理主体">系统</td><td data-label="主要职责">数据关联、规则校验、异常识别、风险提示</td></tr><tr><td data-label="处理主体">审核人员</td><td data-label="主要职责">核实业务材料、判断异常原因、确认处置结果</td></tr></tbody></table></div><p>系统负责发现可识别的数据异常，审核人员结合实际业务材料判断交易真实性，并记录审核结果。</p></section><section id="end" data-portfolio-toc-target><h2>04 核心设计总结</h2><div class=pair><article><h3>01 合同驱动交易</h3><p>以合同为基础组织企业、渠道与税地之间的关系，为服务费计算、扣费方式及业务规则匹配提供依据。</p></article><article><h3>02 渠道分润规则抽象</h3><p>将复杂的渠道合作模式拆解为计费基数、合同费率、渠道费率及渠道层级，逐级核算剩余收益。配置生效前校验全部受影响链路，交易时保存分润快照。</p></article><article><h3>03 多维度风险控制</h3><p>通过自然人、税地、平台、时间周期等维度识别不同范围的交易风险，支持不同税地差异化规则配置。</p></article><article><h3>04 人机协同审核</h3><p>由系统执行明确的规则判断，将涉及业务真实性、材料合理性及复杂异常的场景交由人工审核。</p></article></div></section><a class=link href=#top>返回顶部 ↑</a><a class="portfolio-toc-contact" href="/#contact">联系与合作 →</a></div></div></main><script>
 const $=s=>document.getElementById(s),v=s=>$(s).valueAsNumber,money=x=>'¥'+x.toLocaleString('zh-CN',{maximumFractionDigits:2}),field=(id,l,x)=>'<label>'+l+'<input type=number step=any id='+id+' value='+x+'></label>',row=(a,b)=>'<div class=row><div>'+a+'</div><b>'+b+'</b></div>';
 const feeForm = $('f');
 const taxRegion = $('t');
@@ -360,7 +1017,7 @@ const feeOutput = $('out');
 const enterpriseRate = $('r0');
 const channelRates = [$('r1'), $('r2'), $('r3')];
 const channelNames = ['一级渠道', '二级渠道', '三级渠道'];
-const colors = ['#193c70', '#386de0', '#66a0de', '#25a69a'];
+const colors = ['var(--ink)', 'var(--chart-mid)', 'var(--chart-light)', 'var(--highlight)'];
 const examples = [[8,4.5,5,6],[8,4.5],[7,4.5,5,6],[7,3,4,6],[8,5,4,6]];
 const detail = $('detail');
 const inputs = [enterpriseRate,...channelRates];
@@ -474,5 +1131,7 @@ risk();
 const rt=[...document.querySelectorAll('table')].find(t=>t.textContent.includes('综合判断'));
 function sync(){let lines=[...$('verdict').querySelectorAll('.row b')].map(e=>e.textContent);let values=lines.length?[...lines.slice(0,3),lines[3]=='预警'?'触发预警':'未触发',lines.includes('拦截')?'禁止下发':lines[3]=='预警'?'风险预警':'通过']:Array(5).fill('待输入');[...rt.tBodies[0].rows].forEach((r,i)=>r.cells[1].textContent=values[i])}
 new MutationObserver(sync).observe($('verdict'),{childList:true,subtree:true});sync();
-document.querySelectorAll('figure img').forEach(img=>{img.tabIndex=0;img.title='点击放大或缩小';img.style.cursor='zoom-in';img.onclick=()=>{img.classList.toggle('large');img.style.cursor=img.classList.contains('large')?'zoom-out':'zoom-in'};img.onkeydown=e=>{if(e.key==='Enter')img.click()}});
-</script></body></html>
+</script><link rel="stylesheet" href="/portfolio-v42/e03/project-theme.css">
+<link rel="stylesheet" href="/portfolio-v42/detail-palette.css"><link rel="stylesheet" href="/portfolio-v42/controls.css?v=42"><link rel="stylesheet" href="/portfolio-v42/reading-tools.css"><script defer src="/portfolio-v42/reading-tools.js"></script>
+<script src="/portfolio-v42/e03/detail-theme.js"></script>
+<link rel="stylesheet" href="/portfolio-v42/demo.css"><script defer src="/portfolio-v42/demo.js"></script></body></html>
