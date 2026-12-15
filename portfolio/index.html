@@ -312,7 +312,22 @@ html.search-open{overflow:hidden;scrollbar-gutter:stable}
 @media(max-width:860px){.self-photo figcaption{font-size:13px;margin-top:8px}.portrait-layout{gap:18px}}
 @media(max-width:600px){.portrait-layout{margin-top:0}.self-photo .portrait{width:clamp(128px,38vw,160px)}}
 </style><meta name="description" content="杨浩的个人作品集，记录产品设计、AI 应用与业务项目实践。">
-<style>html,body{background:var(--bg);color:var(--text)}#surface{width:100%;min-height:100vh;margin:0;outline:0;box-shadow:none;border:0;border-radius:0}</style></head>
+<style>html,body{background:var(--bg);color:var(--text)}#surface{width:100%;min-height:100vh;margin:0;outline:0;box-shadow:none;border:0;border-radius:0}</style><style>
+html{scroll-padding-top:calc(var(--bar,64px) + 12px)}
+#surface{overflow:visible}
+#surface .site-head,html body>header.review{position:-webkit-sticky!important;position:sticky!important;top:0!important;z-index:55!important;padding-top:env(safe-area-inset-top,0px);background:var(--bg,var(--surface,var(--paper,#fff)))!important;transform:none!important}
+#surface #crumb{display:none!important}
+:is([data-page="knowledge"],[data-page="projects"],[data-page="observations"],[data-page="experiments"]) #view-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#surface:is([data-page="knowledge"],[data-page="projects"],[data-page="observations"],[data-page="experiments"]) .page-content{padding-top:clamp(22px,3.4vw,40px)}
+#surface:not([data-page="home"]) #view-intro{margin-top:0}
+html body>header.review>div:first-child{display:flex;justify-content:flex-start;gap:12px;align-items:center;min-height:59px;flex-wrap:nowrap}
+html body>header.review a.rv{display:inline-flex!important;align-items:center;min-height:44px;white-space:nowrap;color:inherit;text-decoration:none;font:600 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin-right:auto;background:none}
+html body>header.review a.rv:hover{text-decoration:underline;text-underline-offset:5px}
+body>header.review .nav{margin:0;flex:0 1 auto}
+html body main .portfolio-toc-desktop{top:calc(var(--bar,60px) + 16px)!important}
+html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
+@media(max-width:520px){html body>header.review>div:first-child{gap:5px;min-height:54px}html body>header.review a.rv{font-size:15px}body>header.review .nav{display:none}}
+</style></head>
 <body>
       <main class="surface" id="surface" data-page="home">
         <header class="site-head">
@@ -803,9 +818,9 @@ html.search-open{overflow:hidden;scrollbar-gutter:stable}
       const current = byId("preview-heading-"+chapter);
       if (focus) current?.focus({preventScroll:true});
       current?.scrollIntoView({block:"start"});
-    } else if (focus) {
-      byId("view-title").focus({preventScroll:true});
-      byId("view-title").scrollIntoView({block:"nearest"});
+    } else {
+      if(focus) byId("view-title").focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:"instant"});
     }
   }
 
@@ -1165,5 +1180,22 @@ html.search-open{overflow:hidden;scrollbar-gutter:stable}
   measure();
 })();
 </script>
-</body>
+<script>
+(()=>{
+const h=document.querySelector('body>header,#surface .site-head');
+function size(){document.documentElement.style.setProperty('--bar',h.offsetHeight+'px')}
+new ResizeObserver(size).observe(h);size();
+const key='nav-review-pos';
+if(document.getElementById('surface')){
+ document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');if(!a||!/^\/(projects|about)\//.test(a.pathname))return;
+ try{sessionStorage.setItem(key,JSON.stringify([location.hash,scrollY]))}catch{}
+ },true);
+ window.addEventListener('pageshow',e=>{
+ try{const [hash,y]=JSON.parse(sessionStorage.getItem(key)||'[]');sessionStorage.removeItem(key);
+ if(hash===location.hash&&!e.persisted)requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}))}catch{}
+ });
+}
+})();
+</script></body>
 </html>

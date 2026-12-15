@@ -189,7 +189,22 @@ html{scroll-behavior:auto;scroll-padding-top:16px}body{font:16px/1.5 "Noto Sans 
 <link rel="stylesheet" href="/portfolio-v42/e01/knowledge-detail.css">
 <link rel="stylesheet" href="/portfolio-v42/e04/adpilot-theme.css">
 <link rel="stylesheet" href="/portfolio-v42/detail-palette.css"><link rel="stylesheet" href="/portfolio-v42/controls.css?v=42"><link rel="stylesheet" href="/portfolio-v42/reading-tools.css"><script defer src="/portfolio-v42/reading-tools.js"></script>
-</head><body><header><div class="top"><a class="brand" href="/#home">杨浩</a><button type="button" class="detail-theme" aria-label="切换主题"></button></div></header><main class="wrap" id="top"><section class="hero"><a class="back" href="/#projects">← 返回工作项目</a><div><h1>AdPilot <span class="project-title-cn">多智能体运营平台</span></h1><p class="subline">跨平台广告运营与增长 · Agent 产品设计</p><p>面向广告运营与增长团队的跨平台 AI 营销决策与执行系统。从业务目标出发，让多智能体在可信数据、专业知识、工具与规则的约束下完成增长任务。</p><div class="tags"><span class="tag">Multi-Agent</span><span class="tag">Context Engineering</span><span class="tag">Marketing API</span><span class="tag">Human-in-the-loop</span><span class="tag">Evaluation</span></div><div class="hero-actions"><a class="btn" href="#design">查看 Agent 设计 →</a><a class="btn secondary" href="#cases">体验业务案例 →</a></div></div></section><div class="statusline"><span><i class="dot"></i>产品架构：规划设计</span><span><i class="dot"></i>API：接入资源调研，权限待验证</span><span><i class="dot"></i>案例：模拟数据，不产生真实投放</span></div><div class="detail-meta"><span>工作项目</span></div>
+<style>
+html{scroll-padding-top:calc(var(--bar,64px) + 12px)}
+#surface{overflow:visible}
+#surface .site-head,html body>header.review{position:-webkit-sticky!important;position:sticky!important;top:0!important;z-index:55!important;padding-top:env(safe-area-inset-top,0px);background:var(--bg,var(--surface,var(--paper,#fff)))!important;transform:none!important}
+#surface #crumb{display:none!important}
+:is([data-page="knowledge"],[data-page="projects"],[data-page="observations"],[data-page="experiments"]) #view-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#surface:is([data-page="knowledge"],[data-page="projects"],[data-page="observations"],[data-page="experiments"]) .page-content{padding-top:clamp(22px,3.4vw,40px)}
+#surface:not([data-page="home"]) #view-intro{margin-top:0}
+html body>header.review>div:first-child{display:flex;justify-content:flex-start;gap:12px;align-items:center;min-height:59px;flex-wrap:nowrap}
+html body>header.review a.rv{display:inline-flex!important;align-items:center;min-height:44px;white-space:nowrap;color:inherit;text-decoration:none;font:600 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin-right:auto;background:none}
+html body>header.review a.rv:hover{text-decoration:underline;text-underline-offset:5px}
+body>header.review .nav{margin:0;flex:0 1 auto}
+html body main .portfolio-toc-desktop{top:calc(var(--bar,60px) + 16px)!important}
+html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
+@media(max-width:520px){html body>header.review>div:first-child{gap:5px;min-height:54px}html body>header.review a.rv{font-size:15px}body>header.review .nav{display:none}}
+</style></head><body><header class="review"><div class="top"><a class="rv" href="/#projects">← 返回工作项目</a><button type="button" class="detail-theme" aria-label="切换主题"></button></div></header><main class="wrap" id="top"><section class="hero"><div><h1>AdPilot <span class="project-title-cn">多智能体运营平台</span></h1><p class="subline">跨平台广告运营与增长 · Agent 产品设计</p><p>面向广告运营与增长团队的跨平台 AI 营销决策与执行系统。从业务目标出发，让多智能体在可信数据、专业知识、工具与规则的约束下完成增长任务。</p><div class="tags"><span class="tag">Multi-Agent</span><span class="tag">Context Engineering</span><span class="tag">Marketing API</span><span class="tag">Human-in-the-loop</span><span class="tag">Evaluation</span></div><div class="hero-actions"><a class="btn" href="#design">查看 Agent 设计 →</a><a class="btn secondary" href="#cases">体验业务案例 →</a></div></div></section><div class="statusline"><span><i class="dot"></i>产品架构：规划设计</span><span><i class="dot"></i>API：接入资源调研，权限待验证</span><span><i class="dot"></i>案例：模拟数据，不产生真实投放</span></div><div class="detail-meta"><span>工作项目</span></div>
 <div class="portfolio-reading portfolio-reading-after-hero">
 <aside class="portfolio-toc portfolio-toc-desktop"><div class="portfolio-toc-title">章节目录</div>
 <nav aria-label="章节目录"><ul>
@@ -474,4 +489,21 @@ init('budget',function(){const budgetRows=[['巨量引擎',40000,34000,85,98],['
 // optional enhancement: scroll to role definition on architecture selection
  document.querySelectorAll('.arch-agent-label').forEach(function(el){el.addEventListener('click',function(){document.getElementById('agents').scrollIntoView({block:'start'});});});
 })();</script><script src="/portfolio-v42/e03/detail-theme.js"></script>
-<link rel="stylesheet" href="/portfolio-v42/demo.css"><script defer src="/portfolio-v42/demo.js"></script></body></html>
+<link rel="stylesheet" href="/portfolio-v42/demo.css"><script defer src="/portfolio-v42/demo.js"></script><script>
+(()=>{
+const h=document.querySelector('body>header,#surface .site-head');
+function size(){document.documentElement.style.setProperty('--bar',h.offsetHeight+'px')}
+new ResizeObserver(size).observe(h);size();
+const key='nav-review-pos';
+if(document.getElementById('surface')){
+ document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');if(!a||!/^\/(projects|about)\//.test(a.pathname))return;
+ try{sessionStorage.setItem(key,JSON.stringify([location.hash,scrollY]))}catch{}
+ },true);
+ window.addEventListener('pageshow',e=>{
+ try{const [hash,y]=JSON.parse(sessionStorage.getItem(key)||'[]');sessionStorage.removeItem(key);
+ if(hash===location.hash&&!e.persisted)requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}))}catch{}
+ });
+}
+})();
+</script></body></html>

@@ -74,7 +74,9 @@
   }
 
   function destinationOffset() {
-    return headerHeight() + 24;
+    const bar=document.querySelector('.portfolio-toc-mobile');
+    const extra=bar && getComputedStyle(bar).position==='sticky' ? bar.offsetHeight : 0;
+    return headerHeight() + extra + 20;
   }
 
   function toggleGroup(group, open) {
