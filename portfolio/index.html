@@ -640,6 +640,7 @@ html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
       rows = ["product-design", "ai-method"].map(id => entryById.get(id));
     } else if (!entry && route !== "home") {
       rows = entries.filter(item => item.section === route);
+      if (route === "knowledge") rows.sort((a,b) => Number(b.id === "ai-method") - Number(a.id === "ai-method"));
     }
     listing.hidden = !rows.length;
     listing.replaceChildren(...rows.map(item=>{

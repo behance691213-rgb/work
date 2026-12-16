@@ -1,0 +1,16 @@
+html body > header.review > .reading-progress {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  height: 2px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: var(--highlight);
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: none;
+}
+@media print { html body > header.review > .reading-progress { display: none } }

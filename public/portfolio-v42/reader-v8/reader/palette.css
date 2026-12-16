@@ -1,0 +1,55 @@
+/* Shared detail palette. Keep the foreground and its surface paired. */
+html:root {
+  --surface:#fff;
+  --raised:#f6f5f0;
+  --ink:#131311;
+  --muted:#62605a;
+  --line:#dedcd4;
+  --marker:#f8edab;
+  --highlight:#ffe14d;
+  --focus:#6e5720;
+  --connector:#797568;
+  --gold:#896511;
+  --positive:#236041;
+  --positive-bg:#e7f2e8;
+  --warning:#854407;
+  --warning-bg:#fff0dc;
+  --danger:#942a31;
+  --danger-bg:#fbe8e6;
+  --subtle:#e8e5da;
+  --chart-mid:#898478;
+  --chart-light:#b8b2a2;
+}
+html:root[data-theme="paper"] {
+  --surface:#f8f1e3;
+  --raised:#efe6d2;
+  --ink:#2b2219;
+  --muted:#6b5c4a;
+  --line:#dfd3bc;
+  --marker:#f3e6b5;
+  --connector:#82735e;
+  --gold:#815a0e;
+  --subtle:#e3d6ba;
+}
+html:root[data-theme="dark"] {
+  color-scheme:dark;
+  --surface:#302f2c;
+  --raised:#3a3935;
+  --ink:#f4f1e6;
+  --muted:#c3bfb4;
+  --line:#666257;
+  --marker:#584a25;
+  --highlight:#e8cf5e;
+  --focus:#e8cf5e;
+  --connector:#ada999;
+  --gold:#efd16c;
+  --positive:#a8e5be;
+  --positive-bg:#253f32;
+  --warning:#ffca91;
+  --warning-bg:#503621;
+  --danger:#ffb7b3;
+  --danger-bg:#542c30;
+  --subtle:#4b4942;
+  --chart-mid:#aaa493;
+  --chart-light:#787365;
+}

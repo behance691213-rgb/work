@@ -1,0 +1,42 @@
+html:has(#reader-chapters[open]){overflow:hidden}
+body dialog#reader-chapters{
+ width:min(100%,580px);height:min(76dvh,710px);max-height:calc(100dvh - 24px);
+ inset:0;margin:auto auto 0;padding:0 0 env(safe-area-inset-bottom);border:none;
+ border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink);
+ box-shadow:0 -10px 60px rgb(0 0 0/.12);overflow:hidden;transition:translate .2s ease-out;
+ font:400 16px/1.5 var(--ui,system-ui)
+}
+body dialog#reader-chapters[open]{display:flex;flex-direction:column;animation:show-chapters .2s ease-out}
+@keyframes show-chapters{from{transform:translateY(24px);opacity:.65}}
+body #reader-chapters[open].dragging{transition:none;animation:none}
+body #reader-chapters::backdrop{background:rgba(12,12,10,.38)}
+#reader-chapters .sheet-top{touch-action:none;user-select:none;-webkit-user-select:none;flex:none;border-bottom:1px solid var(--line);padding:9px 14px 8px 20px}
+#reader-chapters .grip{width:34px;height:4px;border-radius:8px;background:var(--line);margin:0 auto 3px}
+#reader-chapters .sheet-row{display:flex;align-items:center;gap:6px}
+#reader-chapters #chapter-title{font:650 19px/1.45 var(--ui,system-ui);margin-right:auto}
+#reader-chapters .sheet-row button{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;min-height:44px;min-width:44px;border:none;padding:0 6px;background:transparent;box-shadow:none;color:var(--muted);font:500 14px/1.4 var(--ui,system-ui)}
+#reader-chapters .sheet-row .sheet-close{order:2;padding:0;border-radius:50%;color:var(--ink)}
+#reader-chapters .sheet-close svg{box-sizing:content-box;padding:7px;border-radius:100%;background:var(--raised)}
+#reader-chapters .sheet-row svg{margin:0}
+#reader-chapters .sheet-row button[hidden]{display:none}
+#reader-chapters nav.portfolio-toc{flex:1;min-height:0;max-height:none;padding:5px 14px 24px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overflow-anchor:none}
+#reader-chapters nav ul,#reader-chapters nav li{margin:0;padding:0;list-style:none}
+#reader-chapters nav>ul>li+li{border-top:1px solid var(--line)}
+#reader-chapters nav .portfolio-toc-group{display:flex;align-items:center;gap:0}
+#reader-chapters nav a{display:flex;flex:1;align-items:baseline;gap:10px;min-height:46px;padding:12px 10px;line-height:1.55;font-size:15px;color:var(--muted);font-weight:400;background:none;box-shadow:none;overflow-wrap:anywhere;border-radius:9px;min-width:0;text-decoration:none}
+#reader-chapters nav>ul>li>.portfolio-toc-group>a{font-size:16px;min-height:54px;font-weight:620;padding-block:15px;color:var(--ink)}
+#reader-chapters nav .portfolio-toc-number{font-size:13px;min-width:2ch;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--muted)}
+#reader-chapters nav .portfolio-toc-sub{padding:0 0 6px 12px;margin:0;border:none}
+#reader-chapters nav .portfolio-toc-sub .portfolio-toc-sub{margin:2px 0 6px 18px;border-left:1px solid var(--line);padding:0 0 0 10px}
+#reader-chapters nav .portfolio-toc-sub .portfolio-toc-sub a{font-size:14px}
+#reader-chapters nav button.portfolio-toc-toggle{display:grid;place-items:center;flex:0 0 48px;min-height:48px;width:48px;padding:0;margin:0;box-shadow:none;border:0;background:transparent;color:var(--muted)}
+#reader-chapters nav button[hidden],#reader-chapters nav [hidden]{display:none!important}
+#reader-chapters nav .portfolio-toc-icon{margin:0;transform:rotate(-45deg);transition:transform .15s ease}
+#reader-chapters nav [aria-expanded=true] .portfolio-toc-icon{transform:rotate(45deg)}
+#reader-chapters nav a[aria-current=location]{background:var(--marker);color:var(--ink);font-weight:650;box-shadow:none}
+#reader-chapters nav a[aria-current] .portfolio-toc-number{color:inherit}
+#reader-chapters nav a[aria-current]::after{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;align-self:center;margin-left:auto}
+#reader-chapters nav :is(button,a):active{background-color:var(--raised)}
+@media(min-width:700px){body dialog#reader-chapters{margin:auto;border-radius:20px;width:540px;height:min(72dvh,680px)}}
+@media(max-height:520px){body dialog#reader-chapters{height:94dvh;max-height:94dvh}}
+@media(prefers-reduced-motion:reduce){body dialog#reader-chapters[open],#reader-chapters nav .portfolio-toc-icon{animation:none;transition:none}}
