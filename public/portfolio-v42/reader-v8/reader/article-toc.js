@@ -132,12 +132,23 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
       if (Math.abs(window.scrollY - jumpPosition) < 1) return;
       jumpPosition = undefined;
     }
+    // Hidden descendants of closed details can still expose stale layout bounds.
+    const visible = el => !el.parentElement?.closest('details:not([open])');
+    const requested = hashEntry();
+    if (requested && visible(requested.target)) {
+      const rect = requested.target.getBoundingClientRect();
+      if (rect.height && Math.abs(rect.top - destinationOffset()) < 4) {
+        markCurrent(requested);
+        return;
+      }
+    }
     const bottom = document.documentElement.scrollHeight - innerHeight;
     const line = bottom > 0 && window.scrollY >= bottom - 1 ? innerHeight : 120;
     let reading = entries[0];
     let closest = -Infinity;
     for (const entry of entries) {
       // The employment lifecycle tabs use CSS-hidden panels.
+      if (!visible(entry.target)) continue;
       const bounds = entry.target.getBoundingClientRect();
       if (bounds.height && bounds.top <= line && bounds.top >= closest) {
         closest = bounds.top;
