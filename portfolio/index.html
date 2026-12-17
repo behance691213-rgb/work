@@ -303,7 +303,7 @@ html.search-open{overflow:hidden;scrollbar-gutter:stable}
 @media(max-width:700px){.letter{font-size:16px}}
 @media(max-width:960px){.letter blockquote{font-size:18px}.portrait-layout{gap:4%}}
 @media(max-width:700px){.portrait-layout{display:flex;flex-direction:column-reverse;gap:21px;margin-top:18px}.self-photo .portrait{width:min(60vw,245px)}.letter{max-width:36rem}.letter p{margin-bottom:20px}.letter blockquote{margin:20px 0}.surface[data-page="about"] .view-title{text-align:center}.surface[data-page="about"] .inner.page-content{padding-block:22px 36px}}
-@media(prefers-reduced-motion:no-preference){.portrait-layout{animation:arrive .38s ease-out}@keyframes arrive{from{opacity:.4}to{opacity:1}}}
+
 .letter blockquote span{white-space:nowrap}.surface[data-page="about"] .site-foot .inner.home-footer{width:min(61rem,calc(100% - 2 * var(--gutter)))}@media(max-width:500px){.letter blockquote{font-size:17px;text-wrap:wrap}.letter blockquote span{display:block}}
 
 #surface[data-page="about"] #view-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -328,7 +328,24 @@ body>header.review .nav{margin:0;flex:0 1 auto}
 html body main .portfolio-toc-desktop{top:calc(var(--bar,60px) + 16px)!important}
 html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
 @media(max-width:520px){html body>header.review>div:first-child{gap:5px;min-height:54px}html body>header.review a.rv{font-size:15px}body>header.review .nav{display:none}}
-</style><link rel="stylesheet" href="/about-a03.css"><link rel="stylesheet" href="/close-controls.css"><script defer src="/close-controls.js"></script><script defer src="/about-a03.js"></script></head>
+</style><link rel="stylesheet" href="/about-a03.css"><link rel="stylesheet" href="/close-controls.css"><script defer src="/close-controls.js"></script><script defer src="/about-a03.js"></script><style>
+/* Keep the navigation independent of the reading column. */
+html{scrollbar-gutter:stable}
+#surface .site-head .header-grid{width:min(976px,calc(100% - 2 * var(--gutter)))}
+#surface #site-nav a{font-weight:600}
+#surface #page-content{padding-top:40px}
+@media (max-width:1199px),(pointer:coarse){#surface #page-content{padding-top:32px}}
+@media (max-width:700px){
+ #surface .site-head .header-grid,#surface #page-content,#surface .site-foot .inner{width:calc(100% - 40px)}
+ #surface #page-content{padding-top:24px}
+ #surface #site-nav{margin-inline:0;padding-inline:0;gap:clamp(4px,calc(7vw - 18px),12px);font-size:clamp(.75rem,calc(3.6vw - .3px),.95rem)}
+}
+@media(max-width:700px){
+ #surface #site-nav a{min-width:0;padding-inline:2px;margin-inline:-2px}
+ #surface #site-nav a:first-child{margin-left:0;padding-left:0}
+ #surface #site-nav a:last-child{margin-right:0;padding-right:0}
+}
+</style></head>
 <body>
       <main class="surface" id="surface" data-page="home">
         <header class="site-head">
@@ -479,6 +496,30 @@ html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
   const navLinks = [...nav.querySelectorAll("a[data-page]")];
 
   let focusNextPage = false;
+  let lastSection, fade;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)fade?.cancel()});
+  if ('scrollRestoration' in history) history.scrollRestoration='manual';
+  // A separate history key preserves different visits to the same section.
+  let positionKey;
+  const positions=new Map();
+  function rememberPosition(){
+    if (!positionKey) return;
+    positions.set(positionKey,scrollY);
+  }
+  window.addEventListener('scroll',rememberPosition,{passive:true});
+  window.addEventListener('pagehide',()=>{
+    rememberPosition();
+    try{for(const [key,y] of positions)sessionStorage.setItem(key,String(y))}catch{}
+  });
+  function selectPosition(){
+    const saved=history.state?.portfolioPosition;
+    positionKey=saved || 'yanghao-pos-'+(crypto.randomUUID?.() ?? Date.now()+'-'+Math.random());
+    if(!saved)history.replaceState({...history.state,portfolioPosition:positionKey},'');
+    if(positions.has(positionKey))return positions.get(positionKey);
+    try{const y=sessionStorage.getItem(positionKey);if(y!==null)return Number(y)}catch{}
+    return null;
+  }
 
   function revealCurrent(link) {
     if (!link || nav.scrollWidth <= nav.clientWidth) return;
@@ -509,6 +550,9 @@ html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
       return;
     }
     const route = entry?.section ?? (Object.hasOwn(data,key) ? key : "home");
+    const previous=lastSection;
+    lastSection=route;
+    const restore=selectPosition();
     surface.dataset.page = route;
     const [title,intro,path,note] = entry ? [entry.title,entry.description,entry.path,""] : data[route];
     const heading = byId("view-title");
@@ -532,7 +576,9 @@ html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
       else link.removeAttribute("aria-current");
     }
     requestAnimationFrame(()=>revealCurrent(nav.querySelector("[aria-current=page]")));
-    if (homeTarget) {
+    if(restore!==null){
+      window.scrollTo({top:restore,behavior:'instant'});
+    } else if (homeTarget) {
       if (focusNextPage) homeTarget.focus({preventScroll:true});
       homeTarget.scrollIntoView({block:"start"});
     } else if (aboutBlock) {
@@ -542,13 +588,19 @@ html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
       jumpToRendered(entry,chapter,focusNextPage);
     }
     focusNextPage = false;
+    if(previous && previous!==route){
+      fade?.cancel();
+      if(!reducedMotion.matches)fade=byId('page-content').animate(
+        [{opacity:.55},{opacity:1}],{duration:150,easing:'ease-out'});
+    }
   }
   document.querySelectorAll("a[data-page]").forEach(link=>link.addEventListener("click",event=>{
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (location.hash === link.hash) {
       event.preventDefault();
-      go(link.hash);
+      if(!nav.contains(link) && !link.classList.contains('brand'))go(link.hash);
     } else {
+      rememberPosition();
       focusNextPage = true;
     }
   }));
@@ -1200,17 +1252,6 @@ html body .portfolio-toc-mobile{top:var(--bar,60px)!important}
 const h=document.querySelector('body>header,#surface .site-head');
 function size(){document.documentElement.style.setProperty('--bar',h.offsetHeight+'px')}
 new ResizeObserver(size).observe(h);size();
-const key='nav-review-pos';
-if(document.getElementById('surface')){
- document.addEventListener('click',e=>{
- const a=e.target.closest('a[href]');if(!a||!/^\/(projects|about)\//.test(a.pathname))return;
- try{sessionStorage.setItem(key,JSON.stringify([location.hash,scrollY]))}catch{}
- },true);
- window.addEventListener('pageshow',e=>{
- try{const [hash,y]=JSON.parse(sessionStorage.getItem(key)||'[]');sessionStorage.removeItem(key);
- if(hash===location.hash&&!e.persisted)requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}))}catch{}
- });
-}
 })();
 </script></body>
 </html>

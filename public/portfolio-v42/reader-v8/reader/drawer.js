@@ -1,4 +1,4 @@
-window.tocCompact=matchMedia('(max-width:1023px), (pointer:coarse), (any-pointer:coarse) and (hover:none)')
+window.tocCompact=matchMedia('(width < 744px)')
 window.createChapterDrawer=function(){
  const launcher=document.createElement('button')
  launcher.className='reader-launch'
@@ -27,12 +27,16 @@ window.createChapterDrawer=function(){
   btn.setAttribute('aria-expanded',String(expanded))
   list.hidden=!expanded
  }
- const compact=window.tocCompact, side=matchMedia('(min-width:700px)'), reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const compact=window.tocCompact, slim=matchMedia('(max-width:1023px)'), reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const panel=document.querySelector('.portfolio-toc-desktop')
+ const head=document.querySelector('header')
+ const measureHead=()=>document.documentElement.style.setProperty('--toc-top',head.offsetHeight+'px')
+ measureHead()
+ new ResizeObserver(measureHead).observe(head)
  const controls='.portfolio-toc-toggle'
  const buttonOf=li=>li.querySelector(':scope > .portfolio-toc-group > button')
  function follow(root){
-   const link=root.querySelector('a[aria-current]'),short=root.querySelectorAll('a[href]').length<=12
+   const link=root.querySelector('a[aria-current]'),short=!slim.matches&&root.querySelectorAll('a[href]').length<=12
    for(const btn of root.querySelectorAll(controls))setOpen(btn,short||!!(link&&btn.closest('li').contains(link)))
  }
  window.tocFollow=follow
@@ -55,7 +59,7 @@ window.createChapterDrawer=function(){
    if(!drawer.open||drawer.classList.contains('leaving'))return
    if(reduce.matches)return close()
    drawer.classList.add('leaving')
-   const anim=drawer.animate([{translate:getComputedStyle(drawer).translate},{translate:side.matches?'100% 0':'0 100%'}],{duration:210,easing:'ease-in'})
+   const anim=drawer.animate([{translate:getComputedStyle(drawer).translate},{translate:'0 100%'}],{duration:210,easing:'ease-in'})
    anim.onfinish=()=>{if(drawer.classList.contains('leaving'))close()}
  }
  drawer.addEventListener('cancel',e=>{e.preventDefault();hide()})
@@ -98,11 +102,11 @@ window.createChapterDrawer=function(){
  function begin(x,y,area){drag={x,y,area,dist:0}}
  function move(x,y){
    if(!drag)return
-   const horizontal=side.matches,dx=x-drag.x,dy=y-drag.y,d=horizontal?dx:dy
-   if(!drag.dist&&Math.max(Math.abs(dx),Math.abs(dy))<7)return
-   if(!drag.dist&&(d<0||Math.abs(horizontal?dy:dx)>d)){drag=null;return}
+   const dx=x-drag.x,d=y-drag.y
+   if(!drag.dist&&Math.max(Math.abs(dx),Math.abs(d))<7)return
+   if(!drag.dist&&(d<0||Math.abs(dx)>d)){drag=null;return}
    drawer.classList.add('dragging');drag.dist=Math.max(0,d)
-   drawer.style.translate=horizontal?drag.dist+'px 0':'0 '+drag.dist+'px'
+   drawer.style.translate='0 '+drag.dist+'px'
  }
  function end(cancel){
    if(!drag)return
@@ -118,7 +122,7 @@ window.createChapterDrawer=function(){
  top.onpointerup=()=>end(false);top.onpointercancel=()=>end(true)
  drawer.addEventListener('touchstart',e=>{
    if(e.touches.length!==1){end(true);return}
-   if(e.target.closest('nav')&&(side.matches||tree().scrollTop<=0))begin(e.touches[0].clientX,e.touches[0].clientY,'list')
+   if(e.target.closest('nav')&&(tree().scrollTop<=0))begin(e.touches[0].clientX,e.touches[0].clientY,'list')
  },{passive:true})
  drawer.addEventListener('touchmove',e=>{
    if(drag?.area!=='list')return
@@ -158,7 +162,7 @@ window.createChapterDrawer=function(){
    if(!compact.matches)requestAnimationFrame(()=>{follow(panel);position(panel,panel.querySelector('a[aria-current]'))})
  }
  compact.addEventListener('change',layout)
- side.addEventListener('change',()=>{if(drawer.open)requestAnimationFrame(reveal)})
+ slim.addEventListener('change',()=>{if(!compact.matches)requestAnimationFrame(()=>follow(panel))})
  layout()
  window.addEventListener('scroll',()=>{
    if(bar&&compact.matches&&launcher.hidden&&!drawer.open)update(bar)

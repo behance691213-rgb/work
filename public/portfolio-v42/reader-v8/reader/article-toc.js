@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
       for (const group of groups) {
         const current = group.dataset.portfolioTocGroup === entry.group;
         group.classList.toggle('portfolio-toc-current', current);
-        if (groupChanged || current) toggleGroup(group, entries.length<=12 || current);
+        if (groupChanged || current) toggleGroup(group, (entries.length<=12 && innerWidth>=1024) || current);
       }
       for (const link of links) {
         if (link.hash === '#' + entry.id) link.setAttribute('aria-current', 'location');

@@ -20,12 +20,16 @@
  }
  @supports(height:100svh){#surface[data-page=about]{--bio-height:100svh}}
  #surface[data-page=about] .inner.page-content{width:calc(100% - 40px);padding-block:var(--bio-space) 28px}
- #profile .portrait-layout{margin:0;gap:var(--bio-space);align-items:center}
+ #profile .portrait-layout{margin:0;gap:20px;align-items:flex-start}
+ #profile .self-photo{width:fit-content;max-width:100%;text-align:center}
+ #profile .self-photo .portrait{display:block;margin:0}
  #profile .portrait{width:clamp(84px,calc(var(--bio-height) * .15 - 13.5px),96px)}
  #profile figcaption{font-size:13px;margin-top:6px}
- #profile .letter{font-size:16px;line-height:1.75;text-wrap:pretty}
- #profile .letter p:not(:last-child){margin:0 0 14px}
- #profile .letter blockquote{font-size:18px;margin:14px 0}
+ #profile .letter{width:100%;max-width:none;font-size:16px;line-height:1.75;text-wrap:wrap}
+ #profile .letter .phrase{display:inline}
+ #profile .letter p{text-align:justify;text-align-last:left;line-break:auto;word-break:normal;overflow-wrap:break-word}
+ #profile .letter p:not(:last-child){margin:0 0 16px}
+ #profile .letter blockquote{font-size:18px;margin:18px 0;text-align:left}
  #profile .letter blockquote span{display:block;width:fit-content}
 }
 html:has(#viewer[open]){overflow:hidden;overscroll-behavior:none;scrollbar-gutter:stable}
