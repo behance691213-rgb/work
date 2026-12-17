@@ -42,6 +42,32 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
   let active;
   let frame;
   let jumpPosition;
+  let pendingJump, settleTimer;
+  function cancelJump() {
+    clearTimeout(settleTimer);
+    pendingJump = undefined;
+    jumpPosition = undefined;
+  }
+  function settleJump() {
+    if (!pendingJump) return;
+    const entry = pendingJump;
+    cancelJump();
+    const top = entry.target.getBoundingClientRect().top;
+    if (top >= headerHeight() - 2 && top < innerHeight) {
+      jumpPosition = window.scrollY;
+      markCurrent(entry);
+    } else scheduleReading();
+  }
+  function awaitScrollEnd() {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleJump, 160);
+  }
+  // Keep the requested chapter selected while intermediate headings pass the header.
+  for (const event of ['wheel','touchstart','pointerdown','keydown']) {
+    window.addEventListener(event, () => {
+      if (pendingJump) cancelJump();
+    }, {passive:true});
+  }
 
   function headerHeight() {
     if (!header) return 0;
@@ -98,6 +124,10 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
 
   function selectByScroll() {
     positionLauncher();
+    if (pendingJump) {
+      awaitScrollEnd();
+      return;
+    }
     if (jumpPosition !== undefined) {
       if (Math.abs(window.scrollY - jumpPosition) < 1) return;
       jumpPosition = undefined;
@@ -147,7 +177,12 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
       focusTarget.focus({preventScroll: true});
     }
     window.scrollTo({top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - destinationOffset()), behavior: focus && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant'});
+    cancelJump();
     jumpPosition = window.scrollY;
+    if (focus && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pendingJump = entry;
+      awaitScrollEnd();
+    }
     if(focus){
       const heading=target.matches('section, article, details')?target.querySelector('summary,h2,h3,h4')||target:target;
       heading.classList.add('reader-flash');
@@ -190,7 +225,7 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
   document.addEventListener('change',scheduleReading);
   window.addEventListener('scroll', scheduleReading, {passive: true});
   window.addEventListener('resize', () => {
-    jumpPosition = undefined;
+    cancelJump();
     syncHeader();
     scheduleReading();
   });
