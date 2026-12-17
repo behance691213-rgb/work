@@ -43,7 +43,7 @@
  const compact=text=>text.replace(/\s+/g,' ').trim()
  function entries(){
   if(window.readerSource)return window.readerSource().filter(x=>x.text&&x.node.isConnected)
-  const root=document.querySelector('.book article')||get('detail')
+  const root=document.querySelector('.book article')||get('detail')||document.querySelector('main')
   const list=[],seen=new Set(),walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
   for(let n=walk.nextNode();n;n=walk.nextNode()){
    const el=n.parentElement
@@ -91,7 +91,7 @@
     }
     dialog.close()
     if(document.querySelector('.book'))return
-    if(get('detail'))e.preventDefault()
+    e.preventDefault()
     for(let p=node;p;p=p.parentElement)if(p.matches('details'))p.open=true
     requestAnimationFrame(()=>{
      const header=document.querySelector('body > header')

@@ -70,7 +70,8 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
     if (!link || !container.clientHeight) return;
     const outer = container.getBoundingClientRect();
     const item = link.getBoundingClientRect();
-    if (item.top < outer.top) container.scrollTop += item.top - outer.top - 6;
+    const visibleTop = outer.top + (container === desktop ? desktop.querySelector(".portfolio-toc-title").offsetHeight : 0);
+    if (item.top < visibleTop) container.scrollTop += item.top - visibleTop - 6;
     else if (item.bottom > outer.bottom) container.scrollTop += item.bottom - outer.bottom + 6;
   }
 
@@ -83,7 +84,7 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
       for (const group of groups) {
         const current = group.dataset.portfolioTocGroup === entry.group;
         group.classList.toggle('portfolio-toc-current', current);
-        if (groupChanged && (current || !activeBefore)) toggleGroup(group, current);
+        if (groupChanged || current) toggleGroup(group, entries.length<=12 || current);
       }
       for (const link of links) {
         if (link.hash === '#' + entry.id) link.setAttribute('aria-current', 'location');

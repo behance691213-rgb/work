@@ -60,7 +60,7 @@ for(const sec of document.querySelectorAll('.book article section')){
  entry(list,t.id,str.slice(key.length).trim(),key)
  })
 }
-const narrow=matchMedia('(max-width:1247px)')
+const narrow=window.tocCompact
 function showLaunch(){checkLauncher(mobile)}
 function reveal(){
  const a=menu.querySelector('[aria-current]')
@@ -68,7 +68,7 @@ function reveal(){
  for(let el=a.parentElement;el&&el!==menu;el=el.parentElement)el.expand?.()
  const box=sheet.open?menu:panel
  const r=a.getBoundingClientRect(),rect=box.getBoundingClientRect()
- if(r.top<rect.top||r.bottom>rect.bottom)box.scrollTop+=r.top-rect.top-box.clientHeight*.35
+ if(r.top<rect.top+(box===panel?panel.querySelector('.portfolio-toc-title').offsetHeight:0)||r.bottom>rect.bottom)box.scrollTop+=r.top-rect.top-box.clientHeight*.35
 }
 function markChapter(cur){
  menu.querySelectorAll('.portfolio-toc-current').forEach(el=>el.classList.remove('portfolio-toc-current'))
@@ -79,6 +79,7 @@ function markChapter(cur){
  const title=a?[...a.children].map(n=>n.textContent).join(' '):cur.closest('section')?.dataset.label||cur.textContent.trim().slice(0,50)
  mobile.querySelector('.portfolio-toc-mobile-current').textContent=title
  launcher.setAttribute('aria-label','章节目录，当前'+title)
+ if(!narrow.matches)window.tocFollow(panel)
  reveal()
 }
 function closeSheet(){if(sheet.open)sheet.close()}

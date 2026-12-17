@@ -1,3 +1,4 @@
+window.tocCompact=matchMedia('(max-width:1023px), (pointer:coarse), (any-pointer:coarse) and (hover:none)')
 window.createChapterDrawer=function(){
  const launcher=document.createElement('button')
  launcher.className='reader-launch'
@@ -10,7 +11,7 @@ window.createChapterDrawer=function(){
  drawer.setAttribute('aria-labelledby','chapter-title')
  drawer.innerHTML=`<div class="sheet-top"><div class="grip" aria-hidden="true"></div>
  <div class="sheet-row"><strong id="chapter-title">章节目录</strong>
- <button class="sheet-close" type="button" aria-label="关闭目录" autofocus><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg></button>
+ <button class="sheet-close" type="button" aria-label="关闭目录" autofocus><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg></button>
  <button class="sheet-locate" type="button"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 1v4m0 10v4M1 10h4m10 0h4"/><circle cx="10" cy="10" r="1" fill="currentColor"/></svg>定位当前</button>
  </div></div>`
  document.body.append(launcher,drawer)
@@ -26,72 +27,152 @@ window.createChapterDrawer=function(){
   btn.setAttribute('aria-expanded',String(expanded))
   list.hidden=!expanded
  }
- function position(link,center){
-  if(!drawer.open||!link)return
-  const nav=tree(),r=link.getBoundingClientRect(),v=nav.getBoundingClientRect()
-  if(center||r.bottom>v.bottom-10||r.top<v.top+4)
-   nav.scrollTop+=r.top-v.top-(center?(v.height-r.height)*.36:12)
+ const compact=window.tocCompact, side=matchMedia('(min-width:700px)'), reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const panel=document.querySelector('.portfolio-toc-desktop')
+ const controls='.portfolio-toc-toggle'
+ const buttonOf=li=>li.querySelector(':scope > .portfolio-toc-group > button')
+ function follow(root){
+   const link=root.querySelector('a[aria-current]'),short=root.querySelectorAll('a[href]').length<=12
+   for(const btn of root.querySelectorAll(controls))setOpen(btn,short||!!(link&&btn.closest('li').contains(link)))
+ }
+ window.tocFollow=follow
+ function position(nav,link){
+   if(!link){nav.scrollTop=0;return}
+   nav.scrollTop+=link.getBoundingClientRect().top-nav.getBoundingClientRect().top-(nav.clientHeight-link.offsetHeight)*.33
  }
  function reveal(){
-  const link=active(),nav=tree()
-  if(!nav)return
-  for(const btn of nav.querySelectorAll('.portfolio-toc-toggle')){
-   const ul=document.getElementById(btn.getAttribute('aria-controls'))
-   setOpen(btn,!!link&&!!ul&&ul.closest('li').contains(link))
-  }
-  locate.hidden=!link
-  if(!link)nav.scrollTop=0
-  else position(link,true)
+   const nav=tree()
+   if(!nav)return
+   follow(nav)
+   locate.hidden=!active()
+   position(nav,active())
  }
- drawer.querySelector('.sheet-close').onclick=close
+ const go=document.createElement('button')
+ go.type='button';go.className='locate-desktop';go.innerHTML=locate.innerHTML
+ panel.querySelector('.portfolio-toc-title').append(go)
+ go.onclick=()=>{follow(panel);position(panel,panel.querySelector('a[aria-current]'))}
+ function hide(){
+   if(!drawer.open||drawer.classList.contains('leaving'))return
+   if(reduce.matches)return close()
+   drawer.classList.add('leaving')
+   const anim=drawer.animate([{translate:getComputedStyle(drawer).translate},{translate:side.matches?'100% 0':'0 100%'}],{duration:210,easing:'ease-in'})
+   anim.onfinish=()=>{if(drawer.classList.contains('leaving'))close()}
+ }
+ drawer.addEventListener('cancel',e=>{e.preventDefault();hide()})
+ drawer.addEventListener('close',()=>{
+   drawer.classList.remove('leaving','dragging')
+   drawer.style.translate=''
+   if(drawer.open)return
+   for(const el of triggers)el.setAttribute('aria-expanded','false')
+ })
+ const x=drawer.querySelector('.sheet-close')
+ x.onclick=hide
  locate.onclick=()=>{reveal();active()?.focus({preventScroll:true})}
  drawer.addEventListener('click',e=>{
-  const btn=e.target.closest('.portfolio-toc-toggle')
-  if(btn&&btn.getAttribute('aria-expanded')==='true'){
-   const li=btn.closest('li'),nav=tree()
-   const topBefore=btn.getBoundingClientRect().top
-   for(const sib of li.parentElement.children)if(sib!==li)setOpen(sib.querySelector(':scope > .portfolio-toc-group > button'),false)
-   nav.scrollTop+=btn.getBoundingClientRect().top-topBefore
-   const r=btn.getBoundingClientRect(),v=nav.getBoundingClientRect()
-   if(r.bottom>v.bottom-110||r.top<v.top)nav.scrollTop+=r.top-v.top-12
-  }
-  if(e.target===drawer){
+   if(e.target!==drawer)return
    const r=drawer.getBoundingClientRect()
-   if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)close()
-  }
+   if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)hide()
  })
- let drag=null
+ function onTree(e){
+   const a=e.target.closest('a[aria-current]')
+   if(a&&drawer.open&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation();hide();return}
+   const btn=e.target.closest(controls)
+   if(!btn)return
+   e.preventDefault();e.stopPropagation()
+   const li=btn.closest('li'),nav=drawer.open?tree():panel
+   const open=btn.getAttribute('aria-expanded')!=='true',y=btn.getBoundingClientRect().top
+   if(open&&nav.querySelectorAll('a[href]').length>12){
+     for(const sibling of li.parentElement.children)if(sibling!==li){
+       setOpen(buttonOf(sibling),false)
+       sibling.querySelectorAll(controls).forEach(b=>setOpen(b,false))
+     }
+   }
+   setOpen(btn,open)
+   nav.scrollTop+=btn.getBoundingClientRect().top-y
+   const r=btn.getBoundingClientRect(),v=nav.getBoundingClientRect()
+   if(open&&(r.bottom>v.bottom-95||r.top<v.top+4))nav.scrollTop+=r.top-v.top-(drawer.open?10:55)
+   if(open&&!reduce.matches)document.getElementById(btn.getAttribute('aria-controls')).animate([{opacity:.4,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:190})
+ }
+ for(const root of [panel,drawer])root.addEventListener('click',onTree,true)
+ let drag
+ function begin(x,y,area){drag={x,y,area,dist:0}}
+ function move(x,y){
+   if(!drag)return
+   const horizontal=side.matches,dx=x-drag.x,dy=y-drag.y,d=horizontal?dx:dy
+   if(!drag.dist&&Math.max(Math.abs(dx),Math.abs(dy))<7)return
+   if(!drag.dist&&(d<0||Math.abs(horizontal?dy:dx)>d)){drag=null;return}
+   drawer.classList.add('dragging');drag.dist=Math.max(0,d)
+   drawer.style.translate=horizontal?drag.dist+'px 0':'0 '+drag.dist+'px'
+ }
+ function end(cancel){
+   if(!drag)return
+   if(!cancel&&drag.dist>68)hide()
+   else drawer.style.translate=''
+   drawer.classList.remove('dragging');drag=null
+ }
  top.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.target.closest('button')||e.button!==0)return
-  drag={y:e.clientY,id:e.pointerId}
-  top.setPointerCapture(e.pointerId)
-  drawer.classList.add('dragging')
+   if(!e.isPrimary||e.button!==0||e.target.closest('button'))return
+   top.setPointerCapture(e.pointerId);begin(e.clientX,e.clientY,'top')
  })
- top.addEventListener('pointermove',e=>{
-  if(drag?.id===e.pointerId)drawer.style.translate='0 '+Math.max(0,e.clientY-drag.y)+'px'
- })
- function end(e){
-  if(drag?.id!==e.pointerId)return
-  if(e.type==='pointerup'&&e.clientY-drag.y>68)close()
-  drag=null;drawer.classList.remove('dragging');drawer.style.translate=''
- }
- for(const name of ['pointerup','pointercancel','lostpointercapture'])top.addEventListener(name,end)
+ top.onpointermove=e=>{if(drag?.area==='top')move(e.clientX,e.clientY)}
+ top.onpointerup=()=>end(false);top.onpointercancel=()=>end(true)
+ drawer.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1){end(true);return}
+   if(e.target.closest('nav')&&(side.matches||tree().scrollTop<=0))begin(e.touches[0].clientX,e.touches[0].clientY,'list')
+ },{passive:true})
+ drawer.addEventListener('touchmove',e=>{
+   if(drag?.area!=='list')return
+   move(e.touches[0].clientX,e.touches[0].clientY)
+   if(drag?.dist&&e.cancelable)e.preventDefault()
+ },{passive:false})
+ drawer.ontouchend=()=>{if(drag?.area==='list')end(false)}
+ drawer.ontouchcancel=()=>{if(drag?.area==='list')end(true)}
+ const triggers=[]
  function connect(button,afterOpen){
-  button.setAttribute('aria-controls',drawer.id)
-  button.setAttribute('aria-haspopup','dialog')
-  button.addEventListener('click',e=>{
-   e.preventDefault()
-   if(!drawer.open)drawer.showModal()
-   afterOpen()
-   reveal()
-   if(e.detail===0)active()?.focus({preventScroll:true})
-   else drawer.querySelector('.sheet-close').focus({preventScroll:true})
-  })
+   triggers.push(button)
+   button.setAttribute('aria-controls',drawer.id)
+   button.setAttribute('aria-haspopup','dialog')
+   button.setAttribute('aria-expanded','false')
+   button.addEventListener('click',e=>{
+     e.preventDefault()
+     if(drawer.open||!compact.matches)return
+     drawer.classList.remove('leaving','dragging');drawer.style.translate=''
+     drawer.showModal()
+     triggers.forEach(t=>t.setAttribute('aria-expanded','true'))
+     afterOpen();reveal()
+     if(e.detail===0&&active())active().focus({preventScroll:true})
+     else x.focus({preventScroll:true})
+   })
  }
+ let bar,tid
+ const watchSearch=()=>{
+   const search=document.getElementById("search-dialog")
+   if(search)new MutationObserver(()=>{if(bar&&!search.open)update(bar)}).observe(search,{attributes:true,attributeFilter:["open"]})
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watchSearch,{once:true})
+ else watchSearch()
+ function layout(){
+   document.documentElement.classList.toggle('toc-wide',!compact.matches)
+   close()
+   if(bar)update(bar)
+   if(!compact.matches)requestAnimationFrame(()=>{follow(panel);position(panel,panel.querySelector('a[aria-current]'))})
+ }
+ compact.addEventListener('change',layout)
+ side.addEventListener('change',()=>{if(drawer.open)requestAnimationFrame(reveal)})
+ layout()
+ window.addEventListener('scroll',()=>{
+   if(bar&&compact.matches&&launcher.hidden&&!drawer.open)update(bar)
+   if(launcher.hidden||drawer.open)return
+   launcher.classList.add('quiet');clearTimeout(tid)
+   tid=setTimeout(()=>launcher.classList.remove('quiet'),360)
+ },{passive:true})
  function update(mobile){
-  const small=mobile.getClientRects().length>0
-  launcher.hidden=!small||mobile.getBoundingClientRect().bottom>document.querySelector('header').offsetHeight+8
-  if(!small)close()
+   if(!bar&&window.IntersectionObserver){
+     const observer=new IntersectionObserver(()=>update(mobile),{rootMargin:"-64px 0px 0px 0px"})
+     observer.observe(mobile)
+   }
+   bar=mobile
+   launcher.hidden=!compact.matches||!mobile.getClientRects().length||mobile.getBoundingClientRect().bottom>document.querySelector('header').offsetHeight+8
  }
  return {launcher,drawer,connect,update}
 }
