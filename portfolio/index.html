@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>杨浩作品集 | 产品经理</title>
+<title>杨浩</title>
 <script>
 (() => {
   try {
@@ -573,7 +573,7 @@ html{scrollbar-gutter:stable}
     renderListing(route,entry);
     byId("section-note").textContent = note;
     byId("section-note").hidden = !note || !listing.hidden;
-    document.title = route === "home" ? "杨浩作品集 | 产品经理" : title+" | 杨浩作品集";
+    document.title = route === "home" ? "杨浩" : title+" | 杨浩作品集";
     for (const link of navLinks) {
       if (link.dataset.page === route) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
