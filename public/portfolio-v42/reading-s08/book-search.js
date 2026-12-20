@@ -96,7 +96,7 @@
     requestAnimationFrame(()=>{
      const header=document.querySelector('body > header')
      const y=node.getBoundingClientRect().top-header.getBoundingClientRect().bottom-20
-     if(!node.closest('.table-wrap.is-long'))window.scrollBy({top:y,behavior:'instant'})
+     window.scrollBy({top:y,behavior:'instant'})
      if(!matchMedia('(prefers-reduced-motion:reduce)').matches)node.animate([{backgroundColor:'var(--marker)'},{backgroundColor:'transparent'}],{duration:1500})
     })
    }

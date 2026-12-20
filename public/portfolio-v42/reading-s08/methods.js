@@ -37,9 +37,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 const drawer=q('#reader-chapters'),launcher=q('.reader-launch')
 let y=scrollY
 const counters=all('.portfolio-toc-title,#chapter-title').map(el=>{const s=document.createElement('span');s.className='s4pct';el.append(s);return s})
-function report(){let p=Math.max(0,Math.min(100,Math.round(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))));counters.forEach(n=>n.textContent=p+'%')}
-addEventListener('scroll',()=>{if(Math.abs(y-scrollY)>7){launcher.classList.toggle('up4',y>scrollY&&scrollY>240);y=scrollY}report()},{passive:true})
-new ResizeObserver(report).observe(document.body)
 for(const nav of all('#reader-chapters nav,.portfolio-toc-desktop nav'))nav.append(button('↑ 返回顶部','home4',()=>{if(drawer.open)drawer.close();history.replaceState({},'',location.pathname);window.scrollTo({top:0,behavior:'instant'});launcher.classList.remove('up4')}))
 })
 })()

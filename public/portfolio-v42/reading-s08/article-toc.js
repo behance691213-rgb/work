@@ -235,7 +235,7 @@ document.addEventListener('DOMContentLoaded',()=>{(() => {
   });
   document.addEventListener('toggle',scheduleReading,true);
   document.addEventListener('change',scheduleReading);
-  window.addEventListener('scroll', scheduleReading, {passive: true});
+  document.addEventListener('readframe',selectByScroll);
   window.addEventListener('resize', () => {
     cancelJump();
     syncHeader();

@@ -164,12 +164,6 @@ window.createChapterDrawer=function(){
  compact.addEventListener('change',layout)
  slim.addEventListener('change',()=>{if(!compact.matches)requestAnimationFrame(()=>follow(panel))})
  layout()
- window.addEventListener('scroll',()=>{
-   if(bar&&compact.matches&&launcher.hidden&&!drawer.open)update(bar)
-   if(launcher.hidden||drawer.open)return
-   launcher.classList.add('quiet');clearTimeout(tid)
-   tid=setTimeout(()=>launcher.classList.remove('quiet'),360)
- },{passive:true})
  function update(mobile){
    if(!bar&&window.IntersectionObserver){
      const observer=new IntersectionObserver(()=>update(mobile),{rootMargin:"-64px 0px 0px 0px"})

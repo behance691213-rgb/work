@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded',()=>{(()=>{
   }
   function schedule(){
     clearTimeout(pending);
-    pending=setTimeout(save,260);
+    pending=setTimeout(save,50);
   }
   function restore(state){
     if(!state||state.hash!==location.hash)return;
@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded',()=>{(()=>{
     clearTimeout(pending);
     if(history.state?.reader?.hash!==location.hash)save();
   });
-  document.addEventListener('scroll',schedule,{passive:true,capture:true});
+  document.addEventListener('readsettled',schedule);document.addEventListener('scroll',e=>{if(e.target!==document&&e.target.matches?.('.reader-table'))schedule()},{passive:true,capture:true});
   document.addEventListener('toggle',schedule,true);
   document.addEventListener('change',schedule);
   document.addEventListener('click',e=>{

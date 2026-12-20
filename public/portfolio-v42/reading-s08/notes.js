@@ -231,7 +231,7 @@ document.addEventListener('click',e=>{
  if(book&&dest.closest('.book')===book){if(location.hash!==a.hash)history.pushState(null,'',a.hash);jump(dest,true)}
  else{history.pushState(null,'',a.hash);route()}}
 })
-window.onpopstate=route;window.onscroll=scheduleUpdate;window.onresize=()=>{release();scheduleUpdate()};
+window.onpopstate=route;document.addEventListener('readframe',update);window.onresize=()=>{release();scheduleUpdate()};
 window.addEventListener('load',()=>{if(location.hash&&chosen){const anchor=document.getElementById(location.hash.slice(1));if(anchor)jump(anchor)}})
 new ResizeObserver(scheduleUpdate).observe(readingBook.querySelector('article'))
 window.addEventListener('pageshow',scheduleUpdate)

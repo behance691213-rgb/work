@@ -12,7 +12,7 @@ function store(){
  const data={page:point(),y:scrollY,w:innerWidth,active:folds().flatMap((x,i)=>x.open?[i]:[]),tabs:many('main input[type=radio]:checked').map(x=>x.id).filter(Boolean)}
  try{sessionStorage.setItem(key,JSON.stringify(data))}catch{}
 }
-addEventListener('scroll',()=>{clearTimeout(pending);pending=setTimeout(store,165)},{passive:true})
+document.addEventListener('readsettled',store)
 addEventListener('pagehide',store)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)store()})
 addEventListener('pageshow',e=>{

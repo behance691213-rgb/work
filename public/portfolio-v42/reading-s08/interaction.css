@@ -1,0 +1,12 @@
+html:root body main :is(.reader-table,.table-wrap,.sheet),html:root body .portfolio-reading-body .reader-table,html:root body article .table-wrap{
+ max-height:none!important;max-block-size:none!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-y:auto!important;touch-action:pan-y pan-x pinch-zoom!important
+}
+html:root body details.studyindex,html:root body details.studyindex[open]{max-height:none!important;overflow:visible!important}
+html:root body input[type=range]{touch-action:pan-y pinch-zoom!important}
+html:root body button.reader-launch:is(.up4,.up5,.upward).at-rest:not([hidden]):not(:focus-visible):not(:active){opacity:.3!important}
+@media(prefers-reduced-motion:no-preference){html body button.reader-launch{transition:opacity .2s!important}}
+html body .scene-group{border:0;border-top:1px solid var(--line,#bbb);padding:0;margin:0}
+html body .scene-group>summary{padding:14px 4px;cursor:pointer;font-size:15px}
+html body .scene-group[open]{padding-bottom:14px}
+html body .role-note{font-size:15px;line-height:1.6;border-inline-start:3px solid currentColor;text-align:left;padding:8px 14px;margin:12px 0;grid-column:1/-1}
+html body .role-note a{display:inline-block;text-decoration:underline;padding:8px 0;color:inherit}

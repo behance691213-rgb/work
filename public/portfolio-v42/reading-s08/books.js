@@ -5,10 +5,8 @@ let quick=btn('目录','quick',null);q('.top-actions').prepend(quick);bindDrawer
 menu.append(btn('↑　返回顶部','toStart',()=>{closeSheet();history.replaceState(null,'',location.pathname);release();window.scrollTo(0,0);put(book.id,'[]');q('.resume').hidden=true;update()}))
 let prev=scrollY,wait
 const labels=all('#chapter-title,.portfolio-toc-title').map(el=>{let n=document.createElement('span');n.className='s3pct';el.append(n);return n})
-function progress(){let pc=Math.round(Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))*100)+'%';labels.forEach(n=>n.textContent=pc)}
-addEventListener('scroll',()=>{if(Math.abs(prev-scrollY)>6){launcher.classList.toggle('upward',scrollY<prev&&scrollY>250);prev=scrollY}progress();clearTimeout(wait);wait=setTimeout(()=>{if(!q('dialog[open]'))save()},250)},{passive:true})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})
-progress()
+document.addEventListener('readsettled',()=>{if(!q('dialog[open]'))save()})
 all('article .table-wrap').forEach(w=>{
 const t=w.querySelector('table');if(!t||!t.tHead||!t.tBodies.length)return
 let cols=[...t.tHead.rows[0].cells].map(c=>c.textContent),rows=[...t.tBodies[0].rows];if(!rows.length)return
