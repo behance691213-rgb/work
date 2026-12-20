@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>别让屏幕里的情绪牵着走 · 思想切片 · 杨浩</title>
+<meta name="description" content="被打动是真的，但那一刻并不是生活的全貌。">
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem("yanghao-c02-theme");
+    if (["light", "paper", "dark"].includes(saved)) {
+      document.documentElement.dataset.theme = saved;
+      return;
+    }
+  } catch {}
+  document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+})();
+</script>
+<link rel="stylesheet" href="/observations/article.css">
+<script defer src="/observations/article.js"></script>
+
+</head><body>
+<header><a href="/#observations" class="back">←　返回思想切片</a><button class="theme" aria-label="切换主题" title="浅色、纸色、深色"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg></button><i></i></header>
+<main id="screen-emotions"><h1>别让屏幕里的情绪牵着走</h1><time datetime="2025-10-11">2025年10月11日</time><div class="tags"><button type="button" data-tag="情绪">#情绪</button><button type="button" data-tag="内容创作">#内容创作</button><button type="button" data-tag="媒介素养">#媒介素养</button></div><div class="story"><article><p>现实里，很多情绪可能只持续一瞬间，也可能持续一阵子。但在内容作品里面，创作者可以用文字、画面或音乐，把它放大、拉长，让观众在那个瞬间多停留一会儿。原本只是一闪而过的情绪，可能就成了整个故事最让人记住的部分。</p><p>所以，做观众也要分清两条时间线：情绪在现实里持续多久，和它在作品里被留住多久，是两回事。<mark>被打动是真的，但那一刻并不是生活的全貌。</mark>我们可以跟着故事感受一阵子，不必让它一直影响自己的生活。</p></article></div><footer><a href="/#observations">← 返回思想切片</a><a href="/observations/language/">语言之外 →</a></footer></main></body></html>
