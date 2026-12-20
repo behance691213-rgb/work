@@ -1,0 +1,83 @@
+:root{--song:"Songti SC","STSong","Noto Serif CJK SC",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;--bodytext:18px;--lead:1.9;--big:40px;--part:28px;--ch:22px;--minor:19px;--tab:16px;--space:52px;--s3brush:#ffdb4e;--soft:color-mix(in srgb,var(--ink) 4.5%,var(--bg));--max:710px}
+:root[data-theme=dark]{--s3brush:#916f09}
+@media(max-width:1050px){:root{--big:34px;--part:26px;--ch:21px;--minor:18px;--tab:15px;--space:44px;--lead:1.85}}
+@media(max-width:760px){:root{--bodytext:17px;--big:28px;--part:23px;--ch:19px;--minor:17px;--space:36px}}
+html body main.book{font-family:var(--sans);width:min(var(--max),calc(100% - 38px))!important;padding-inline:0!important;margin-inline:auto!important;overflow-wrap:break-word}
+html body>header.review.top>.shell{max-width:var(--max)!important;gap:10px}
+
+
+
+html body header button.quick{font:500 14px var(--sans)!important;display:none;white-space:nowrap;background:none;border:none;padding:0 4px;min-width:34px;min-height:42px;color:var(--ink)}
+html body #up{display:none!important}
+html body .book .hero{padding:44px 0 30px;border:0}
+
+
+html body .book .hero h1{font:700 var(--big)/1.36 var(--song)!important;letter-spacing:.01em;margin:13px 0 18px}
+html body .book .hero h1 span{display:block;font:600 var(--ch)/1.45 var(--song);color:var(--muted);margin-top:5px}
+html body .book h1 span:before{content:none}
+html body .book .hero .meta{font-size:14px;line-height:1.75;margin-top:16px}
+html body .book .hero small{font-size:13px;color:var(--muted)}
+html body .book .layout{margin-top:0}
+html body main.book article section.chapter,html body main.book article .parthead{padding:clamp(24px,3vw,32px) 0 0!important;background:none!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:none;border-radius:0;margin:var(--space) 0 0!important}
+html body main.book article section.chapter:first-child{margin-top:0!important}
+html body main.book article .parthead+.chapter{margin-top:12px!important;border:0!important;padding-top:12px!important}
+html body main.book article h2{font:700 var(--part)/1.45 var(--song)!important;letter-spacing:.01em;text-wrap:pretty;margin:0 0 20px}
+html body main.book article .chapter-head{display:flex;align-items:baseline;gap:12px;margin:0 0 20px}
+html body main.book article .chapter-head .num{flex:none;white-space:nowrap;word-break:keep-all;background:none;padding:0;font:italic 22px Georgia;color:var(--muted)}
+html body main.book article .chapter-head h3{font:700 var(--part)/1.45 var(--song)!important;text-wrap:pretty}
+html body main.book article .chapter>h3{font:650 var(--ch)/1.55 var(--sans)!important;margin:34px 0 14px;padding:0;border:none;text-wrap:pretty;display:flex;align-items:baseline;gap:.5em}
+html body main.book article .chapter>h3>span{min-width:0;flex:1}
+html body main.book article .chapter>h4{font:650 var(--minor)/1.58 var(--sans)!important;margin:26px 0 8px;text-wrap:pretty}
+html body main.book article .chapter>p,html body main.book .hero>p,html body main.book article .chapter>ul>li,html body main.book article .chapter>ol>li,html body main.book .case4>p,html body main.book .parthead>p{font:400 var(--bodytext)/var(--lead) var(--sans)!important;color:var(--ink);margin:0 0 1em;letter-spacing:normal;text-wrap:pretty}
+html body main.book#psy article p.question{color:var(--muted);font-size:var(--bodytext)!important;line-height:1.7!important;margin-top:-6px}
+html body main.book article .part-label,html body main.book article .parthead>small{font:600 14px/1.6 var(--sans);color:var(--muted);margin-bottom:16px;letter-spacing:.025em}
+html body main.book#fin article .math{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:20px 0;font:500 var(--tab)/1.95 var(--sans);font-variant-numeric:tabular-nums;overflow:auto;text-wrap:pretty}
+html body main.book#fin article p.insight{padding:0 0 0 16px;margin:24px 0;border:0;border-left:3px solid var(--s3brush);border-radius:0;background:none;font-size:calc(var(--bodytext) - 1px)!important}
+html body main.book#psy article h4.research{margin-top:32px}
+html body main.book#psy article h4.research:before{font-size:13px;color:var(--muted);letter-spacing:.075em;border-left:3px solid var(--s3brush);padding-left:9px;line-height:1.2;margin-bottom:10px}
+html body main.book article figure{margin:24px 0 28px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--soft)!important;padding:clamp(13px,2.5vw,22px)!important;max-width:100%;min-width:0}
+html body main.book article figure figcaption{font:400 14px/1.7 var(--sans);color:var(--muted)}
+html body main.book article .table-wrap{border:0!important;margin:8px 0 20px!important;max-height:55dvh;overflow:auto;max-width:100%;border-radius:0}
+html body main.book article .table-wrap table{min-width:100%;border-spacing:0;border-collapse:separate}
+html body main.book article .table-wrap :is(td,th){font:400 var(--tab)/1.72 var(--sans)!important;padding:10px 9px!important;vertical-align:top;border:0;border-bottom:1px solid var(--line);text-align:left}
+html body main.book article .table-wrap th{position:sticky;top:0;background:var(--soft);font-weight:650!important;z-index:1}
+html body main.book article .table-wrap td:first-child{min-width:6.5em}
+html body main.book article .table-wrap tr:last-child td{border-bottom:1px solid var(--line)}
+html body main.book article .s3rows{margin:4px 0 20px}
+.s3rows dl{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:8px;font:400 var(--tab)/1.7 var(--sans)}
+.s3rows dt{color:var(--muted)}.s3rows dd{margin:0}
+.s3tools{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;position:sticky;top:60px;background:var(--bg);padding:6px 0;z-index:4}
+html body main.book .s3tools button,html body main.book .detailzoom{min-height:38px;padding:5px 11px;border:1px solid var(--line);font:500 14px var(--sans);border-radius:8px;background:var(--bg);color:var(--ink)}
+html body main.book .detailzoom{display:block;margin:12px 0 0 auto}
+html body main.book article [hidden]{display:none!important}
+html body.focused main.book article :is(h3,h4,strong):not(figure *){text-decoration:none}
+html body.focused main.book article :is(strong,h3 span):not(figure *){background:linear-gradient(transparent 62%,var(--s3brush) 62% 91%,transparent 91%);display:inline;color:var(--ink)}
+html body.focused main.book article .chapter>p:not(.insight){color:var(--muted)}
+html body.focused main.book article .chapter>h4{border-left:3px solid var(--s3brush);padding-left:10px}
+html body main.book #focusBtn{font-size:14px;padding:9px 14px;min-height:40px}
+#reader-chapters .toStart,.portfolio-toc-desktop .toStart{border:0;border-top:1px solid var(--line);margin-top:12px;padding:14px 8px;background:none;color:var(--muted);text-align:left;width:100%;font-size:14px}
+html body .reader-launch:not([hidden]):not(.upward){visibility:hidden!important;pointer-events:none}
+html body .reader-launch.upward:not([hidden]){opacity:1!important}
+.book .resume{font-size:14px;line-height:1.5;max-width:100%;padding:10px 12px;color:var(--ink)}
+.s3pct{font:500 12px ui-monospace,monospace;margin-left:8px;color:var(--muted)}
+@media(max-width:1000px){html body header button.quick{display:inline-flex;align-items:center;justify-content:center}html body main.book .hero{padding:30px 0 24px}html body main.book article section.chapter:first-child{border:0!important;padding-top:6px!important}}
+@media(min-width:744px) and (max-width:1000px){html body dialog#reader-chapters[open]{margin:0 0 0 auto!important;height:100dvh!important;max-height:100dvh!important;width:380px!important;border-radius:0!important}#reader-chapters .grip{display:none}}
+@media(max-width:620px){html body>header.review.top>.shell{width:calc(100% - 32px)!important;gap:5px}html body main.book article .chapter-head .num{font-size:19px}html body main.book#fin article .math{padding:12px 13px}.book .reading-actions{margin:16px 0 0}html body main.book article .table-wrap :is(td,th){padding:10px 6px!important}.book article .table-wrap table{table-layout:auto}html body main.book .hero{padding-top:24px}html body main.book article .chapter>h3{margin-top:29px}}
+@media(max-width:355px){}
+#zoom .canvas figure{flex:none;max-width:none;margin:0;min-width:100%;box-sizing:border-box;padding:12px;overflow:visible}#zoom .canvas figure .figure-title{display:none}
+#zoom .canvas:has(figure){display:block;width:100%;overflow:auto}
+@media(min-width:621px){html body>header.review.top>.shell .top-actions{margin-left:0!important}html body>header.review.top>.shell a#back{margin-right:0!important}}
+@media(max-width:620px){html body>header.review.top>.shell .top-actions{margin-left:auto!important}}
+
+html body main.book article .chapter>h3>span{flex:0 1 auto}
+html body main.book article .chapter>h3{word-break:normal}
+html body main.book .chapter .diagram-grid,.book figure .node{min-width:0;overflow-wrap:anywhere}
+#zoom .canvas figure h4{display:none}
+#zoom output{cursor:pointer}
+html body main.book article .chapter>p strong{font-weight:650}
+html body main.book .reading-actions{display:flex;gap:9px;flex-wrap:wrap}
+html body main.book .reading-actions button{font:500 14px var(--sans);border-radius:8px;min-height:40px;padding-inline:13px}
+html body main.book .reading-actions button.fast{background:transparent;color:var(--ink);border:1px solid var(--line)}
+html body main.book .reading-actions button.fast:hover{background:var(--soft)}
+html body main.book .s3tools{top:60px}
+@media(max-width:560px){html body main.book .s3tools{top:55px}}

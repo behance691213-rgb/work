@@ -1,0 +1,86 @@
+:root{--song5:"Songti SC","STSong","Noto Serif CJK SC",serif;--sans5:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;--text5:18px;--lh5:1.9;--h15:40px;--h25:28px;--h35:22px;--h45:19px;--table5:16px;--space5:52px;--brush5:#ffdb4e;--soft5:color-mix(in srgb,var(--ink) 4.5%,var(--surface));--width5:710px}
+:root[data-theme=dark]{--brush5:#916f09}
+@media(max-width:1050px){:root{--h15:34px;--h25:26px;--h35:21px;--h45:18px;--table5:15px;--space5:44px;--lh5:1.85}}
+@media(max-width:760px){:root{--text5:17px;--h15:28px;--h25:23px;--h35:19px;--h45:17px;--space5:36px}}
+html body.s5 main,html body.s5 .hero>.wrap{width:min(var(--width5),calc(100% - 38px))!important;max-width:none!important;padding-inline:0!important;margin-inline:auto!important;font-family:var(--sans5)}
+html body.s5>header.review.top>.shell{max-width:var(--width5)!important;gap:10px}
+
+
+
+html body.s5 header button.quick5{display:none;white-space:nowrap;background:none;border:0;padding:0 4px;min-width:36px;min-height:42px;color:var(--ink);font:500 14px var(--sans5)!important}
+html body.s5 header.review.top .top-actions,html body.s5 header.review.top a#back.rv{margin-inline:0!important}
+
+
+html body.lims .hero{padding:0;border:none;background:none}
+html body.lims .hero>.wrap{display:block;padding-block:38px 0}
+html body.lims .hero .book5{font:600 16px/1.5 var(--sans5);margin:0 0 10px;color:var(--ink);letter-spacing:0}
+html body.flex5 main{padding-top:38px}
+html body.s5 h1{font:700 var(--h15)/1.42 var(--song5)!important;letter-spacing:.005em;margin:0 0 18px;text-wrap:balance;max-width:none;color:var(--ink)}
+html body.lims h1 span{display:block;color:inherit;font:inherit}
+html body.flex5 main>h2.subline{font:600 var(--h35)/1.55 var(--song5);color:var(--muted);margin:0 0 16px;border:0;padding:0}
+html body.s5 :is(main>.lead,.hero .intro,.portfolio-reading-body>section>p,.section-head>p:not(.label),.card>p:not(.note),.rules li,.pair article>p){font:400 var(--text5)/var(--lh5) var(--sans5)!important;color:var(--ink);margin:0 0 1em;letter-spacing:normal;max-width:none;text-wrap:pretty}
+html body.s5 :is(.actions,.actions5){display:flex;gap:9px;margin:20px 0 12px;flex-wrap:wrap}
+html body.s5 :is(.actions,.actions5) a,html body.s5 .resume5:not([hidden]){display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);min-height:44px;padding:8px 14px;background:var(--surface);color:var(--ink);font:550 14px/1.55 var(--sans5);border-radius:9px;text-decoration:none}
+html body.s5 :is(.actions,.actions5) a:first-child{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+html body.s5 .resume5[hidden]{display:none!important}
+html body.s5 .resume5:not([hidden]){font-weight:400;margin-bottom:10px;background:var(--soft5)}
+html body.s5 .outputs{font:400 14px/1.7 var(--sans5);color:var(--muted);margin:17px 0}
+html body.s5 .hero-flow{background:none;border:0;border-block:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 0;gap:0;box-shadow:none}
+html body.s5 .hero-flow .flow-arrow{display:none}
+html body.lims .hero-flow .flow-card{border:0;border-left:1px solid var(--line);border-radius:0;padding:0 8px;background:none;margin:0;display:block;text-align:center}
+html body.lims .hero-flow .flow-card:first-child{border:none}
+html body.lims .hero-flow .flow-card b{display:block;font:650 16px/1.6 var(--sans5);color:var(--ink)}
+html body.lims .hero-flow .flow-card span{display:block;font:400 14px/1.6 var(--sans5);color:var(--muted);margin-top:4px}
+html body.s5 .portfolio-reading-body>section{padding:28px 0 0!important;border:0!important;border-top:1px solid var(--line)!important;background:none;border-radius:0;box-shadow:none;margin:var(--space5) 0 0!important}
+html body.s5 .portfolio-reading-body>section:first-child{margin-top:0!important;border-top:none!important;padding-top:5px!important}
+html body.s5 .portfolio-reading-body h2{font:700 var(--h25)/1.48 var(--song5)!important;letter-spacing:0;text-wrap:pretty;margin:0 0 20px;color:var(--ink);padding:0;border:0}
+html body.s5 .portfolio-reading-body :is(h3.sub,h3[data-portfolio-toc-target],.section-head+h3){font:650 var(--h35)/1.55 var(--sans5)!important;letter-spacing:0;text-wrap:pretty;margin:28px 0 14px}
+html body.s5 .portfolio-reading-body :is(.card h3,.pane h4,h4:not(.demo *)){font:650 var(--h45)/1.55 var(--sans5)!important;text-wrap:pretty}
+html body.s5 .portfolio-reading-body .section-head .label{font:500 14px/1.7 var(--sans5);letter-spacing:.05em;color:var(--muted);margin:0 0 9px}
+html body.s5 .portfolio-reading-body :is(.card,.panel,.demo){padding:0;background:none;border:0;border-radius:0;box-shadow:none;min-width:0}
+html body.s5 .portfolio-reading-body :is(.formula,.scope,.result,.viewpoint article){background:var(--soft5);border:0;border-radius:10px;padding:16px;margin:16px 0;overflow-wrap:anywhere}
+html body.s5 .portfolio-reading-body .formula{font:500 var(--table5)/1.9 var(--sans5);font-variant-numeric:tabular-nums;color:var(--ink)}
+html body.s5 .portfolio-reading-body .note{font:400 14px/1.8 var(--sans5);color:var(--muted)}
+html body.lims .standard-detail>div{background:none;padding:14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+html body.lims .standard-detail>div:last-child{border:0;border-left:3px solid var(--brush5);padding:0 0 0 14px;margin:12px 0 16px}
+html body.lims .standard-detail :is(dt,dd),html body.lims .record p{font:400 var(--table5)/1.8 var(--sans5);color:var(--ink)}
+html body.lims .standard-detail dt{font-weight:650;margin-bottom:6px}
+html body.lims fieldset.switcher{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0;width:100%;margin:0;overflow:visible}
+html body.lims .switcher .switch-label{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 3px;margin:0;width:100%;min-width:0;min-height:48px;font:550 15px/1.45 var(--sans5);border-radius:8px;word-break:normal}
+html body.lims .switcher .switch-label small{font-size:13px}
+html body.lims .switcher .panes{grid-column:1/-1;width:100%;min-width:0}
+html body.lims .record{border-radius:9px;background:var(--soft5);border:0;padding:0 14px}
+html body.lims .record summary{font:600 var(--table5)/1.7 var(--sans5);padding:14px 0}
+html body.lims .record p{padding:0 0 15px;margin:0}
+html body.s5 .portfolio-reading-body .reader-table{width:100%;max-width:100%;border:0;border-block:1px solid var(--line);border-radius:0;max-height:min(62dvh,620px);overflow:auto;margin:6px 0 24px;scrollbar-width:thin;padding:0}
+html body.s5 main .reader-table table{display:table!important;border-collapse:separate;border-spacing:0;table-layout:auto;width:100%;min-width:510px;margin:0}
+html body.s5 main .reader-table[data-cols="2"] table{min-width:100%!important;table-layout:fixed}
+html body.s5 main .reader-table[data-cols="4"] table{min-width:620px}
+html body.s5 main .reader-table[data-cols="5"] table{min-width:670px}
+html body.lims main .reader-table table.total-table{min-width:490px}
+html body.s5 main .reader-table thead{display:table-header-group!important;position:static!important;clip:auto!important}
+html body.s5 main .reader-table tbody{display:table-row-group!important}
+html body.s5 main .reader-table tr{display:table-row!important;margin:0;border:0;padding:0}
+html body.s5 main .reader-table :is(td,th){display:table-cell!important;font:400 var(--table5)/1.7 var(--sans5)!important;letter-spacing:0;text-align:left;padding:10px 9px!important;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:normal!important;vertical-align:top;color:var(--ink);width:auto}
+html body.s5 main .reader-table td:before{display:none!important;content:none!important}
+html body.s5 main .reader-table thead th{position:sticky;top:0;z-index:3;background:var(--raised)!important;font-weight:650!important}
+html body.s5 main .reader-table.wide5 tr>:first-child{position:sticky;left:0;z-index:2;width:clamp(95px,29vw,152px);background:var(--surface);box-shadow:1px 0 var(--line)}
+html body.s5 main .reader-table.wide5 thead tr>:first-child{z-index:5}
+html body.s5 main .reader-table[data-cols="2"] tr>:first-child{width:34%}
+html body.s5 main .reader-table tr.reader-current>*{background:var(--marker)!important}
+html body.s5 main .reader-strip{margin:12px 0 0}
+html body.s5 main .reader-action{font:500 14px var(--sans5);min-height:38px;border-radius:8px}
+html body.s5 main .reader-hint{font:400 13px var(--sans5)}
+html body.s5 main .reader-enlarge{display:block;margin:15px 0 6px auto}
+html body.s5 .reader-launch:not([hidden]):not(.up5){visibility:hidden!important;pointer-events:none}
+html body.s5 .reader-launch.up5:not([hidden]){opacity:1!important}
+.s5pct{font:500 12px ui-monospace,monospace;color:var(--muted);margin-left:6px}
+html body.s5 .portfolio-toc .home5{width:100%;border:none;border-top:1px solid var(--line);padding:14px 4px;background:none;text-align:left;font:500 14px var(--sans5);color:var(--muted)}
+html body.flex5 main figure .business-graph{width:100%!important;min-width:0!important;height:auto}
+html body.flex5 main figure{border:0;box-shadow:none;background:var(--soft5);border-radius:10px;padding:10px 6px}
+html body.flex5 main .demo :is(input,select){font-size:16px;min-width:0}
+html body.flex5 main .demo :is(.fields,.result,form,form>div,.grid,.sheet){min-width:0;max-width:100%}
+html body.flex5 main .demo button{min-height:42px}
+@media(max-width:1000px){html body.s5 header button.quick5{display:inline-flex;align-items:center;justify-content:center}html body.lims .hero>.wrap,html body.flex5 main{padding-top:28px}}
+@media(min-width:744px) and (max-width:1000px){html body dialog#reader-chapters[open]{margin:0 0 0 auto!important;height:100dvh!important;max-height:100dvh!important;width:380px!important;border-radius:0!important}#reader-chapters .grip{display:none}}
+@media(max-width:620px){html body.s5>header.review.top>.shell{width:calc(100% - 32px)!important;gap:5px!important}html body.s5 header.review.top .top-actions{margin-left:auto!important}html body.s5 :is(.actions,.actions5) a{padding:7px 10px}html body.lims h1{font-size:clamp(22px,6.65vw,28px)!important}html body.lims .hero-flow .flow-card{padding:0 4px}html body.lims .hero-flow .flow-card span{font-size:13px;text-wrap:balance}html body.lims .hero-flow .flow-card b{font-size:14px}html body.lims .switcher .switch-label{font-size:14px;line-height:1.45;padding:7px 2px}html body.lims .switcher .switch-label[for^=standard]{text-wrap:balance;word-break:break-all}html body.lims .switcher .switch-label[for^=standard]::first-line{font-weight:600}html body.s5 main .reader-table[data-cols="2"] :is(td,th){padding:9px 6px!important}html body.s5 main .demo form{display:block}}

@@ -1,0 +1,17 @@
+
+html:not(.toc-wide) body header.review.top button:is(.quick,.quick4,.quick5){display:inline-flex!important;align-items:center;justify-content:center;min-width:38px;min-height:44px;white-space:nowrap}
+html body .reader-launch{white-space:nowrap!important;width:auto!important;min-width:82px;flex-shrink:0}
+@media(min-width:744px){
+html:not(.toc-wide) body dialog#reader-chapters[open]{inset:0 0 0 auto!important;margin:0 0 0 auto!important;height:100dvh!important;max-height:100dvh!important;width:380px!important;max-width:90vw!important;border-radius:0!important}
+#reader-chapters .grip{display:none}
+}
+html body dialog#search-dialog.compact-search{max-height:calc(min(100dvh,var(--visible-height,100dvh)) - 8px)!important}
+html body dialog#search-dialog.compact-search #matches{min-height:0;overflow-y:auto;max-height:calc(min(100dvh,var(--visible-height,100dvh)) - 105px)}
+
+
+html:root:not([data-theme=dark]) body>header.review>.reading-progress{background:#a47500!important}
+
+html body header.review.top .top-actions{margin-left:auto!important}
+@media(max-width:620px){
+ html body header.review.top #back.rv{display:inline-flex!important;white-space:nowrap;align-items:center;font-size:14px;min-height:44px}
+}
