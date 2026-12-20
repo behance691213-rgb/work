@@ -28,7 +28,7 @@ dialog button:focus-visible,dialog a:focus-visible{outline:2px solid var(--muted
 .tabs [aria-pressed=true]{font-weight:650;color:var(--ink)}
 #view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px var(--pad);position:relative}
 .tabs:not([hidden])+#view{padding-top:9px}
-#poster{max-height:100%;max-width:100%;display:block;cursor:zoom-in;box-shadow:0 0 0 1px #75634226,0 5px 15px #2918000e}
+#poster{max-height:100%;max-width:100%;display:block;cursor:zoom-in;box-shadow:none}
 #zoom{position:absolute;inset:0;width:100%;cursor:zoom-in;min-height:0}
 .controls{margin:0 var(--pad);padding:9px 0 calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:15px;gap:12px}
 .controls>*:last-child{margin-left:auto;font-weight:600}
@@ -55,13 +55,12 @@ textarea:focus{border-bottom-color:var(--ink)}
 }
 @media(max-width:360px){#sheet{--pad:14px}.controls button,.controls a{gap:3px}.controls svg{width:16px}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-.controls:has(#pen[hidden]):has(#send[hidden]){justify-content:center}.controls:has(#pen[hidden]) #send{margin-left:0}.controls:has(#pen[hidden]){justify-content:space-around}#edit .row{justify-content:space-between;padding-bottom:5px}
+#edit .row{justify-content:space-between;padding-bottom:5px}
 #edit{overflow:auto;flex:none;max-height:60%}.choices{display:flex;justify-content:space-between;border-block:1px solid var(--line);margin-bottom:10px}.choices label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;cursor:pointer}.choices input{appearance:none;width:34px;height:20px;border-radius:14px;margin:0;background:var(--line);cursor:pointer}.choices input:checked{background:var(--gold)}.choices input:before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin:3px;background:var(--ink);transition:transform .16s}.choices input:checked:before{transform:translateX(14px)}
 @media(max-height:490px){.choices{margin:0}.choices label{min-height:36px}textarea{height:38px;padding:5px 0}#edit .row{display:none}}
 
 #status:empty{display:none}#status{font-size:13px;text-align:center}
 #retry{align-self:center}
-#large .bottom{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:6px 18px max(6px,env(safe-area-inset-bottom));background:#111c;color:white;font-size:13px}
 #big{max-width:100%;width:auto;max-height:none}
 #scroll{padding:56px 0 65px}
 #save[aria-disabled=true]{opacity:.5;pointer-events:none}
@@ -73,16 +72,62 @@ textarea:focus{border-bottom-color:var(--ink)}
 #sheet.compact #view{padding-block:4px}
 #edit .actions button{flex-shrink:0}
 @media(max-width:730px){#sheet{bottom:var(--rise,0px);max-height:var(--vh,94dvh)}}
+
+.copy{min-width:0}h1{overflow-wrap:anywhere}h1:empty{min-height:1.3em}
+#sheet #edit{max-height:none;overflow:visible}
+#sheet[open] #edit .row{display:flex;justify-content:space-between;align-items:baseline;min-height:24px}
+#sheet textarea{border:0;border-bottom:1px solid var(--line);border-radius:0;outline:none;font:18px/26px var(--song);height:45px;padding:7px 0 10px;white-space:pre;overflow:auto}
+#sheet textarea:focus{border-color:var(--ink)}
+#count{font:15px/1.2 "DIN Alternate","DIN 1451",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#count.bad{color:#a13520}#sheet .actions{padding-top:5px}
+#sheet .choices{margin-bottom:14px}
+#sheet #reset{color:var(--muted);font-size:14px}
+#sheet #done{padding:0 5px}#sheet #done mark{padding:0 5px}
+#detail{display:none;max-width:100%;width:100%;height:auto;box-shadow:none}
+#sheet.writing #poster{display:none}
+#sheet.writing #detail{display:block;animation:reveal .2s ease-out}
+#sheet.writing #view{overflow:hidden;padding:0 var(--pad);flex:0 0 auto;margin:15px 0}
+#sheet.writing[open]{height:fit-content;transition:bottom .15s ease}
+#sheet.writing .choices{display:none}
+#sheet.writing #edit{padding-bottom:6px}
+#sheet.writing .top{min-height:48px}
+#sheet.writing #view{max-height:calc(var(--vh,100dvh) - 183px)}
+#sheet.writing #detail{max-height:100%;object-fit:contain}
+#sheet:not(.writing) #poster{animation:reveal .22s ease-out}
+@keyframes reveal{from{opacity:.5;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){#sheet *{animation:none!important;transition:none!important}}
+#sheet.compact:not(.writing) .top{min-height:44px;padding:0}
+#sheet.compact:not(.writing) .choices{margin-bottom:3px}
+#sheet.compact #edit{padding-bottom:3px}
+#sheet.writing.compact #view{margin:7px 0}
+#sheet.writing.compact{top:auto;margin:auto auto 0;bottom:var(--rise);max-height:var(--vh)}
+#sheet.writing.compact .top{display:none}
+#sheet.writing.compact #view{max-height:calc(var(--vh) - 142px)}
+#sheet.writing.compact #detail{width:100%;height:min(22vw,calc(var(--vh) - 142px),108px);object-fit:contain;object-position:center 65%}
+@media(max-width:730px){#sheet:not(.writing){height:min(92dvh,780px)}}
+#big{-webkit-touch-callout:default;user-select:auto}
+
+#sheet .controls{justify-content:center;padding:6px 0 calc(7px + env(safe-area-inset-bottom))}
+#sheet .controls #save{-webkit-tap-highlight-color:transparent;justify-content:center;width:100%;font-size:17px;margin:0;min-height:48px;letter-spacing:.04em}
+#save span{padding:0 6px}
+#pen{margin-left:auto;width:44px;justify-content:center}
+#pen svg{width:21px;height:21px}
+#sheet:not(.writing) #view{padding-block:10px}
+#sheet:not(.writing){height:min(900px,96dvh)}
+#scroll{padding:calc(54px + env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom))}
+#large #big{width:min(100%,1080px);margin:auto}
+#large #exit{right:15px}
+#sheet:not(.writing) #poster{animation:none}
 </style><article><button id="date" aria-label="查看今日黄历"><strong></strong><span></span></button><div class="copy"><b></b><h1></h1><div class="season"><mark></mark><span></span></div></div><div class="art"></div><button id="share"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>分享</button></article>
 <dialog id="sheet" aria-labelledby="title">
-<div class="top"><b id="title">分享</b><button autofocus aria-label="关闭" id="close" data-icon="x"></button></div>
+<div class="top"><b id="title">黄历卡</b><button id="pen" data-icon="pen" title="编辑卡片" aria-label="编辑卡片"></button><button autofocus aria-label="关闭" id="close" data-icon="x"></button></div>
 <div class="tabs"><button id="plain">黄历卡</button><button id="pic">节气卡</button></div>
-<div id="view"><img id="poster" alt="分享预览"><button id="zoom" aria-label="放大图片"></button></div>
+<div id="view"><canvas id="detail" width="1080" height="268" role="img" aria-label="寄语局部预览"></canvas><img id="poster" alt="分享预览"><button id="zoom" aria-label="放大图片"></button></div>
 <div id="status" role="status"></div><button id="retry" hidden>重新生成</button>
-<div class="controls"><button id="pen" data-icon="pen">编辑卡片</button><a id="save" data-icon="save" download><span>保存图片</span></a><button id="send" data-icon="send" hidden><mark>分享</mark></button></div>
-<div id="edit" hidden><div class="choices"><label>显示二维码<input type="checkbox" id="qr"></label><label>显示日期<input type="checkbox" id="when"></label></div><div class="row"><label for="words">分享文案</label><span id="count"></span></div><textarea id="words" placeholder="留空可隐藏短句" rows="2" enterkeyhint="done"></textarea><div class="actions"><button id="reset">恢复默认</button><button id="cancel">取消</button><button id="done"><mark>完成</mark></button></div></div>
+<div class="controls"><a id="save" class="primary" download><span>保存与分享</span></a></div>
+<div id="edit" hidden><div class="choices"><label>显示二维码<input type="checkbox" id="qr"></label><label>显示日期<input type="checkbox" id="when"></label></div><div class="row"><label for="words">卡片寄语</label><span id="count"></span></div><textarea id="words" placeholder="留空可隐藏寄语" aria-describedby="count" rows="1" enterkeyhint="done"></textarea><div class="actions"><button id="reset">恢复默认</button><button id="cancel">取消</button><button id="done"><mark>完成</mark></button></div></div>
 </dialog>
-<dialog id="large" aria-label="大图预览"><button id="exit" aria-label="关闭大图" data-icon="x"></button><div id="scroll"><img id="big" alt="分享图片大图"></div><div class="bottom"><span id="help"></span><a id="download" download>下载原图</a></div></dialog>
+<dialog id="large" aria-label="大图预览"><button id="exit" aria-label="关闭大图" data-icon="x"></button><div id="scroll"><img id="big" alt="分享图片大图"></div></dialog>
 `;
 const engine={};(function(){/*MIT License
 
@@ -146,7 +191,7 @@ function calculate(key){
 }
 let day,model
 function choose(key){
- model=calculate(key);day=key;const {y,m,d,week,lunar,term,festival,word,l}=model
+ if(day!==key)confirmed=undefined;model=calculate(key);day=key;const {y,m,d,week,lunar,term,festival,word,l}=model
 
  const special=!!assets[festival]
  $('strong').textContent=d
@@ -188,18 +233,21 @@ function drawQR(g,x,y,size){
 }
 const seg=window.Intl?.Segmenter?new Intl.Segmenter('zh',{granularity:'grapheme'}):null;
 const glyphs=s=>seg?Array.from(seg.segment(s),x=>x.segment):Array.from(s);
-let lastURL='',timer,wantZoom=false,finished=-1,sending=false,timeout
-const save=$('#save'),send=$('#send'),stage=$('#zoom'),download=$('#download')
-sheet.addEventListener('close',()=>{wantZoom=false;edit.blur()})
+let lastURL='',timer,finished=-1,sending=false,timeout
+const save=$('#save'),stage=$('#zoom'),label=$('#save span')
+const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
+let nativeShare=false
+function setAction(){label.textContent=nativeShare?'保存与分享':'保存图片'}
+sheet.addEventListener('close',()=>{edit.blur()})
 function busy(flag){
- save.setAttribute('aria-disabled',flag);send.disabled=flag||sending;stage.setAttribute('aria-busy',flag)
- if(flag){save.removeAttribute('href');download.removeAttribute('href')}
+ save.setAttribute('aria-disabled',flag);if(flag)label.textContent='正在生成…';else setAction();stage.setAttribute('aria-busy',flag)
+ if(flag){save.removeAttribute('href')}
 }
 function warn(txt){$('#status').textContent=txt}
 function available(){return finished===drawId&&!!lastURL}
 function failed(id){
  if(id!==drawId||finished===id)return
- ++drawId;clearTimeout(timeout);wantZoom=false;busy(true)
+ ++drawId;clearTimeout(timeout);busy(true)
  $('#poster').removeAttribute('src');$('#retry').hidden=false
  warn('图片生成失败，已保留编辑内容。')
 }
@@ -256,7 +304,7 @@ function renderCard(id){
  }
  }else{
  const {y,m,d,s,l,week,lunar,next}=model,n=next.getSolar(),sans='"PingFang SC","Noto Sans CJK SC",sans-serif'
- ctx.fillStyle=paper;ctx.fillRect(0,0,1080,1920);ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.strokeRect(26,26,1028,1868);ctx.lineWidth=2;ctx.strokeRect(33,33,1014,1854)
+ ctx.fillStyle=paper;ctx.fillRect(0,0,1080,1920);ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.strokeRect(10,10,1060,1900);ctx.lineWidth=2;ctx.strokeRect(17,17,1046,1886)
  const t=(v,x,y,size,align='left',font=serif,max=945)=>{ctx.fillStyle=ink;ctx.textAlign=align;ctx.textBaseline='middle';ctx.font=size+'px '+font;ctx.fillText(v,x,y,max)}
  const r=(v,y,size,font=serif)=>t(v,1015,y,size,'right',font)
  ctx.fillStyle=ink;for(const h of [167,482,790,919,1008,1094,1210,1350,1740])ctx.fillRect(65,h,950,3)
@@ -281,57 +329,70 @@ function renderCard(id){
  const color=cur.date&&j+1===d?paper:ink
  text(j+1,x,yy-step*.20,Math.min(39,step*.49),color,'date','center');text(label,x,yy+step*.23,Math.min(29,step*.38),color,sans,'center')
  }
- text(word,67,1813,39);
+ text(word,67,1813,46);
  }
 
  if(cur.qr){
    if(art&&model.festival==='冬至')drawQR(ctx,884,1244,5)
    else drawQR(ctx,art?900:884,art?1270:1752,4)
  }
- $('#count').textContent=glyphs(cur.word).length+' / 16'
+ const len=glyphs(cur.word).length;
+ $('#count').textContent=len+' / 16';$('#count').classList.remove('bad')
+ if(!art)$('#detail').getContext('2d').drawImage(c,0,1652,1080,268,0,0,1080,268)
+
  const name=(art?model.festival:'黄历')+'-'+day+'.png',spec='PNG　'+c.width+' × '+c.height
- timeout=setTimeout(()=>failed(id),10000)
- timer=setTimeout(()=>{
-  if(id!==drawId)return
-  try{c.toBlob(async blob=>{
-   if(id!==drawId)return
-   if(!blob?.size||blob.type!=='image/png')return failed(id)
-   let url
-   try{
-    url=URL.createObjectURL(blob)
-    const check=new Image();check.src=url;await check.decode()
-    if(id!==drawId){URL.revokeObjectURL(url);return}
-    if(check.naturalWidth!==c.width||check.naturalHeight!==c.height)throw Error()
-    try{currentFile=new File([blob],name,{type:'image/png'})}catch{currentFile=null}
-    clearTimeout(timeout)
-    const old=lastURL;lastURL=url
-    save.download=download.download=name
-    $('#poster').src=save.href=download.href=url
-    send.hidden=true;try{send.hidden=!(currentFile&&navigator.share&&navigator.canShare?.({files:[currentFile]}))}catch{};save.classList.toggle('primary',send.hidden)
-    finished=id;busy(false);warn('')
-    if(old)setTimeout(()=>URL.revokeObjectURL(old),3000)
-    if(wantZoom&&sheet.open){wantZoom=false;fullSize()}
-   }catch{if(url&&url!==lastURL)URL.revokeObjectURL(url);failed(id)}
-  },'image/png')}catch{failed(id)}
- },65)
+ if(editing){
+   if(sheet.classList.contains('writing'))return;
+   const preview=c.toDataURL('image/png');
+   if(!preview.startsWith('data:image/png;'))throw Error();
+   $('#poster').src=preview;
+   return
+ }
+ const url=c.toDataURL('image/png');
+ if(!url.startsWith('data:image/png;'))throw Error();
+ lastURL=url;
+ save.download=name;
+ $('#poster').src=save.href=url;
+ try{
+   const binary=atob(url.split(',')[1]),bytes=new Uint8Array(binary.length);
+   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+   currentFile=new File([bytes],name,{type:'image/png'})
+ }catch{currentFile=null}
+ nativeShare=false
+ try{nativeShare=!!(touch&&currentFile&&navigator.share&&navigator.canShare?.({files:[currentFile]}))}catch{}
+ finished=id;busy(false);warn('')
 }
+let confirmed;
 function defaults(){return {word:model.word,date:true,qr:true}}
+function focusMode(on){sheet.classList.toggle('writing',on&&!art);fit()}
+edit.onfocus=()=>focusMode(true)
+edit.onblur=()=>{focusMode(false);if(editing&&ready)$('#poster').src=c.toDataURL('image/png')}
+sheet.addEventListener('pointerdown',e=>{
+ if(root.activeElement===edit && e.target.closest("button")){e.preventDefault();return}
+ if(root.activeElement===edit && !e.target.closest('button,textarea,label,input')){e.preventDefault();edit.blur()}
+})
+
 
 let editing=false,original,drag=null
 function view(a){
- art=a;cur=draft[art?'art'+day:day]??=defaults()
+ art=a;cur=draft[art?'art'+day:day]??={...defaults(),word:art?model.word:(confirmed??model.word)}
+ $('#done').disabled=false;edit.removeAttribute('aria-invalid');edit.blur();focusMode(false);
  edit.value=cur.word;$('#qr').checked=cur.qr;$('#when').checked=cur.date
  $('#plain').setAttribute('aria-pressed',!art);$('#pic').setAttribute('aria-pressed',art)
  $('.tabs').hidden=!model.special||editing
  $('.controls').hidden=editing;$('#edit').hidden=!editing
- $('#title').textContent=editing?'编辑卡片':'分享'
+ $('#pen').hidden=editing;$('#title').textContent=editing?'编辑卡片':art?'节气卡':'黄历卡'
  stage.hidden=editing
  paint()
 }
 $('#pen').onclick=()=>{original={...cur};editing=true;view(art)}
 function cancel(){Object.assign(cur,original);editing=false;view(art)}
 $('#cancel').onclick=cancel
-$('#done').onclick=()=>{editing=false;view(art)}
+$('#done').onclick=()=>{if($('#done').disabled)return;const raw=edit.value;
+ edit.blur();
+ const finalText=(edit.value||raw).replace(/[\r\n]+/g,' ').trim();
+ if(glyphs(finalText).length>16){update();return}
+ cur.word=finalText;if(!art){confirmed=finalText;$('h1').textContent=confirmed}editing=false;view(art)}
 sheet.oncancel=e=>{if(editing){e.preventDefault();cancel()}}
 sheet.addEventListener('close',()=>{editing=false;for(const k of Object.keys(draft))delete draft[k]})
 async function openSheet(a){sync();const key=day;await Promise.all([artwork,document.fonts.load('104px CardSong','立冬').catch(()=>{}),document.fonts.load('28px date').catch(()=>{})]);if(key!==day||node.dataset.page!=='home')return;ready=true;view(a&&model.special);if(!sheet.open)sheet.showModal();sheet.scrollTop=0;fit()}
@@ -341,45 +402,37 @@ $('#share').onclick=()=>openSheet(model.special);$('#date').onclick=()=>openShee
 $('#close').onclick=()=>sheet.close();$('#pic').onclick=()=>view(true);$('#plain').onclick=()=>view(false);
 $('#reset').onclick=()=>{Object.assign(cur,defaults());view(art)};
 for(let key of ['qr','date'])$(key==='date'?'#when':'#qr').onchange=e=>{cur[key]=e.target.checked;paint()};
-function update(){if(glyphs(edit.value).length>16)edit.value=glyphs(edit.value).slice(0,16).join('');cur.word=edit.value;paint()}
-edit.oncompositionstart=()=>{++drawId;clearTimeout(timeout);clearTimeout(timer);busy(true);warn('输入完成后自动更新图片')};edit.oninput=e=>{if(!e.isComposing)update()};edit.oncompositionend=update;edit.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)edit.blur()};
-const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
-function fullSize(fallback=false){
- if(!available()){if($('#retry').hidden){wantZoom=true;warn('正在生成大图…')}return}
- $('#help').textContent=(fallback?'请保存后转发。':'')+(touch?'长按图片保存到相册，或下载原图。':'下载原图后可在其他应用中使用。')
+function update(){
+ let val=edit.value.replace(/[\r\n]+/g,' ');if(val!==edit.value)edit.value=val
+ const n=glyphs(val).length;$('#done').disabled=n>16;edit.setAttribute('aria-invalid',String(n>16))
+ if(n>16){$('#count').classList.add('bad');$('#count').textContent='超出 '+(n-16)+' 字　'+n+' / 16';return}
+ cur.word=val;paint()
+}
+edit.oncompositionstart=()=>{if(!editing)return;++drawId;clearTimeout(timeout);clearTimeout(timer);busy(true);warn('输入完成后自动更新图片')};edit.oninput=e=>{if(editing)update()};edit.oncompositionend=()=>{if(editing)update()};edit.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();edit.blur()}};
+stage.onclick=()=>{
+ if(!available())return
  $('#big').src=lastURL
- if(!zoom.open)zoom.showModal()
+ zoom.showModal()
+ $('#scroll').scrollTop=0
 }
-stage.onclick=()=>fullSize()
-$('#exit').onclick=()=>zoom.close()
-zoom.onclick=e=>{if(e.target===zoom||e.target===$('#scroll')||e.target===$('#big'))zoom.close()}
+zoom.onclick=()=>zoom.close()
 zoom.onclose=()=>$('#big').removeAttribute('src')
-async function shareLatest(){
- if(sending||!available())return
- const id=drawId,file=currentFile
- sending=true;send.disabled=true
- try{
-  if(file&&typeof navigator.share==='function'&&navigator.canShare?.({files:[file]})){
-   await navigator.share({files:[file]})
-   if(id===drawId)warn('已调用系统分享，原图已保留。')
-   return
-  }
- }catch(e){
-  if(id!==drawId)return
-  if(e.name==='AbortError'){warn('已取消分享，编辑内容已保留。');return}
- }finally{sending=false;send.disabled=!available()}
- if(id===drawId&&sheet.open)fullSize(true)
+save.onclick=async e=>{
+ if(!available()||sending){e.preventDefault();return}
+ if(!nativeShare)return
+ e.preventDefault()
+ const id=drawId
+ sending=true;save.setAttribute('aria-disabled','true')
+ try{await navigator.share({files:[currentFile]})}
+ catch(err){
+   if(id===drawId&&err.name!=='AbortError'){
+     nativeShare=false;setAction();warn('系统分享不可用，请点「保存图片」下载。')
+   }
+ }finally{sending=false;save.setAttribute('aria-disabled',!available())}
 }
-send.onclick=shareLatest
-save.onclick=e=>{
- if(!available()){e.preventDefault();return}
- if(touch||!('download' in save)){e.preventDefault();fullSize()}
- else warn('如未下载，请点开大图后保存。')
-}
-download.onclick=e=>{if(!available())e.preventDefault()}
-sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)sheet.close()}});
+sheet.addEventListener('click',e=>{if(e.target===sheet&&!editing){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)sheet.close()}});
 
-function fit(){let v=window.visualViewport;if(v){sheet.classList.toggle("compact",v.height<530||v.height<innerHeight*.8);sheet.style.setProperty('--vh',v.height+'px');sheet.style.setProperty('--rise',Math.max(0,innerHeight-v.height-v.offsetTop)+'px')}}
+function fit(){let v=window.visualViewport;if(v){sheet.style.setProperty('--visual-top',v.offsetTop+'px');sheet.classList.toggle("compact",v.height<530||v.height<innerHeight*.8);sheet.style.setProperty('--vh',v.height+'px');sheet.style.setProperty('--rise',Math.max(0,innerHeight-v.height-v.offsetTop)+'px')}}
 window.visualViewport?.addEventListener('resize',fit);window.visualViewport?.addEventListener('scroll',fit);fit();
 
 const bar=$('.top');bar.onpointerdown=e=>{if(innerWidth>730||e.target.closest('button'))return;drag=e.clientY;bar.setPointerCapture(e.pointerId)}
