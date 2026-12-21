@@ -206,10 +206,9 @@ function choose(key){
 }
 const sheet=$('#sheet'),zoom=$('#large'),edit=$('#words'),draft={},c=document.createElement('canvas'),ctx=c.getContext('2d');
 let art=false,cur,ready=false,drawId=0,currentFile;
-const assets=Object.assign(Object.fromEntries(Object.keys(banks).map(k=>[k,null])),{"立冬": "/huangli-v1/lidong.webp", "小雪": "/huangli-v1/xiaoxue.webp", "大雪": "/huangli-v1/daxue.webp", "冬至": "/huangli-v1/dongzhi.webp", "小寒": "/huangli-v1/xiaohan.webp", "大寒": "/huangli-v1/dahan.webp"})
-const layouts={
-立冬:[940,150,822,117,-1],小雪:[540,98,540,240,0],大雪:[555,154,430,117,-1],
-冬至:[940,150,816,116,-1],小寒:[149,780,280,735,1],大寒:[161,147,295,115,1]}
+const terms={"立春":{"i":0,"p":["v",938,138],"quote":"冰开一线，水动无声","hou":["东风解冻","蛰虫始振","鱼陟负冰"],"url":"/huangli-v1/lichun.webp"},"雨水":{"i":1,"p":["v",936,305],"quote":"一檐细雨，半阶新绿","hou":["獭祭鱼","候雁北","草木萌动"],"url":"/huangli-v1/yushui.webp"},"惊蛰":{"i":2,"p":["h",262,1060],"quote":"雷过空山，桃开一树","hou":["桃始华","仓庚鸣","鹰化为鸠"],"url":"/huangli-v1/jingzhe.webp"},"春分":{"i":3,"p":["v",150,150],"quote":"燕穿两岸，风满一帆","hou":["元鸟至","雷乃发声","始电"],"url":"/huangli-v1/chunfen.webp"},"清明":{"i":4,"p":["h",258,125],"quote":"云开石径，桐花照野","hou":["桐始华","田鼠化为鴽","虹始见"],"url":"/huangli-v1/qingming.webp"},"谷雨":{"i":5,"p":["v",963,126],"quote":"新萍合水，一隙藏天","hou":["萍始生","鸣鸠拂其羽","戴胜降于桑"],"url":"/huangli-v1/guyu.webp"},"立夏":{"i":6,"p":["v",920,780],"quote":"一藤越墙，满院初夏","hou":["蝼蝈鸣","蚯蚓出","王瓜生"],"url":"/huangli-v1/lixia.webp"},"小满":{"i":7,"p":["h",260,119],"quote":"青黄相间，麦穗微低","hou":["苦菜秀","靡草死","麦秋至"],"url":"/huangli-v1/xiaoman.webp"},"芒种":{"i":8,"p":["h",826,122],"quote":"秧针入水，田埂生风","hou":["螳螂生","鵙始鸣","反舌无声"],"url":"/huangli-v1/mangzhong.webp"},"夏至":{"i":9,"p":["h",398,1080],"quote":"浓阴覆地，蝉响当空","hou":["鹿角解","蜩始鸣","半夏生"],"url":"/huangli-v1/xiazhi.webp"},"小暑":{"i":10,"p":["v",185,1020],"quote":"长廊无语，竹影先斜","hou":["温风至","蟋蟀居壁","鹰始挚"],"url":"/huangli-v1/xiaoshu.webp"},"大暑":{"i":11,"p":["h",556,131],"quote":"骤雨横江，一舟破白","hou":["腐草为萤","土润溽暑","大雨时行"],"url":"/huangli-v1/dashu.webp"},"立秋":{"i":12,"p":["v",921,824],"quote":"满树犹青，一叶翻银","hou":["凉风至","白露降","寒蝉鸣"],"url":"/huangli-v1/liqiu.webp"},"处暑":{"i":13,"p":["h",258,134],"quote":"谷铺庭院，日影渐长","hou":["鹰乃祭鸟","天地始肃","禾乃登"],"url":"/huangli-v1/chushu.webp"},"白露":{"i":14,"p":["v",144,145],"quote":"露悬苇末，雁过长汀","hou":["鸿雁来","玄鸟归","群鸟养羞"],"url":"/huangli-v1/bailu.webp"},"秋分":{"i":15,"p":["v",925,140],"quote":"水退石出，两岸平秋","hou":["雷始收声","蛰虫坯户","水始涸"],"url":"/huangli-v1/qiufen.webp"},"寒露":{"i":16,"p":["h",254,135],"quote":"石冷苔深，菊黄一隅","hou":["鸿雁来宾","雀入大水为蛤","菊有黄华"],"url":"/huangli-v1/hanlu.webp"},"霜降":{"i":17,"p":["v",925,141],"quote":"霜染高枝，叶落成径","hou":["豺乃祭兽","草木黄落","蛰虫咸俯"],"url":"/huangli-v1/shuangjiang.webp"},"立冬":{"i":18,"p":["v",932,150],"quote":"水岸初凝，枝头犹暖","hou":["水始冰","地始冻","雉入大水为蜃"],"url":"/huangli-v1/lidong.webp"},"小雪":{"i":19,"p":["h",540,138],"quote":"雪落石阶，山门轻掩","hou":["虹藏不见","天气上升地气下降","闭塞而成冬"],"url":"/huangli-v1/xiaoxue.webp"},"大雪":{"i":20,"p":["v",594,137],"quote":"山川藏雪，天地归静","hou":["鹖鴠不鸣","虎始交","荔挺出"],"url":"/huangli-v1/daxue.webp"},"冬至":{"i":21,"p":["v",940,150],"quote":"寒林尽处，一阳初生","hou":["蚯蚓结","麋角解","水泉动"],"url":"/huangli-v1/dongzhi.webp"},"小寒":{"i":22,"p":["v",141,795],"quote":"寒枝交错，鹊衔新柴","hou":["雁北乡","鹊始巢","雉始雊"],"url":"/huangli-v1/xiaohan.webp"},"大寒":{"i":23,"p":["h",255,123],"quote":"湖心冰合，岭上天青","hou":["鸡始乳","征鸟厉疾","水泽腹坚"],"url":"/huangli-v1/dahan.webp"}}
+const assets=Object.fromEntries(Object.entries(terms).map(([k,m])=>[k,m.url]))
+const termFace=new FontFace('TermSong','url("/huangli-v1/terms.woff")');document.fonts.add(termFace)
 let artwork=Promise.resolve()
 function setupArt(){
  const target=model,key=model.festival,uri=assets[key]
@@ -220,7 +219,7 @@ function setupArt(){
  if(proof)proof.src=proofUrl
  artwork=Promise.all([img.decode(),proof?.decode()]).then(()=>{target.image=img;if(proof)target.proof=proof}).catch(()=>{
  if(model!==target)return
- assets[key]=null;choose(day);
+ target.special=false;$('.art').hidden=true;
  })
 }
 const proofUrl='/huangli-v1/dongzhi-proof.webp';
@@ -265,43 +264,42 @@ function renderCard(id){
  function text(s,x,y,size,color=ink,f=serif,align='left'){ctx.font=size+'px '+f;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y,art&&size===34?48:art?800:790)}
  let word=cur.word.trim();
  if(art){
- const k=model.festival,[x,y,tx,ty,dir]=layouts[k]||layouts['冬至']
- if(k==='冬至'){
- const song='CardSong,"Songti SC","Noto Serif CJK SC",serif'
- function line(v,x,y,size,fill,space=0){
-  ctx.font=size+'px '+song;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle=fill
-  for(const g of glyphs(v)){ctx.fillText(g,x,y);x+=ctx.measureText(g).width+space}
- }
- // Keep the approved title and phenology in the original artwork.
- ctx.drawImage(model.proof,0,0)
- function clearLayer(x,y,w,h){
-  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()
-  ctx.drawImage(model.image,0,0,1080,1440);ctx.restore()
- }
- const chars=glyphs(word.replace(/[，。、,！!？?\s]/gu,''))
- if(chars.join('')!=='寒林尽处一阳初生'){
-  clearLayer(790,89,66,377)
-  const len=chars.length>10?Math.ceil(chars.length/2):10
-  chars.forEach((v,i)=>line(v,806-Math.floor(i/len)*53,131+(i%len)*42+(chars.length===8&&i>=4?20:0),32,'#554f44'))
- }
- if(!cur.date||day!=='2026-12-22'){
-  clearLayer(61,1352,238,39)
-  if(cur.date)day.split('-').forEach((v,i)=>{line(v,[72,178,252][i],1380,23,'#bdbab1',2.5);if(i<2)line('/',[146,221][i],1380,21,'#bdbab1')})
- }
- clearLayer(882,1240,174,174)
+const g=ctx,k=model.festival,m=terms[k],{i,p:[o,x,y]}=m,v=o==='v',col=i===11?'#142837':'#292722'
+function line(s,x,y,size,space=0,color=ink,vertical=false,font='TermSong,CardSong'){
+g.fillStyle=color;g.font=size+'px '+font+', "Noto Serif CJK SC",serif';g.textAlign='center';g.textBaseline='alphabetic'
+let a=glyphs(s),width=a.reduce((w,z)=>w+g.measureText(z).width,0)+(a.length-1)*space,cur=x-width/2
+a.forEach((z,j)=>{let w=g.measureText(z).width;g.fillText(z,vertical?x:cur+w/2,y+size*.355+(vertical?j*(size+space):0));cur+=w+space})}
+
+if(i===21){
+ g.drawImage(model.proof,0,0)
+ for(const rect of [[61,1352,238,39],[882,1240,174,174],...(word===m.quote?[]:[[790,89,66,377]])]){
+ g.save();g.beginPath();g.rect(...rect);g.clip();g.drawImage(model.image,0,0,1080,1440);g.restore()}
+ if(cur.date)line(day.replaceAll('-','  /  '),176,1372,25,2.5,'#bdbab1',false,'date')
+}else{
+ line(k,x,y,104,28,col,v)
+ let light=[1,4,5,12].includes(i),foot=light?'#fff9eb':'#211f1c'
+if([0,1,4,5,6,7,8,11,12,14,15,16,17,19].includes(i)){
+ g.save();g.translate(254,1410);g.scale(1,.38);let grad=g.createRadialGradient(0,0,185,0,0,630),rgb=light?'25,32,31':'250,246,236';grad.addColorStop(0,'rgba('+rgb+',.66)');grad.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=grad;g.fillRect(-254,-700,905,800);g.restore()
+}
+
+let size=34,xx=72
+m.hou.forEach(s=>{line(s,xx+s.length*size/2,1320,size,0,foot);xx+=s.length*size+39})
+if(cur.date)line(day.replaceAll('-','  /  '),176,1372,25,2.5,foot,false,'date')
+
+}
+if(word&&!(i===21&&word===m.quote)){
+ let xx=x+(x<400?118:-118),a=glyphs(word),n=a.length
+ if(word===m.quote){
+ word.split('，').forEach((str,j)=>v?line(str,xx,y-33+j*(i===10?152:196),32,i===10?3:10,col,true):line(str,x+(j?88:-88),y+105,32,8,col))
+ }else if(v){
+ const rows=n>10||i===10&&n>8?2:1,len=Math.ceil(n/rows)
+ for(let j=0;j<rows;j++){let chunk=a.slice(j*len,(j+1)*len).join('');line(chunk,xx+j*(x<400?46:-46),y-33,i===10?30:32,i===10?5:Math.min(10,Math.floor(336/len)-32),col,true)}
  }else{
- if(dir){
- Array.from(k).forEach((v,i)=>text(v,x,y+i*130,104,ink,serif,'center'))
- const chars=glyphs(word.replace(/[，。、,！!？?\s]/gu,'')),len=chars.length>10?Math.ceil(chars.length/2):10
- chars.forEach((v,i)=>text(v,tx+dir*Math.floor(i/len)*55,ty+(i%len)*42+(chars.length===8&&i>=4?19:0),34,ink,serif,'center'))
- }else{
- text(k[0]+'　'+k[1],x,y+42,96,ink,serif,'center');text(word,tx,ty,38,ink,serif,'center')
+ const len=n>10?Math.ceil(n/2):n
+ for(let j=0;j<n;j+=len)line(a.slice(j,j+len).join(''),x,y+105+(j?43:0),32,6,col)
  }
- const hou=[0,5,10].map(i=>model.s.next(i).getLunar().getWuHou()).join('　')
- const color=k==='冬至'?'#f5f1e8':'#242420'
- text(hou,66,cur.date?1322:1352,35,color)
- if(cur.date)text(day.split('-').join('   /   '),68,1377,32,color,'date')
- }
+}
+
  }else{
  const {y,m,d,s,l,week,lunar,next}=model,n=next.getSolar(),sans='"PingFang SC","Noto Sans CJK SC",sans-serif'
  ctx.fillStyle=paper;ctx.fillRect(0,0,1080,1920);ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.strokeRect(10,10,1060,1900);ctx.lineWidth=2;ctx.strokeRect(17,17,1046,1886)
@@ -333,8 +331,10 @@ function renderCard(id){
  }
 
  if(cur.qr){
-   if(art&&model.festival==='冬至')drawQR(ctx,884,1244,5)
-   else drawQR(ctx,art?900:884,art?1270:1752,4)
+  if(art){
+   ctx.fillStyle=model.festival==='冬至'?'#e8e1d4':'#21201d'
+   matrix.forEach((row,j)=>[...row].forEach((bit,i)=>{if(bit==='1')ctx.fillRect(916+i*4,1284+j*4,4,4)}))
+  }else drawQR(ctx,884,1752,4)
  }
  const len=glyphs(cur.word).length;
  $('#count').textContent=len+' / 16';$('#count').classList.remove('bad')
@@ -363,7 +363,7 @@ function renderCard(id){
  finished=id;busy(false);warn('')
 }
 let confirmed;
-function defaults(){return {word:model.word,date:true,qr:true}}
+function defaults(){return {word:art?terms[model.festival].quote:model.word,date:true,qr:true}}
 function focusMode(on){sheet.classList.toggle('writing',on&&!art);fit()}
 edit.onfocus=()=>focusMode(true)
 edit.onblur=()=>{focusMode(false);if(editing&&ready)$('#poster').src=c.toDataURL('image/png')}
@@ -375,7 +375,7 @@ sheet.addEventListener('pointerdown',e=>{
 
 let editing=false,original,drag=null
 function view(a){
- art=a;cur=draft[art?'art'+day:day]??={...defaults(),word:art?model.word:(confirmed??model.word)}
+ art=a;cur=draft[art?'art'+day:day]??={...defaults(),word:art?terms[model.festival].quote:(confirmed??model.word)}
  $('#done').disabled=false;edit.removeAttribute('aria-invalid');edit.blur();focusMode(false);
  edit.value=cur.word;$('#qr').checked=cur.qr;$('#when').checked=cur.date
  $('#plain').setAttribute('aria-pressed',!art);$('#pic').setAttribute('aria-pressed',art)
@@ -395,10 +395,10 @@ $('#done').onclick=()=>{if($('#done').disabled)return;const raw=edit.value;
  cur.word=finalText;if(!art){confirmed=finalText;$('h1').textContent=confirmed}editing=false;view(art)}
 sheet.oncancel=e=>{if(editing){e.preventDefault();cancel()}}
 sheet.addEventListener('close',()=>{editing=false;for(const k of Object.keys(draft))delete draft[k]})
-async function openSheet(a){sync();const key=day;await Promise.all([artwork,document.fonts.load('104px CardSong','立冬').catch(()=>{}),document.fonts.load('28px date').catch(()=>{})]);if(key!==day||node.dataset.page!=='home')return;ready=true;view(a&&model.special);if(!sheet.open)sheet.showModal();sheet.scrollTop=0;fit()}
+async function openSheet(a){sync();const key=day;await Promise.all([artwork,model.special?termFace.load().catch(()=>{}):null,document.fonts.load('104px CardSong','立冬').catch(()=>{}),document.fonts.load('28px date').catch(()=>{})]);if(key!==day||node.dataset.page!=='home')return;ready=true;view(a&&model.special);if(!sheet.open)sheet.showModal();sheet.scrollTop=0;fit()}
 function sync(){if(!sheet.open&&today()!==day)choose(today())}
 setInterval(sync,15000);window.addEventListener("pageshow",sync);document.addEventListener('visibilitychange',sync);sheet.addEventListener('close',sync);
-$('#share').onclick=()=>openSheet(model.special);$('#date').onclick=()=>openSheet(false);$('article').onclick=e=>{if(!e.target.closest('button'))openSheet(model.special)};$('article').style.cursor='pointer';
+$('#share').onclick=()=>{sync();openSheet(model.special)};$('#date').onclick=()=>openSheet(false);$('article').onclick=e=>{if(!e.target.closest('button'))openSheet(model.special)};$('article').style.cursor='pointer';
 $('#close').onclick=()=>sheet.close();$('#pic').onclick=()=>view(true);$('#plain').onclick=()=>view(false);
 $('#reset').onclick=()=>{Object.assign(cur,defaults());view(art)};
 for(let key of ['qr','date'])$(key==='date'?'#when':'#qr').onchange=e=>{cur[key]=e.target.checked;paint()};
