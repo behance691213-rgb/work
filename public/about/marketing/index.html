@@ -607,12 +607,164 @@ article .eq+.eq{margin-top:-8px}
 article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:var(--ink)}
 @media(max-width:620px){article :is(td,th){padding:10px 6px}article .eq{padding:12px 13px}}
 </style>
-</head>
+<style>:root{--wire:#797568;--pig:#d7ae39}
+:root[data-theme=dark]{--wire:#ada999;--pig:#d4ad42}
+:root[data-theme=paper]{--wire:#82735e;--pig:#c49a35}
+.focus article>p.sample:not(.hit),.focus article .sample strong{color:var(--ink);background:none}
+.focus .penA,.focus article .sample strong:has(.penA){font-weight:inherit;color:inherit}
+.focus .penA{background:linear-gradient(transparent 57%,color-mix(in srgb,var(--pig) 34%,transparent) 57% 93%,transparent 93%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.focus .penC{text-decoration:underline 1px var(--gold);text-underline-offset:.23em}
+.lit .m151,.lit .m152,.lit .qzero{background:var(--mark);color:var(--ink)}
+.plate,#view04{font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);text-align:left;letter-spacing:normal}
+.plate{margin:2.3rem 0 2rem;border-block:1px solid var(--line);padding:9px 0 3px;scroll-margin-top:12px;container-type:inline-size}
+.plate figcaption,.foot,.vbar{display:flex;align-items:center;gap:12px;min-height:44px}
+.plate figcaption{font-size:16px;font-weight:600}
+.plate b,#view04 b{color:var(--gold);font:600 14px/1.5 ui-monospace,monospace}
+.plate button,#view04 button{border:0;background:none;color:var(--ink);font:inherit;min-height:44px;padding:4px;cursor:pointer;border-radius:4px}
+.plate .larger,.plate .foot button,.vbar button{color:var(--gold)!important;font-size:14px!important;font-weight:500;margin-left:auto}
+.plate .foot{justify-content:flex-end;gap:20px}
+.plate .foot button{margin:0;color:var(--muted)!important}
+.art{padding-top:15px;text-align:center}
+.art .legend,.relation{color:var(--muted);font-size:14px;text-align:left;line-height:1.8;margin:16px auto 5px;max-width:560px}
+.art .relation{padding:9px 12px;border-left:2px solid var(--gold);background:var(--panel);color:var(--ink)}
+.art a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.art svg.plot{display:block;width:100%;height:auto;max-width:414px;margin:auto;overflow:visible}
+.art svg.land{max-width:650px}
+.art svg.port{display:none}
+@container(max-width:540px){.plate svg.land{display:none}.plate svg.port{display:block}}
+.plot text{fill:var(--ink);font-size:15px;text-anchor:middle}
+.plot .sub{fill:var(--muted);font-size:13px}
+.plot .bold{font-weight:600}
+.plot path,.plot circle{fill:none;stroke:var(--wire);stroke-width:1.3;stroke-linejoin:round}
+.plot .dash,.plot .guide{stroke-dasharray:4 4}
+.plot .guide{stroke:var(--line)}
+.plot .curve,.plot .accent,.plot .dash{stroke:var(--gold)}
+.plot .curve{stroke-width:2.5}
+.plot .dot{fill:var(--gold);stroke:none}
+.plot .box,.plot g circle{fill:var(--bg)}
+.plot g,.plot g text{cursor:pointer}
+.plot g[aria-pressed=true] circle,.plot g:focus-visible circle{fill:var(--mark);stroke:var(--gold);stroke-width:2.6}
+.plot g[aria-pressed=true] text{font-weight:bold;fill:var(--gold)}
+.art button[data-k]{width:100%;border:1px solid var(--line);padding:10px 6px;font-weight:600}
+.art button[aria-pressed=true]{background:var(--mark);border-color:var(--gold)}
+.art small{display:block;color:var(--ink);font-weight:400;font-size:14px;line-height:1.7;margin-top:5px}
+.map,.target,.batch{max-width:550px;margin:auto}
+.map,.arrows{font-size:14px;color:var(--gold)}
+.map .pair,.target{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.map .pair,.map>button{margin-top:6px}
+.arrows{padding:14px 0}
+.target{align-items:center;gap:18px}
+.target button[data-k]{display:flex;text-align:left;gap:10px;align-items:baseline;font-weight:400;border-color:transparent}
+.target button[aria-pressed=true]{border-color:var(--gold)}
+.target svg.plot{max-width:285px}
+@container(max-width:500px){.plate .target{display:block}.plate .target svg{max-width:255px}}
+.batch>div,.batch button[data-k]{display:grid;grid-template-columns:repeat(4,1fr);padding:0;align-items:center;font-size:clamp(13px,4cqw,15px);min-height:56px;border:0;border-bottom:1px solid var(--line);font-weight:400}
+.batch>div{color:var(--muted)}
+.batch span:first-child{font-weight:600}
+.batch button:last-child span:last-child{color:var(--muted);background:var(--panel);border:1px dashed var(--wire);padding:5px 0}
+#view04{padding:0;width:min(96vw,960px);max-height:92dvh;border-radius:10px;overflow:hidden}
+#view04::backdrop{background:#1118}
+.vbar{padding:6px 16px;border-bottom:1px solid var(--line)}
+.canvas{max-height:calc(92dvh - 60px);overflow:auto;overscroll-behavior:contain;padding:12px 18px 22px}
+.canvas>a{display:flex;gap:18px;padding:11px 0;align-items:center;border-bottom:1px solid var(--line)}
+.canvas>a b{width:46px}
+.canvas .art{min-width:580px;padding:0 8px}
+.canvas svg.plot{max-width:610px}
+.canvas .target,.canvas .map,.canvas .batch{max-width:800px;font-size:18px}
+.canvas .target svg{max-width:400px}
+.canvas .land{max-width:850px!important}
+html:has(#view04[open]){overflow:hidden}
+@media(min-width:700px) and (max-height:520px){html.small body dialog#reader-chapters[open]{inset:auto 0 0;margin:auto auto 0;width:min(100%,580px);border-radius:18px 18px 0 0;height:90dvh}}
+.plate .foot{padding-right:4px}
+@media(max-width:600px){.plate .foot{justify-content:flex-start}}
+.target button b{white-space:nowrap;flex:none}.plate .art .target button{line-height:1.65}
+
+.focus article strong.penB{background:none;color:var(--ink)}
+.focus article strong:has(.m036){font-weight:inherit}
+.plate figcaption b,.plate .larger,.vbar button{flex:none}
+.plate .foot{padding-right:0}
+html.small .plate .foot{padding-right:94px;gap:10px;justify-content:flex-start}
+html.small .plate .foot button{white-space:nowrap}
+@container(max-width:325px){html.small .plate .foot{gap:4px;padding-right:88px}html.small .plate .foot a{font-size:12px!important}html.small .plate .foot button{font-size:13px!important;padding-inline:1px}}
+.plate .plot .sub{font-size:14px}
+.plate .plot text{font-family:var(--sans)}
+.plate .plot.land{max-width:630px}
+.plate .plot.port{max-width:385px}
+.plate .art .map button{line-height:1.65}
+@container(max-width:390px){.plate .map .pair{grid-template-columns:1fr}}
+@container(max-width:330px){.plate figcaption{font-size:14px;gap:6px}.plate .plot .sub{font-size:13px}}
+.vbar b{line-height:1.4!important}
+.canvas .map button{font-size:19px}.canvas .map small{font-size:17px}
+.canvas .map{max-width:760px}
+#view04 .canvas .legend{font-size:16px}
+.plot .guide{stroke:var(--wire)}
+@media (min-width:700px) and (max-height:520px) and (pointer:coarse){
+html.small:not(.review-tablet) body dialog#reader-chapters[open]{inset:auto 0 0!important;margin:auto auto 0!important;width:min(100%,580px)!important;height:90dvh!important;border-radius:18px 18px 0 0!important}
+html.small:not(.review-tablet) #reader-chapters .grip{display:block}
+}
+</style><style>.six text{font:15px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;text-anchor:middle;fill:var(--ink,#292722)}
+.six text.sm{font-size:13px;fill:var(--muted,#625f56)}
+.six text.hi{fill:var(--gold,#805b12);font-weight:600}
+.six text.b{font-weight:600}
+.six path,.six circle{fill:none;stroke:var(--wire,#827a6c);stroke-width:1.25;stroke-linejoin:round}
+.six .light{stroke:var(--line,#d6d1c9)}
+.six .dotted{stroke-dasharray:4 4}
+.six .heavy{stroke:var(--gold,#805b12);stroke-width:2.6}
+.six .alt{stroke:var(--ink,#292722);stroke-width:2.2;stroke-dasharray:7 4}
+.six .pt{fill:var(--gold,#805b12);stroke:none}
+.six rect{fill:none;stroke:var(--line,#d6d1c9)}
+.six .wash{fill:var(--panel,#f5f2e9);stroke:none}
+.six .ring{fill:var(--bg,#fff);cursor:pointer}
+.six [aria-pressed=true] .ring,.six g:focus-visible .ring{fill:var(--mark,#f6e5af);stroke:var(--gold,#805b12);stroke-width:2.6}
+.six g[aria-pressed=true] path{stroke:var(--gold,#805b12);stroke-width:2.5}
+.six g[aria-pressed=true] text{fill:var(--gold,#805b12);font-weight:bold}
+.six g{cursor:pointer}
+.directions,.layers{max-width:460px;margin:10px auto;display:flex;gap:4px}
+.directions button{flex:1;border-bottom:1px solid var(--line)!important;font-size:14px!important}
+.directions button[aria-pressed=true]{color:var(--gold)!important;border-color:var(--gold)!important}
+.layers{flex-direction:column;gap:0}
+.layers button[data-k]{border:1px solid transparent;font-weight:400;text-align:left;display:grid;grid-template-columns:60px 1fr;align-items:baseline;padding:8px 5px}
+.layers button[aria-pressed=true]{border-color:var(--gold)}
+.six g:focus-visible{outline:1px dotted var(--gold)}
+</style><style>
+.plot.seven text.left{text-anchor:start}
+.plot.seven text.cap{font:600 23px Georgia,serif;fill:var(--gold)}
+.plot.seven text.hi{font-weight:600;fill:var(--gold)}
+#G28{scroll-margin-top:18px}
+article table[aria-label="产品与市场增长矩阵"]{width:100%!important;min-width:100%!important;table-layout:fixed}
+article table[aria-label="产品与市场增长矩阵"] :is(td,th){min-width:0!important;width:auto!important;padding:10px 6px;white-space:normal;overflow-wrap:anywhere}
+article table[aria-label="产品与市场增长矩阵"] :is(td,th):first-child{width:calc(5em + 13px)!important;text-align:center;background:var(--soft);font-weight:600;vertical-align:middle}
+article table[aria-label="产品与市场增长矩阵"] td+td{border-left:1px solid var(--line)}
+.quad{font-weight:650;color:var(--gold)}
+article p:has(.m249){margin-block:2.6em 4em}
+.m249{display:block;margin-top:1em;font-size:1.12em;line-height:2}
+.track{max-width:530px;margin:auto;font-size:15px;text-align:left}
+.track .pair{display:grid;grid-template-columns:5em 1fr;gap:7px 8px;padding:12px 0;border-top:1px solid var(--line)}
+.track .pair:first-child{border:none;padding-top:0}
+.track .matrix{display:grid;grid-template-columns:1.18fr repeat(3,1fr);font-size:clamp(12px,4.2cqw,15px)}
+.track .matrix>*{display:grid;place-items:center;border-bottom:1px solid var(--line);min-height:48px;text-align:center}
+.track .matrix button{color:var(--gold)!important;font-weight:600!important;padding:0!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;text-decoration:underline;text-underline-offset:4px}
+.matrix .future{background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--wire) 21%,transparent) 6px 7px)}
+.track .matrix .on,.track .matrix button[aria-pressed=true]{background-color:color-mix(in srgb,var(--pig) 22%,transparent);color:var(--ink)!important}
+.track .matrix .both{outline:2px solid var(--gold);outline-offset:-2px}
+.track .key{font-size:14px;color:var(--muted);padding:12px 0}
+</style><style>
+article>h4,.focus article>h4{padding-left:0}
+.focus article>h4{box-shadow:-6px 0 var(--bg),-9px 0 var(--brush)}
+.plate .foot{flex-wrap:wrap}
+.foot .switch{min-width:6.2em}
+.reading-actions #focusBtn{min-width:116px}
+@media(max-width:410px){.reading-actions{gap:6px}.reading-actions :is(button,a),.reading-actions #focusBtn{padding-inline:6px}.reading-actions #focusBtn{min-width:100px}}
+@media(orientation:landscape){body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}header.top{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}}
+</style><style>html.small body #float.idle:not(:focus):not(:hover){visibility:hidden!important;pointer-events:none}</style><style>
+:root{--top:calc(56px + env(safe-area-inset-top,0px))}
+html body>header.review.top{padding-top:env(safe-area-inset-top,0px)!important;height:var(--top)!important;max-height:var(--top)!important}
+</style></head>
 <body><header class="review top"><div class="shell"><a class="rv" id="back" href="https://yanghao.click/#knowledge">← 返回工具箱</a><div class="top-actions"><button class="compact quick openT">目录</button><button type="button" class="detail-theme" aria-label="切换主题"></button><button id="show-search" type="button" aria-label="搜索全文" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-dialog"></button></div></div><span id="progress" class="reading-progress" aria-hidden="true"></span></header>
 <main><article>
 <section id="intro" class="hero"><small class="kicker">市场营销　顾客价值　增长管理</small><h1>营销总论与基础框架</h1><p>一笔交易为什么会发生？从顾客这一侧看，他在几个选择之间权衡，决定自己愿意付出什么。从企业这一侧看，产品、价格、渠道和沟通早在成交以前就已经影响了这次选择。交易以后，顾客的实际体验又会改变下一次决定。</p>
 <div class="meta">五篇 · 十六章 · 九十八节</div>
-<div class="reading-actions"><button id="focusBtn" aria-pressed="false">重点阅读</button><a href="#books">参考书目</a></div><button hidden id="resume"></button>
+<div class="reading-actions"><button id="focusBtn" aria-pressed="false">重点阅读</button><a href="#books">参考书目</a><button class="pick">图示速览</button></div><button hidden id="resume"></button>
 <details id="books"><summary>参考书目</summary><ul>
 <li>[1] 科特勒、凯勒、切尔内夫《营销管理》第 16 版·精简版，科特勒咨询（中国）改编。</li>
 <li>[2] 胡超《极简市场营销》。</li>
@@ -621,19 +773,19 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </details></section>
 <h2 id="第一篇-认识营销">第一篇　认识营销</h2>
 <h3 id="ch01">第 01 章　营销的本质</h3>
-<p>一笔交易中，卖方交付商品或服务，买方支付货币。沿着这笔交易往前看，卖方如何知道买方需要什么？沿着交易往后看，卖方又如何知道这些需要是否得到了满足？</p>
-<p>这两个问题把营销从成交的那一刻，延伸到交易前对需要的识别和交易后对顾客反应的了解。</p>
+<p class="sample">一笔交易中，卖方交付商品或服务，买方支付货币。沿着这笔交易往前看，卖方如何知道买方需要什么？沿着交易往后看，卖方又如何知道这些需要是否得到了满足？</p>
+<p class="sample">这两个问题把营销从成交的那一刻，延伸到交易前对需要的识别和交易后对顾客反应的了解。</p>
 <h4 id="s1-1">1.1　营销的定义与范围</h4>
-<p>营销从识别个人和社会的需要开始。面对不同的需要，组织依据什么决定优先满足哪些，又怎样满足？</p>
-<p><strong>满足需要的方式要与组织目标相一致。</strong></p>
-<p>从交换过程看，企业先要创造顾客看重的利益，再让顾客了解并获得这些利益。这项交换也会影响合作者和社会。</p>
-<p>不同顾客的需要可能彼此冲突，组织能调动的资源也有限。即使有能力提供一项服务，组织仍要判断，持续提供它能否帮助自己实现目标。决定优先服务哪一群顾客，就是在选择目标市场。</p>
-<p><strong>营销管理</strong>围绕这一选择展开。企业为选定的顾客创造、沟通和交付价值，借此吸引新顾客，维持并发展已有的顾客关系。</p>
-<p>营销的对象也很广。常见的十类对象包括产品、服务、事件、体验、人物、地点、财产、组织、信息和观念。对象不同，组织期望获得的回应也可能不同。理解营销活动，可以先看交换双方各自希望得到什么。</p>
+<p class="sample">营销从识别个人和社会的需要开始。面对不同的需要，组织依据什么决定优先满足哪些，又怎样满足？</p>
+<p class="sample"><strong><span class="penA m001">满足需要的方式要与组织目标相一致。</span></strong></p>
+<p class="sample">从交换过程看，企业先要创造顾客看重的利益，再让顾客了解并获得这些利益。这项交换也会影响合作者和社会。</p>
+<p class="sample">不同顾客的需要可能彼此冲突，组织能调动的资源也有限。即使有能力提供一项服务，组织仍要判断，持续提供它能否帮助自己实现目标。决定优先服务哪一群顾客，就是在选择目标市场。</p>
+<p class="sample"><strong class="penB m002">营销管理</strong>围绕这一选择展开。企业为选定的顾客创造、沟通和交付价值，借此吸引新顾客，维持并发展已有的顾客关系。</p>
+<p class="sample">营销的对象也很广。常见的十类对象包括产品、服务、事件、体验、人物、地点、财产、组织、信息和观念。对象不同，组织期望获得的回应也可能不同。理解营销活动，可以先看交换双方各自希望得到什么。</p>
 <h4 id="s1-2">1.2　市场与交换</h4>
-<p>“市场”有几种含义。它可以指买卖双方进行交易的场所。在经济学的语境中，它也可以指围绕某种产品或某类产品进行交易的买卖双方。</p>
-<p>在简单营销系统中，卖方的集合称为<strong>行业</strong>，买方的集合称为<strong>市场</strong>。采用这一划分，就可以从需要、产品、人口特征或地理范围等不同角度描述一群顾客。</p>
-<p>行业与市场之间有四种流动。</p>
+<p class="sample">“市场”有几种含义。它可以指买卖双方进行交易的场所。在经济学的语境中，它也可以指围绕某种产品或某类产品进行交易的买卖双方。</p>
+<p class="sample">在简单营销系统中，卖方的集合称为<strong class="penB m003">行业</strong>，买方的集合称为<strong class="penB m004">市场</strong>。采用这一划分，就可以从需要、产品、人口特征或地理范围等不同角度描述一群顾客。</p>
+<p class="sample">行业与市场之间有四种流动。</p>
 <table>
 <thead>
 <tr class="header">
@@ -664,16 +816,16 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <td>卖方了解顾客态度和购买情况</td>
 </tr>
 </tbody>
-</table>
-<p>前两项形成商品、服务与货币的交换，后两项形成双向的信息交流。<strong>销售数据记录了顾客的购买行为，顾客表达的态度则提供了他们如何看待产品或服务的信息。</strong> 两类信息共同帮助卖方认识市场。</p>
-<p>扩大观察范围，还能看到资源市场、制造商市场、中间商市场、消费者市场和政府市场之间的联系。制造商取得资源并将其转化为商品与服务，中间商参与分销，消费者既购买商品和服务，也提供劳动力。政府通过采购获得资源，向社会提供公共服务。各类市场由这些交换活动连接起来。</p>
+</table><figure class="plate" id="G01" aria-label="行业与市场的四种流动"><figcaption><b>G01</b>行业与市场的四种流动<button class="larger">放大</button></figcaption><div class="art"><svg class="plot " viewBox="0 0 340 214" xmlns="http://www.w3.org/2000/svg"><text x="36" y="102" class="bold">行业</text><text x="36" y="125" class="sub">卖方集合</text><path class="" d="M36 83V40H70 M36 143V194H70"/><text x="304" y="102" class="bold">市场</text><text x="304" y="125" class="sub">买方集合</text><path class="" d="M304 83V40H270 M304 143V194H270"/><text x="170" y="29" class="">商品与服务</text><path class="accent" d="M75 40H265 m-8 -5l8 5 -8 5"/><text x="170" y="75" class="">货币</text><path class="accent" d="M75 86H265 M83 81l-8 5 8 5"/><text x="170" y="139" class="">传播信息</text><path class="accent" d="M75 150H265 m-8 -5l8 5 -8 5"/><text x="170" y="183" class="">反馈信息</text><path class="accent" d="M75 194H265 M83 189l-8 5 8 5"/><path class="dash" d="M76 111H264"/></svg><div class="legend">在简单营销系统中，上方看商品、服务与货币的交换，下方看信息往返。箭头指向接收方。</div></div><div class="foot"><a href="#s1-2" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 1.2</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">前两项形成商品、服务与货币的交换，后两项形成双向的信息交流。<strong><span class="penA m005">销售数据记录了顾客的购买行为，顾客表达的态度则提供了他们如何看待产品或服务的信息。</span></strong> 两类信息共同帮助卖方认识市场。</p>
+<p class="sample">扩大观察范围，还能看到资源市场、制造商市场、中间商市场、消费者市场和政府市场之间的联系。制造商取得资源并将其转化为商品与服务，中间商参与分销，消费者既购买商品和服务，也提供劳动力。政府通过采购获得资源，向社会提供公共服务。各类市场由这些交换活动连接起来。</p>
 <h4 id="s1-3">1.3　新的营销环境</h4>
-<p>交换关系会随着外部条件而变化。理解这些变化，可以先看哪些力量在推动市场改变，再看消费者、企业和竞争环境分别发生了什么变化。</p>
+<p class="sample">交换关系会随着外部条件而变化。理解这些变化，可以先看哪些力量在推动市场改变，再看消费者、企业和竞争环境分别发生了什么变化。</p>
 <h5 id="四种市场力量">四种市场力量</h5>
-<p><strong>技术。</strong> 电子商务、移动通信和数据分析改变了信息的收集与传递方式。企业能够更细致地了解顾客之间的差异，并据此调整产品与沟通内容。</p>
-<p><strong>全球化。</strong> 跨地区的沟通与协作使企业可以在不同市场之间传递知识和经验。一个地区形成的创意也可能影响另一个地区的产品开发。</p>
-<p><strong>物理环境。</strong> 气候和健康状况的变化会影响生产、运输和消费活动。这些变化还可能通过市场之间的联系，波及其他行业。</p>
-<p><strong>社会责任。</strong> 营销活动的影响会超出参与交易的双方。企业在满足目标顾客需求时，还要考虑法律、伦理、环境以及消费者和社会的长期福祉。</p>
+<p class="sample"><strong class="penB m006">技术。</strong> 电子商务、移动通信和数据分析改变了信息的收集与传递方式。企业能够更细致地了解顾客之间的差异，并据此调整产品与沟通内容。</p>
+<p class="sample"><strong class="penB m007">全球化。</strong> 跨地区的沟通与协作使企业可以在不同市场之间传递知识和经验。一个地区形成的创意也可能影响另一个地区的产品开发。</p>
+<p class="sample"><strong class="penB m008">物理环境。</strong> 气候和健康状况的变化会影响生产、运输和消费活动。这些变化还可能通过市场之间的联系，波及其他行业。</p>
+<p class="sample"><strong class="penB m009">社会责任。</strong> 营销活动的影响会超出参与交易的双方。企业在满足目标顾客需求时，还要考虑法律、伦理、环境以及消费者和社会的长期福祉。</p>
 <h5 id="三方面的市场变化">三方面的市场变化</h5>
 <table>
 <thead>
@@ -697,21 +849,21 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>这些变化相互交织。顾客既能接收企业的信息，也能把自己的评价传递给其他顾客。企业对外传达的内容、实际交付的产品和顾客获得的服务，都会影响人们对企业的评价。</p>
+<p class="sample">这些变化相互交织。顾客既能接收企业的信息，也能把自己的评价传递给其他顾客。企业对外传达的内容、实际交付的产品和顾客获得的服务，都会影响人们对企业的评价。</p>
 <h4 id="s1-4">1.4　全方位营销</h4>
-<p>顾客从多种接触中认识一家企业。要理解这种认识如何形成，就要考察各项营销活动怎样相互影响。<strong>全方位营销</strong>从这种整体视角出发，考察四个相互关联的方面。</p>
+<p class="sample">顾客从多种接触中认识一家企业。要理解这种认识如何形成，就要考察各项营销活动怎样相互影响。<strong class="penB m010">全方位营销</strong>从这种整体视角出发，考察四个相互关联的方面。</p>
 <h5 id="关系营销-与谁保持长期联系">关系营销　与谁保持长期联系</h5>
-<p>企业的经营依赖顾客、员工、营销伙伴和金融领域的相关方。各方拥有不同的资源，也有各自的目标和回报预期。关系营销关注如何使这些关系长期维持，并让参与各方都能从中获益。企业与这些相关方形成的互惠关系，共同构成营销网络。</p>
+<p class="sample">企业的经营依赖顾客、员工、营销伙伴和金融领域的相关方。各方拥有不同的资源，也有各自的目标和回报预期。关系营销关注如何使这些关系长期维持，并让参与各方都能从中获益。企业与这些相关方形成的互惠关系，共同构成营销网络。</p>
 <h5 id="整合营销-各项活动如何配合">整合营销　各项活动如何配合</h5>
-<p>一项营销活动既会产生直接效果，也会影响其他活动的成效。产品、服务、分销和传播需要相互配合，让顾客理解的价值与实际获得的价值相符。各类传播活动之间的协调，是其中的一部分。</p>
+<p class="sample">一项营销活动既会产生直接效果，也会影响其他活动的成效。产品、服务、分销和传播需要相互配合，让顾客理解的价值与实际获得的价值相符。各类传播活动之间的协调，是其中的一部分。</p>
 <h5 id="内部营销-组织如何支持员工">内部营销　组织如何支持员工</h5>
-<p>企业通过招聘、培训和激励，使员工具备服务顾客的能力和意愿。同时，管理层要对服务顾客的目标形成共识，各部门也要围绕这一目标协调工作。这分别涉及组织内部的纵向联系与横向协作。</p>
+<p class="sample">企业通过招聘、培训和激励，使员工具备服务顾客的能力和意愿。同时，管理层要对服务顾客的目标形成共识，各部门也要围绕这一目标协调工作。这分别涉及组织内部的纵向联系与横向协作。</p>
 <h5 id="绩效营销-如何判断营销结果">绩效营销　如何判断营销结果</h5>
-<p>营销活动带来的结果包括财务回报和非财务影响。销售收入与盈利反映经营结果，市场份额、顾客流失率、满意度、产品质量和品牌资产则从不同角度反映市场表现。评价范围还包括企业行为对社会和环境的影响。</p>
-<p><strong>四个方面可以同时考察。</strong> 关系营销关注参与者之间的联系，整合营销关注活动之间的配合，内部营销关注组织提供的支持，绩效营销关注这些活动最终产生的结果。</p>
+<p class="sample">营销活动带来的结果包括财务回报和非财务影响。销售收入与盈利反映经营结果，市场份额、顾客流失率、满意度、产品质量和品牌资产则从不同角度反映市场表现。评价范围还包括企业行为对社会和环境的影响。</p>
+<p class="sample">四个方面可以同时考察。 关系营销关注参与者之间的联系，整合营销关注活动之间的配合，内部营销关注组织提供的支持，绩效营销关注这些活动最终产生的结果。</p>
 <h4 id="s1-5">1.5　顾客导向的组织</h4>
-<p>一线员工直接接触顾客，但他们能提供怎样的服务，取决于整个组织给予怎样的支持。</p>
-<p>比较两种组织结构图，可以看出顾客在组织中的位置如何变化。传统的层级图把高层管理者放在顶端，向下依次排列管理人员和一线员工。以顾客为中心的结构图从顾客出发，按照谁为谁提供支持来排列各个层次。</p>
+<p class="sample">一线员工直接接触顾客，但他们能提供怎样的服务，取决于整个组织给予怎样的支持。</p>
+<p class="sample">比较两种组织结构图，可以看出顾客在组织中的位置如何变化。传统的层级图把高层管理者放在顶端，向下依次排列管理人员和一线员工。以顾客为中心的结构图从顾客出发，按照谁为谁提供支持来排列各个层次。</p>
 <table>
 <thead>
 <tr class="header">
@@ -738,19 +890,19 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>沿着这张表从上往下读，可以看到顾客的需要牵涉哪些人。从下往上读，则能看到管理层的支持怎样传递到顾客身边。各级管理者也需要亲自接触顾客，了解他们的需要。</p>
-<p>顾客导向还涉及企业如何看待竞争。竞争者能够模仿彼此的产品和做法，已有的差异可能逐渐缩小。企业既要了解顾客现有的需求，也要具备提出新想法、发展新策略的能力，才能持续为顾客创造有差异的价值。</p>
-<p>从需求到交换，组织通过市场中的信息交流识别需求，依据自身目标和能力选择服务对象，再通过各部门与合作伙伴的共同工作，把承诺的价值交付给顾客。顾客的反应又为下一次判断提供了依据。</p>
-<p>下一章将从这些相互关联的工作出发，讨论营销管理如何把目标市场、价值主张与具体决策组织在一起。</p>
+<p class="sample">沿着这张表从上往下读，可以看到顾客的需要牵涉哪些人。从下往上读，则能看到管理层的支持怎样传递到顾客身边。各级管理者也需要亲自接触顾客，了解他们的需要。</p><figure class="plate" id="G03" aria-label="顾客导向组织层次"><figcaption><b>G03</b>顾客导向组织层次<button class="larger">放大</button></figcaption><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 305" class="plot land"><text x="138" y="22" class="sub">传统层级</text><text x="436" y="22" class="sub">顾客导向</text><path d="M284 5v296" class="guide"/><text x="138" y="65" class="">高层管理者</text><text x="138" y="138" class="">管理人员</text><text x="138" y="211" class="">一线员工</text><path d="M138 78v39m0 34v39" class=""/><text x="436" y="65" class="bold">顾客</text><text x="436" y="138" class="">一线员工</text><text x="436" y="211" class="">服务经理</text><text x="436" y="284" class="">高层管理者</text><path d="M436 77v39" class=""/><path d="M436 190v-39m-5 7l5 -7 5 7M436 263v-39m-5 7l5 -7 5 7" class="accent"/><path d="M474 205H582V60H460M482 278H582V205" class="dash"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 305" class="plot port"><text x="73" y="22" class="sub">传统层级</text><text x="241" y="22" class="sub">顾客导向</text><path d="M154 5v296" class="guide"/><text x="73" y="65" class="">高层管理者</text><text x="73" y="138" class="">管理人员</text><text x="73" y="211" class="">一线员工</text><path d="M73 78v39m0 34v39" class=""/><text x="241" y="65" class="bold">顾客</text><text x="241" y="138" class="">一线员工</text><text x="241" y="211" class="">服务经理</text><text x="241" y="284" class="">高层管理者</text><path d="M241 77v39" class=""/><path d="M241 190v-39m-5 7l5 -7 5 7M241 263v-39m-5 7l5 -7 5 7" class="accent"/><path d="M279 205H322V60H265M287 278H322V205" class="dash"/></svg><div class="legend">左栏自上而下读层级。右栏一线员工直接接触顾客，向上箭头表示支持，高层管理者还选聘服务经理。虚线表示管理者也直接接触顾客。</div></div><div class="foot"><a href="#s1-5" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 1.5</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">顾客导向还涉及企业如何看待竞争。竞争者能够模仿彼此的产品和做法，已有的差异可能逐渐缩小。企业既要了解顾客现有的需求，也要具备提出新想法、发展新策略的能力，才能持续为顾客创造有差异的价值。</p>
+<p class="sample">从需求到交换，组织通过市场中的信息交流识别需求，依据自身目标和能力选择服务对象，再通过各部门与合作伙伴的共同工作，把承诺的价值交付给顾客。顾客的反应又为下一次判断提供了依据。</p>
+<p class="sample">下一章将从这些相互关联的工作出发，讨论营销管理如何把目标市场、价值主张与具体决策组织在一起。</p>
 
 
 <h3 id="ch02">第 02 章　营销管理的全局</h3>
-<p>从识别顾客的需要到交付顾客想要的产品和服务，企业要作出哪些决定？</p>
-<p>企业要决定服务哪些顾客、为他们提供什么，也要考虑谁能参与其中、需要投入哪些资源。等到产品或服务进入市场，企业还要判断，实际结果是否符合预期，原先作出选择的依据是否依然成立。</p>
-<p>要做哪些工作？<a href="#s2-1">第 2.1 节</a>用八个模块概括。为谁创造什么价值，怎样兑现承诺？<a href="#s2-3">第 2.3 节</a>的市场价值地图把这些决定放在一起。怎样把决定写成计划，又怎样知道是否需要调整？<a href="#s2-5">第 2.5 节</a>和<a href="#s2-6">第 2.6 节</a>用 G-STIC 框架说明。</p>
+<p class="sample">从识别顾客的需要到交付顾客想要的产品和服务，企业要作出哪些决定？</p>
+<p class="sample">企业要决定服务哪些顾客、为他们提供什么，也要考虑谁能参与其中、需要投入哪些资源。等到产品或服务进入市场，企业还要判断，实际结果是否符合预期，原先作出选择的依据是否依然成立。</p>
+<p class="sample">要做哪些工作？<a href="#s2-1">第 2.1 节</a>用八个模块概括。为谁创造什么价值，怎样兑现承诺？<a href="#s2-3">第 2.3 节</a>的市场价值地图把这些决定放在一起。怎样把决定写成计划，又怎样知道是否需要调整？<a href="#s2-5">第 2.5 节</a>和<a href="#s2-6">第 2.6 节</a>用 G-STIC 框架说明。</p>
 <h4 id="s2-1">2.1　营销管理的八大模块</h4>
-<p>沿着了解需要和满足需要这两条线索，可以把八个模块分为两组。</p>
-<p>前四个模块围绕<strong>了解需要</strong>展开。顾客之间存在哪些差异？企业准备服务其中哪些人？对这些顾客而言，企业希望自己与其他选择有什么区别？</p>
+<p class="sample">沿着了解需要和满足需要这两条线索，可以把八个模块分为两组。</p>
+<p class="sample">前四个模块围绕<strong class="penB m012">了解需要</strong>展开。顾客之间存在哪些差异？企业准备服务其中哪些人？对这些顾客而言，企业希望自己与其他选择有什么区别？</p>
 <table>
 <thead>
 <tr class="header">
@@ -777,8 +929,8 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>细分和选择之所以单列，是因为两者产生不同的结果。细分让企业看清有哪些顾客群体，选择则要求企业在这些群体之间作出取舍。只有明确了服务对象，定位中的“差异”才有具体的判断者。</p>
-<p>后四个模块围绕<strong>满足需要</strong>展开。企业要兑现承诺，也要了解兑现的程度，并组织人员持续改善工作。</p>
+<p class="sample">细分和选择之所以单列，是因为两者产生不同的结果。细分让企业看清有哪些顾客群体，选择则要求企业在这些群体之间作出取舍。只有明确了服务对象，定位中的“差异”才有具体的判断者。</p>
+<p class="sample">后四个模块围绕<strong class="penB m013">满足需要</strong>展开。企业要兑现承诺，也要了解兑现的程度，并组织人员持续改善工作。</p>
 <table>
 <thead>
 <tr class="header">
@@ -805,30 +957,30 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>这八类工作在不同阶段的先后顺序会有变化。早期的企业往往先了解顾客，再逐步形成定位、品牌和营销组合。已经在经营的企业，可能同时在修订价格、研究顾客和评估渠道。回顾这些工作时，可以沿着决策顺序看一遍，再从已有结果往回追溯。</p>
-<p>八个模块之间有先后依赖，也有持续的相互作用。目标市场的选择会影响产品和渠道，结果追踪又能帮助企业判断已有选择的效果。第八个模块“黑客增长”用快速试验寻找改进机会。<a href="#s14-8">第 14.8 节</a>会说明这样的试验如何开展。试验可以发生在多个环节，指标和团队分工也要在工作开展时就发挥作用。</p>
+<p class="sample">这八类工作在不同阶段的先后顺序会有变化。早期的企业往往先了解顾客，再逐步形成定位、品牌和营销组合。已经在经营的企业，可能同时在修订价格、研究顾客和评估渠道。回顾这些工作时，可以沿着决策顺序看一遍，再从已有结果往回追溯。</p>
+<p class="sample"><span class="penA m014">八个模块之间有先后依赖，也有持续的相互作用。</span>目标市场的选择会影响产品和渠道，结果追踪又能帮助企业判断已有选择的效果。第八个模块“黑客增长”用快速试验寻找改进机会。<a href="#s14-8">第 14.8 节</a>会说明这样的试验如何开展。试验可以发生在多个环节，指标和团队分工也要在工作开展时就发挥作用。</p>
 <h4 id="s2-2">2.2　公司与业务单元</h4>
-<p>同一家公司可能同时经营几项业务。它们面对不同的顾客和竞争者，却要共同使用公司的资金、人员和技术。每项业务都有自身的发展机会，公司又该如何确定投入的重点？</p>
+<p class="sample">同一家公司可能同时经营几项业务。它们面对不同的顾客和竞争者，却要共同使用公司的资金、人员和技术。每项业务都有自身的发展机会，公司又该如何确定投入的重点？</p>
 <h5 id="使命与文化">使命与文化</h5>
-<p><strong>公司使命</strong>说明组织为什么存在。它涉及公司从事什么业务、服务谁、顾客重视什么，以及未来希望从事什么业务。</p>
-<p>清晰的使命把注意力集中在少数重要目标上，说明主要市场、政策与价值观，为管理者作出长期选择提供依据。市场环境和机会发生变化时，公司也需要重新审视原有使命能否表达自己的长远目标。</p>
-<p>使命说明组织希望走向哪里。公司文化则体现在成员共同拥有的经历、信念与行为规范之中，影响人们如何理解这些目标，以及不同部门如何共同作出决定。</p>
+<p class="sample"><strong class="penB m015">公司使命</strong>说明组织为什么存在。它涉及公司从事什么业务、服务谁、顾客重视什么，以及未来希望从事什么业务。</p>
+<p class="sample">清晰的使命把注意力集中在少数重要目标上，说明主要市场、政策与价值观，为管理者作出长期选择提供依据。市场环境和机会发生变化时，公司也需要重新审视原有使命能否表达自己的长远目标。</p>
+<p class="sample">使命说明组织希望走向哪里。公司文化则体现在成员共同拥有的经历、信念与行为规范之中，影响人们如何理解这些目标，以及不同部门如何共同作出决定。</p>
 <h5 id="战略业务单元">战略业务单元</h5>
-<p>一项业务，或一组彼此相关的业务，具备以下特征时，可以作为一个<strong>战略业务单元</strong>（Strategic Business Unit，SBU）来管理。</p>
+<p class="sample">一项业务，或一组彼此相关的业务，具备以下特征时，可以作为一个<strong class="penB m016">战略业务单元</strong>（Strategic Business Unit，SBU）来管理。</p>
 <ul>
 <li>能够与公司的其他业务分开规划。</li>
 <li>面对一组可以明确识别的竞争者。</li>
 <li>有管理者负责战略规划和利润表现，并能控制影响利润的大部分因素。</li>
 </ul>
-<p>公司层面关注各项业务合在一起怎样发展。业务单元则要根据自身面对的市场和竞争条件，确定具体的竞争战略。</p>
+<p class="sample">公司层面关注各项业务合在一起怎样发展。业务单元则要根据自身面对的市场和竞争条件，确定具体的竞争战略。</p>
 <h5 id="资源配置">资源配置</h5>
-<p>业务之间怎样分配资源，可以从两个方面考察。</p>
-<p>一方面看<strong>市场吸引力</strong>。市场规模、增长情况和盈利能力，反映一项业务所处的市场能提供多大的机会。</p>
-<p>另一方面看<strong>公司的竞争地位</strong>。企业掌握的战略资产、核心能力和已有市场份额，影响它利用这些机会的能力。</p>
-<p>一个市场具有多大的发展潜力，与一家企业能在其中取得怎样的地位，是两个需要分别判断的问题。把各项业务放在一起考察，才能看出它们为何需要不同程度的资源支持。</p>
+<p class="sample">业务之间怎样分配资源，可以从两个方面考察。</p>
+<p class="sample">一方面看<strong class="penB m017">市场吸引力</strong>。市场规模、增长情况和盈利能力，反映一项业务所处的市场能提供多大的机会。</p>
+<p class="sample">另一方面看<strong class="penB m018">公司的竞争地位</strong>。企业掌握的战略资产、核心能力和已有市场份额，影响它利用这些机会的能力。</p>
+<p class="sample">一个市场具有多大的发展潜力，与一家企业能在其中取得怎样的地位，是两个需要分别判断的问题。把各项业务放在一起考察，才能看出它们为何需要不同程度的资源支持。</p>
 <h4 id="s2-3">2.3　市场价值地图</h4>
-<p>进入一项具体业务后，首先要弄清企业准备在哪个市场竞争，以及希望在那里创造什么价值。这两项选择构成<strong>营销战略</strong>。接下来，企业还要确定顾客能够获得怎样的产品和服务、按什么条件获得、通过什么途径获得。这些具体决策构成<strong>营销战术</strong>。</p>
-<p>市场价值地图把战略与战术放在一起。地图由三部分组成。</p>
+<p class="sample">进入一项具体业务后，首先要弄清企业准备在哪个市场竞争，以及希望在那里创造什么价值。这两项选择构成<strong class="penB m019">营销战略</strong>。接下来，企业还要确定顾客能够获得怎样的产品和服务、按什么条件获得、通过什么途径获得。这些具体决策构成<strong class="penB m020">营销战术</strong>。</p>
+<p class="sample">市场价值地图把战略与战术放在一起。地图由三部分组成。</p>
 <table>
 <thead>
 <tr class="header">
@@ -856,13 +1008,13 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <h5 id="目标市场与-5c">目标市场与 5C</h5>
-<p>目标市场的中心是<strong>顾客</strong>（Customer）。顾客的需要决定了哪些市场参与者与这项业务有关。</p>
-<p><strong>合作者</strong>（Collaborator）提供互补的能力和资源，与企业共同满足这项需要。<strong>公司</strong>（Company）负责开发和管理市场供应品。<strong>竞争者</strong>（Competitor）也在设法满足相同的需要，因此，来自其他产品类别的选择也可能构成竞争。</p>
-<p>这几类参与者共同处在一定的<strong>环境</strong>（Context）中。社会文化、技术、监管、经济及物质环境都会影响他们能够采取的行动。</p>
-<p>这五项因素合称 5C。把顾客放在中心，有助于说明为什么识别竞争者要从顾客希望满足的需要出发。产品类别不同，顾客仍可能在它们之间作出选择。</p>
+<p class="sample">目标市场的中心是<strong class="penB m021">顾客</strong>（Customer）。顾客的需要决定了哪些市场参与者与这项业务有关。</p>
+<p class="sample"><strong class="penB m022">合作者</strong>（Collaborator）提供互补的能力和资源，与企业共同满足这项需要。<strong class="penB m023">公司</strong>（Company）负责开发和管理市场供应品。<strong class="penB m024">竞争者</strong>（Competitor）也在设法满足相同的需要，因此，来自其他产品类别的选择也可能构成竞争。</p>
+<p class="sample">这几类参与者共同处在一定的<strong class="penB m025">环境</strong>（Context）中。社会文化、技术、监管、经济及物质环境都会影响他们能够采取的行动。</p>
+<p class="sample">这五项因素合称 5C。把顾客放在中心，有助于说明为什么识别竞争者要从顾客希望满足的需要出发。产品类别不同，顾客仍可能在它们之间作出选择。</p>
 <h5 id="价值主张与市场供应品">价值主张与市场供应品</h5>
-<p>价值主张说明各方为什么愿意参与交换。市场供应品则是企业为满足特定需要而实际提供给市场的产品或服务，以及围绕它们作出的具体安排。</p>
-<p>这些安排涉及七项营销战术，合称 <strong>7T</strong>。下表按它们要回答的问题分组，<a href="#ch09">第 09 章</a>再分别展开。</p>
+<p class="sample">价值主张说明各方为什么愿意参与交换。市场供应品则是企业为满足特定需要而实际提供给市场的产品或服务，以及围绕它们作出的具体安排。</p>
+<p class="sample">这些安排涉及七项营销战术，合称 <strong class="penB m026">7T</strong>。下表按它们要回答的问题分组，<a href="#ch09">第 09 章</a>再分别展开。</p>
 <table>
 <thead>
 <tr class="header">
@@ -884,24 +1036,24 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <td>顾客和合作者如何了解供应品，又如何取得它</td>
 </tr>
 </tbody>
-</table>
-<p>同一张地图可以从两个方向阅读。从战略读到战术，可以看到企业打算怎样兑现价值主张。从具体的产品、价格或渠道往回看，则能追溯每项安排服务于哪类顾客、满足什么需要。</p>
+</table><figure class="plate" id="G04" aria-label="市场价值地图"><figcaption><b>G04</b>市场价值地图<button class="larger">放大</button></figcaption><div class="art"><div class="map"><div class="strat">战略</div><div class="pair"><button data-k="0" aria-pressed="false">目标市场 · 5C<small>顾客、合作者、公司、竞争者、环境</small></button><button data-k="1" aria-pressed="false">价值主张 · 3V<small>顾客为何选择<br>合作者为何参与<br>公司为何持续投入</small></button></div><div class="arrows">↓　兑现　　　追溯　↑</div>战术<button data-k="2" aria-pressed="false">市场供应品 · 7T<small>产品、服务、品牌 · 价格、激励 · 沟通、分销</small></button></div><div class="relation" aria-live="polite">点选上方节点，查看对应关系与原文。</div><div class="legend">从战略往下读，看怎样兑现价值主张。反向读，追溯每项安排满足谁的什么需要。</div></div><div class="foot"><a href="#s2-3" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 2.3</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">同一张地图可以从两个方向阅读。<span class="penA m027">从战略读到战术，可以看到企业打算怎样兑现价值主张。从具体的产品、价格或渠道往回看，则能追溯每项安排服务于哪类顾客、满足什么需要。</span></p>
 <h4 id="s2-4">2.4　价值的三个主体</h4>
-<p>顾客为什么愿意在几种选择中选这一项？参与生产、服务或分销的合作者为什么愿意持续提供支持？公司投入资源后，又能获得怎样的回报？</p>
-<p>这三个问题合在一起，构成 <strong>3V 市场价值原则</strong>。</p>
+<p class="sample">顾客为什么愿意在几种选择中选这一项？参与生产、服务或分销的合作者为什么愿意持续提供支持？公司投入资源后，又能获得怎样的回报？</p>
+<p class="sample">这三个问题合在一起，构成 <strong class="penB m028">3V 市场价值原则</strong>。</p>
 <h5 id="顾客价值">顾客价值</h5>
-<p>顾客评价一项供应品，会考虑自己的需要、从中获得的利益以及为此付出的成本。判断还取决于顾客有哪些其他选择，以及那些选择能提供什么利益、需要付出什么代价。</p>
-<p>因此，即使一项供应品本身没有改变，当其他选择的利益或成本发生变化时，顾客对它的相对评价也可能随之改变。</p>
+<p class="sample">顾客评价一项供应品，会考虑自己的需要、从中获得的利益以及为此付出的成本。判断还取决于顾客有哪些其他选择，以及那些选择能提供什么利益、需要付出什么代价。</p>
+<p class="sample">因此，即使一项供应品本身没有改变，当其他选择的利益或成本发生变化时，顾客对它的相对评价也可能随之改变。</p>
 <h5 id="合作者价值">合作者价值</h5>
-<p>同一项供应品还要为参与其中的合作者创造价值。公司选择合作者时，关心对方具备哪些互补资源。从合作者一方看，同样需要考虑自己为合作投入了什么，又能从中获得什么。</p>
-<p>这就把两个容易混在一起的问题分开了。合作者能为顾客提供什么，关系到它对共同创造价值的贡献。合作能为它带来什么，关系到它参与其中的理由。</p>
+<p class="sample">同一项供应品还要为参与其中的合作者创造价值。公司选择合作者时，关心对方具备哪些互补资源。从合作者一方看，同样需要考虑自己为合作投入了什么，又能从中获得什么。</p>
+<p class="sample">这就把两个容易混在一起的问题分开了。合作者能为顾客提供什么，关系到它对共同创造价值的贡献。合作能为它带来什么，关系到它参与其中的理由。</p>
 <h5 id="公司价值">公司价值</h5>
-<p>公司需要衡量开发和经营这项供应品带来的全部收益与成本，考察它与公司目标的一致程度，还要把它与其他可以投入资源的机会相比较。</p>
-<p>这也解释了为什么资源配置会影响营销战略。即使一项业务能够带来收益，公司仍然要判断，同样的资源用于其他业务可能创造怎样的价值。</p>
-<p><strong>3V 原则要求把三方的利益放在一起权衡。</strong> 顾客有理由选择，合作者有理由参与，公司也有理由持续投入，这三方面共同构成价值主张的基础。</p>
+<p class="sample">公司需要衡量开发和经营这项供应品带来的全部收益与成本，考察它与公司目标的一致程度，还要把它与其他可以投入资源的机会相比较。</p>
+<p class="sample">这也解释了为什么资源配置会影响营销战略。即使一项业务能够带来收益，公司仍然要判断，同样的资源用于其他业务可能创造怎样的价值。</p>
+<p class="sample"><strong><span class="penA m029">3V 原则要求把三方的利益放在一起权衡。</span></strong> 顾客有理由选择，合作者有理由参与，公司也有理由持续投入，这三方面共同构成价值主张的基础。</p>
 <h4 id="s2-5">2.5　G-STIC 行动计划</h4>
-<p>市场价值地图说明企业打算怎样创造价值。要判断这一设想能否实现，还需要明确预期结果、所需资源，以及实际进展偏离预期时如何调整。</p>
-<p>G-STIC 用五项相互联系的决策组织行动计划。</p>
+<p class="sample">市场价值地图说明企业打算怎样创造价值。要判断这一设想能否实现，还需要明确预期结果、所需资源，以及实际进展偏离预期时如何调整。</p>
+<p class="sample">G-STIC 用五项相互联系的决策组织行动计划。</p>
 <table>
 <thead>
 <tr class="header">
@@ -933,17 +1085,17 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <h5 id="目标如何成为判断依据">目标如何成为判断依据</h5>
-<p>目标包含重点和基准。目标重点可以是净收入、利润率等货币成果，也可以是品牌知名度等具有战略意义的非货币成果。</p>
-<p>定量基准说明预期达到的水平，时间基准说明达到这一水平的期限。两者结合，才能把实际进展与预期结果放在一起比较。</p>
+<p class="sample">目标包含重点和基准。目标重点可以是净收入、利润率等货币成果，也可以是品牌知名度等具有战略意义的非货币成果。</p>
+<p class="sample">定量基准说明预期达到的水平，时间基准说明达到这一水平的期限。两者结合，才能把实际进展与预期结果放在一起比较。</p>
 <h5 id="战略和战术如何进入执行">战略和战术如何进入执行</h5>
-<p>市场价值地图中的目标市场与价值主张，对应 G-STIC 中的战略。地图中的市场供应品，对应其中的战术。</p>
-<p>执行还涉及三项工作。资源开发解决企业是否具备所需的能力和资产。供应品开发把产品、服务、品牌等方面的决策变成可以交付的内容。商业部署则确定何时进入市场、以多大规模进入，以及需要配置多少资源。</p>
+<p class="sample"><span class="penA m030">市场价值地图中的目标市场与价值主张，对应 G-STIC 中的战略。地图中的市场供应品，对应其中的战术。</span></p>
+<p class="sample">执行还涉及三项工作。资源开发解决企业是否具备所需的能力和资产。供应品开发把产品、服务、品牌等方面的决策变成可以交付的内容。商业部署则确定何时进入市场、以多大规模进入，以及需要配置多少资源。</p>
 <h5 id="控制如何影响下一次选择">控制如何影响下一次选择</h5>
-<p>控制同时关注企业内部的绩效与外部的市场环境。</p>
-<p>绩效评估把销售表现、顾客偏好、购买意向、满意度等结果与既定目标相比较。环境监测则关注需求、竞争和政策等条件的变化。</p>
-<p>前者回答行动取得了怎样的结果，后者帮助判断制定计划时所依据的条件是否仍然成立。两方面的信息共同影响企业的选择，包括继续执行、修订战略或战术，以及放弃原方案并重新开发供应品。</p>
+<p class="sample"><span class="penC m031">控制同时关注企业内部的绩效与外部的市场环境。</span></p>
+<p class="sample">绩效评估把销售表现、顾客偏好、购买意向、满意度等结果与既定目标相比较。环境监测则关注需求、竞争和政策等条件的变化。</p><figure class="plate" id="G06" aria-label="G-STIC 行动计划"><figcaption><b>G06</b>G-STIC 行动计划<button class="larger">放大</button></figcaption><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" class="plot land"><text x="217" y="22" class="bold">S　战略</text><text x="217" y="45" class="sub">目标市场与价值主张</text><text x="383" y="22" class="bold">T　战术</text><text x="383" y="45" class="sub">市场供应品</text><path d="M217 58v16h166V58" class="accent"/><path d="M300 74v19m-5 -7l5 7 5 -7" class="accent"/><text x="300" y="116" class="bold">I　执行</text><text x="300" y="141" class="sub">资源开发、供应品开发、商业部署</text><text x="217" y="183" class="bold">G　目标</text><text x="217" y="206" class="sub">定量基准与时间基准</text><text x="383" y="183" class="bold">外部环境</text><text x="383" y="206" class="sub">需求、竞争、政策变化</text><path d="M300 151v86m-5 -7l5 7 5 -7" class="accent"/><path d="M217 216v21m-5 -7l5 7 5 -7" class="accent"/><path d="M383 216v21m-5 -7l5 7 5 -7" class="accent"/><path d="M148 238h304v68h-304Z" class="box"/><text x="300" y="265" class="bold">C　控制</text><text x="300" y="288" class="sub">绩效评估与环境监测</text><path d="M300 306v32H73v19M300 338H490v19M263 338v19" class="accent"/><text x="73" y="381" class="">继续执行</text><text x="263" y="381" class="">修订战略或战术</text><text x="490" y="381" class="">放弃原方案</text><text x="490" y="404" class="">并重新开发供应品</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 450" class="plot port"><text x="87" y="22" class="bold">S　战略</text><text x="87" y="45" class="sub">目标市场与价值主张</text><text x="253" y="22" class="bold">T　战术</text><text x="253" y="45" class="sub">市场供应品</text><path d="M87 58v16h166V58" class="accent"/><path d="M170 74v19m-5 -7l5 7 5 -7" class="accent"/><text x="170" y="116" class="bold">I　执行</text><text x="170" y="141" class="sub">资源开发、供应品开发、商业部署</text><text x="87" y="183" class="bold">G　目标</text><text x="87" y="206" class="sub">定量基准与时间基准</text><text x="253" y="183" class="bold">外部环境</text><text x="253" y="206" class="sub">需求、竞争、政策变化</text><path d="M170 151v86m-5 -7l5 7 5 -7" class="accent"/><path d="M87 216v21m-5 -7l5 7 5 -7" class="accent"/><path d="M253 216v21m-5 -7l5 7 5 -7" class="accent"/><path d="M18 238h304v68h-304Z" class="box"/><text x="170" y="265" class="bold">C　控制</text><text x="170" y="288" class="sub">绩效评估与环境监测</text><path d="M170 307v24H23v99M23 355h18M23 392h18M23 429h18" class="accent"/><text x="252" y="337" class="sub">可能的选择</text><text x="175" y="360" class="">继续执行</text><text x="175" y="397" class="">修订战略或战术</text><text x="175" y="434" class="">放弃原方案并重新开发供应品</text></svg><div class="legend">目标包含重点和基准，图中只列两项基准。战略与战术落实到执行。控制时，把执行结果与目标基准比较，同时观察外部变化。下方列出可能的选择，每次可根据情况调整。</div></div><div class="foot"><a href="#s2-5" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 2.5</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">前者回答行动取得了怎样的结果，后者帮助判断制定计划时所依据的条件是否仍然成立。两方面的信息共同影响企业的选择，包括继续执行、修订战略或战术，以及放弃原方案并重新开发供应品。</p>
 <h4 id="s2-6">2.6　计划与修订</h4>
-<p>行动计划是营销计划的核心。一份完整的营销计划还需要交代作出这些决策的背景，让参与者理解目标，也让决策者能够判断方案是否可行。</p>
+<p class="sample">行动计划是营销计划的核心。一份完整的营销计划还需要交代作出这些决策的背景，让参与者理解目标，也让决策者能够判断方案是否可行。</p>
 <table>
 <thead>
 <tr class="header">
@@ -970,30 +1122,30 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>目标改变、目标顾客调整、价值主张修正，或执行和控制方式发生变化，都可能使原有计划需要更新。修订的范围取决于变化发生在哪个层面，以及它影响了哪些相关决策。</p>
+<p class="sample">目标改变、目标顾客调整、价值主张修正，或执行和控制方式发生变化，都可能使原有计划需要更新。修订的范围取决于变化发生在哪个层面，以及它影响了哪些相关决策。</p>
 <h5 id="营销审计">营销审计</h5>
-<p>只检查已经显现的问题，容易忽略其他环节对结果的影响，也可能错过尚未受到关注的增长机会。营销审计通过回顾当前和过去的营销活动，判断今后的计划需要保留或调整哪些内容。</p>
-<p>营销审计有四项基本要求。审查范围要<strong>全面</strong>，覆盖主要营销活动。审查过程要<strong>系统</strong>，依次考察目标、战略、战术、执行和控制之间的联系。判断要保持<strong>公正</strong>，检查还要<strong>定期</strong>进行，以便在问题造成明显影响之前发现变化。</p>
-<p>至此，三套框架之间的关系就清楚了。<strong>八大模块说明营销管理涉及哪些工作，市场价值地图说明企业如何为各方创造价值，G-STIC 则把这些选择组织成可以执行、衡量和修订的计划。</strong></p>
-<p>三套框架都要从对市场的认识中获得依据。顾客有哪些需要，谁在满足这些需要，企业又如何知道自己的判断是否可靠？第二篇将从市场环境与竞争分析开始，依次讨论购买行为和市场调研。</p>
+<p class="sample">只检查已经显现的问题，容易忽略其他环节对结果的影响，也可能错过尚未受到关注的增长机会。营销审计通过回顾当前和过去的营销活动，判断今后的计划需要保留或调整哪些内容。</p>
+<p class="sample">营销审计有四项基本要求。审查范围要<strong class="penB m032">全面</strong>，覆盖主要营销活动。审查过程要<strong class="penB m033">系统</strong>，依次考察目标、战略、战术、执行和控制之间的联系。判断要保持<strong class="penB m034">公正</strong>，检查还要<strong class="penB m035">定期</strong>进行，以便在问题造成明显影响之前发现变化。</p>
+<p class="sample">至此，三套框架之间的关系就清楚了。<strong>八大模块说明营销管理涉及哪些工作，市场价值地图说明企业如何为各方创造价值，<span class="penA m036">G-STIC 则把这些选择组织成可以执行、衡量和修订的计划。</span></strong></p>
+<p class="sample">三套框架都要从对市场的认识中获得依据。顾客有哪些需要，谁在满足这些需要，企业又如何知道自己的判断是否可靠？第二篇将从市场环境与竞争分析开始，依次讨论购买行为和市场调研。</p>
 
 
 <h2 id="第二篇-理解市场与客户">第二篇　理解市场与客户</h2>
 <h3 id="ch03">第 03 章　市场环境与竞争分析</h3>
-<p>一家企业的产品没有变，原来的顾客也仍然有同样的需要。为什么过了一段时间，企业可能很难再争取到这些顾客？</p>
-<p>顾客或许有了另一种满足需要的办法，供应商也可能开始直接服务这些顾客。即使交易双方都愿意维持原来的关系，技术、成本或监管条件的变化，也会影响交易能否继续。</p>
-<p>第一篇介绍的市场价值地图把目标市场放在战略的起点。要理解一家企业能够服务怎样的市场，可以先从顾客周围的几组关系看起。</p>
+<p class="sample">一家企业的产品没有变，原来的顾客也仍然有同样的需要。为什么过了一段时间，企业可能很难再争取到这些顾客？</p>
+<p class="sample">顾客或许有了另一种满足需要的办法，供应商也可能开始直接服务这些顾客。即使交易双方都愿意维持原来的关系，技术、成本或监管条件的变化，也会影响交易能否继续。</p>
+<p class="sample">第一篇介绍的市场价值地图把目标市场放在战略的起点。要理解一家企业能够服务怎样的市场，可以先从顾客周围的几组关系看起。</p>
 <h4 id="s3-1">3.1　目标市场的构成</h4>
-<p><a href="#s2-3">第 2.3 节</a>用 <strong>5C 框架</strong>描述目标市场。现在把它用在章首的问题上。顾客的需要没有变，合作者还能提供原来的支持吗？竞争者有没有提出更好的条件？公司还能调动哪些资源？外部环境又改变了什么？</p>
-<p><strong>顾客</strong>可以是个人，也可以是组织。其中，公司打算满足其需要的那一部分，构成目标顾客。目标顾客的确定为其余几项分析提供了参照。即使公司经营的产品相同，面向不同顾客时，需要借助的资源、面对的竞争者也可能不同。</p>
-<p><strong>公司</strong>负责开发和管理市场供应品。在业务多元的组织里，承担这一职责的往往是某个业务单元。分析公司能力时，关心的是负责这项业务的单位能够调动哪些资源、完成哪些工作。</p>
-<p><strong>合作者</strong>提供互补资源。从研发、制造到分销与服务，各个环节可能由不同组织承担。公司能够交付给顾客的利益，因而既取决于自身能力，也取决于它能否获得并结合这些互补资源。</p>
-<p><strong>竞争者</strong>也在设法满足目标顾客的同一种需要。顾客可以在不同供应品之间选择，公司的价值主张也就有了比较对象。只要另一种供应品能够满足同一种需要，它就可能改变顾客对原有供应品的评价。</p>
-<p><strong>环境</strong>是这些参与者开展活动所处的外部条件。环境变化可以同时改变顾客的需要、合作者能够提供的资源，以及竞争者进入市场的可能性。</p>
-<p>这里有两个相互制约的条件。公司与合作者共同提供的价值，要足以让顾客在其他选择面前仍愿意选择它们。反过来，服务这群顾客也要能为公司和合作者带来价值。<strong>一群人有某种需要，只说明了市场关系的一端。另一端是哪些组织有能力、也有意愿持续满足这种需要。</strong></p>
+<p class="sample"><a href="#s2-3">第 2.3 节</a>用 <strong class="penB m037">5C 框架</strong>描述目标市场。现在把它用在章首的问题上。顾客的需要没有变，合作者还能提供原来的支持吗？竞争者有没有提出更好的条件？公司还能调动哪些资源？外部环境又改变了什么？</p>
+<p class="sample"><strong class="penB m038">顾客</strong>可以是个人，也可以是组织。其中，公司打算满足其需要的那一部分，构成目标顾客。目标顾客的确定为其余几项分析提供了参照。即使公司经营的产品相同，面向不同顾客时，需要借助的资源、面对的竞争者也可能不同。</p>
+<p class="sample"><strong class="penB m039">公司</strong>负责开发和管理市场供应品。在业务多元的组织里，承担这一职责的往往是某个业务单元。分析公司能力时，关心的是负责这项业务的单位能够调动哪些资源、完成哪些工作。</p>
+<p class="sample"><strong class="penB m040">合作者</strong>提供互补资源。从研发、制造到分销与服务，各个环节可能由不同组织承担。公司能够交付给顾客的利益，因而既取决于自身能力，也取决于它能否获得并结合这些互补资源。</p>
+<p class="sample"><strong class="penB m041">竞争者</strong>也在设法满足目标顾客的同一种需要。顾客可以在不同供应品之间选择，公司的价值主张也就有了比较对象。只要另一种供应品能够满足同一种需要，它就可能改变顾客对原有供应品的评价。</p>
+<p class="sample"><strong class="penB m042">环境</strong>是这些参与者开展活动所处的外部条件。环境变化可以同时改变顾客的需要、合作者能够提供的资源，以及竞争者进入市场的可能性。</p><figure class="plate" id="G07" aria-label="5C 市场关系"><figcaption><b>G07</b>5C 市场关系<button class="larger">放大</button></figcaption><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 308" class="plot land"><path d="M4 3h592v298h-592Z" class="box"/><text x="300" y="32" class="sub">环境 · 外部条件</text><text x="120" y="85" class="bold">公司</text><text x="480" y="85" class="bold">合作者</text><path d="M146 80H448M120 98L260 146M480 98L340 146M300 198v36" class=""/><text x="300" y="70" class="sub">互补资源</text><text x="300" y="164" class="bold">目标顾客</text><text x="300" y="187" class="sub">同一种需要</text><text x="300" y="256" class="bold">竞争者</text><text x="300" y="279" class="sub">满足同一需要的其他选择</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 308" class="plot port"><path d="M4 3h332v298h-332Z" class="box"/><text x="170" y="32" class="sub">环境 · 外部条件</text><text x="68" y="85" class="bold">公司</text><text x="272" y="85" class="bold">合作者</text><path d="M94 80H240M68 98L130 146M272 98L210 146M170 198v36" class=""/><text x="170" y="70" class="sub">互补资源</text><text x="170" y="164" class="bold">目标顾客</text><text x="170" y="187" class="sub">同一种需要</text><text x="170" y="256" class="bold">竞争者</text><text x="170" y="279" class="sub">满足同一需要的其他选择</text></svg><div class="legend">以目标顾客的需要为参照。公司与合作者共同提供价值，竞争者也在设法满足这一需要。外框表示各方所处的环境。</div></div><div class="foot"><a href="#s3-1" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 3.1</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">这里有两个相互制约的条件。公司与合作者共同提供的价值，要足以让顾客在其他选择面前仍愿意选择它们。反过来，服务这群顾客也要能为公司和合作者带来价值。<strong><span class="penA m043">一群人有某种需要，只说明了市场关系的一端。另一端是哪些组织有能力、也有意愿持续满足这种需要。</span></strong></p>
 <h4 id="s3-2">3.2　宏观环境</h4>
-<p>同一项技术变化，既可能影响企业怎样生产，也可能改变顾客怎样取得产品。把这些影响放回它们的来源，就进入了宏观环境分析。</p>
-<p>用 PEST 模型梳理宏观环境时，可以把每一类因素同它所影响的市场活动联系起来。</p>
+<p class="sample">同一项技术变化，既可能影响企业怎样生产，也可能改变顾客怎样取得产品。把这些影响放回它们的来源，就进入了宏观环境分析。</p>
+<p class="sample">用 PEST 模型梳理宏观环境时，可以把每一类因素同它所影响的市场活动联系起来。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1025,11 +1177,11 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>回到 5C 框架，环境包括社会文化、技术、监管、经济和物质环境。监管要求与政治因素的范围并不完全重合。自然资源、地理位置、地形和气候等物质条件也会直接影响供给。上面的 PEST 分析则把行业、消费者和产品分别放在经济、社会和技术因素下讨论。</p>
-<p>两种分类的侧重点有差别。以技术为例，技术变化可以说明某种产品为什么能够出现。至于谁会采用这种技术、谁有能力把它交付给顾客，还要回到市场参与者之间的关系。</p>
+<p class="sample">回到 5C 框架，环境包括社会文化、技术、监管、经济和物质环境。监管要求与政治因素的范围并不完全重合。自然资源、地理位置、地形和气候等物质条件也会直接影响供给。上面的 PEST 分析则把行业、消费者和产品分别放在经济、社会和技术因素下讨论。</p>
+<p class="sample">两种分类的侧重点有差别。以技术为例，技术变化可以说明某种产品为什么能够出现。至于谁会采用这种技术、谁有能力把它交付给顾客，还要回到市场参与者之间的关系。</p>
 <h4 id="s3-3">3.3　行业竞争结构</h4>
-<p>假定一个行业中只有少数几家企业，是否就意味着这些企业面对的竞争压力很小？</p>
-<p>同行的数量只涉及现有竞争的一部分。波特五力模型把视野扩大到行业边界之外，也把一笔交易中上下游双方争取交易条件的能力纳入分析。</p>
+<p class="sample">假定一个行业中只有少数几家企业，是否就意味着这些企业面对的竞争压力很小？</p>
+<p class="sample">同行的数量只涉及现有竞争的一部分。波特五力模型把视野扩大到行业边界之外，也把一笔交易中上下游双方争取交易条件的能力纳入分析。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1060,13 +1212,13 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>五种力量中，现有竞争和潜在进入的区别在于竞争是否已经发生。替代威胁则进一步涉及行业边界。即使行业内的企业数量没有增加，顾客仍可能把购买转向行业之外。</p>
-<p>上下游的议价能力解释了另一个问题。即使顾客仍然从本行业购买，交易所创造的价值也要在供应商、行业内企业和购买者之间分配。采购条件和销售条件的变化，都会影响行业内企业可以保留的收益。</p>
-<p>同一个组织还可能同时产生几种影响。供应商在向企业提供资源时，是 5C 中的合作者。它对供货条件的影响属于供应商议价能力。如果它具备直接进入下游市场的能力，还会形成进入威胁。</p>
-<p><strong>五力模型所解释的是行业中的竞争压力如何形成，以及这些压力怎样共同影响行业的吸引力。</strong> 至于某一家企业在这些压力下处于什么位置，还需要了解它与其他企业的差异。</p>
+<p class="sample">五种力量中，现有竞争和潜在进入的区别在于竞争是否已经发生。替代威胁则进一步涉及行业边界。即使行业内的企业数量没有增加，顾客仍可能把购买转向行业之外。</p>
+<p class="sample">上下游的议价能力解释了另一个问题。即使顾客仍然从本行业购买，交易所创造的价值也要在供应商、行业内企业和购买者之间分配。采购条件和销售条件的变化，都会影响行业内企业可以保留的收益。</p>
+<p class="sample">同一个组织还可能同时产生几种影响。供应商在向企业提供资源时，是 5C 中的合作者。它对供货条件的影响属于供应商议价能力。如果它具备直接进入下游市场的能力，还会形成进入威胁。</p><figure class="plate" id="G08" aria-label="五力模型"><figcaption><b>G08</b>五力模型<button class="larger">放大</button></figcaption><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 267" class="plot land"><text x="300" y="27" class="">潜在进入者的威胁</text><path d="M300 40V84M300 184v43M115 165H230M370 165H485" class=""/><path d="M230 84h140v100h-140Z" class="box"/><text x="300" y="109" class="sub">行业内</text><text x="300" y="137" class="bold">现有竞争者</text><text x="300" y="159" class="bold">之间的竞争</text><text x="300" y="251" class="">替代品的威胁</text><text x="115" y="118" class="">供应商的</text><text x="115" y="143" class="">议价能力</text><text x="485" y="118" class="">购买者的</text><text x="485" y="143" class="">议价能力</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 267" class="plot port"><text x="170" y="27" class="">潜在进入者的威胁</text><path d="M170 40V84M170 184v43M50 165H100M240 165H290" class=""/><path d="M100 84h140v100h-140Z" class="box"/><text x="170" y="109" class="sub">行业内</text><text x="170" y="137" class="bold">现有竞争者</text><text x="170" y="159" class="bold">之间的竞争</text><text x="170" y="251" class="">替代品的威胁</text><text x="50" y="118" class="">供应商的</text><text x="50" y="143" class="">议价能力</text><text x="290" y="118" class="">购买者的</text><text x="290" y="143" class="">议价能力</text></svg><div class="legend">框内是已经发生的行业竞争。进入和替代来自行业之外，两侧看交易双方的议价能力。连线只标关系，不能据此判断压力强弱或单家企业的表现。</div></div><div class="foot"><a href="#s3-3" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 3.3</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample"><strong><span class="penA m044">五力模型所解释的是行业中的竞争压力如何形成，以及这些压力怎样共同影响行业的吸引力。</span></strong> 至于某一家企业在这些压力下处于什么位置，还需要了解它与其他企业的差异。</p>
 <h4 id="s3-4">3.4　企业与外部条件</h4>
-<p>行业内的企业可能面对相同的环境变化，受到的影响却不一样。原因之一在于，各家企业原有的资源、能力和相对位置有所不同。</p>
-<p>SWOT 模型用两个问题区分四类判断。一个问题是所讨论的条件来自企业内部还是外部，另一个问题是这一条件对企业有利还是不利。</p>
+<p class="sample">行业内的企业可能面对相同的环境变化，受到的影响却不一样。原因之一在于，各家企业原有的资源、能力和相对位置有所不同。</p>
+<p class="sample">SWOT 模型用两个问题区分四类判断。一个问题是所讨论的条件来自企业内部还是外部，另一个问题是这一条件对企业有利还是不利。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1088,12 +1240,12 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>判断优势和劣势需要一个比较对象。企业拥有某项能力，说明它能完成相应工作。如果竞争者也有同样的能力，这项能力对于经营可能很重要，却未必构成相对优势。</p>
-<p>判断机会和威胁则需要说明外部变化与企业的联系。新技术的出现属于外部变化，企业掌握和运用这项技术的能力属于内部条件。如果技术让原先难以交付的利益变得可以交付，就可能形成机会。如果竞争者借助它提供了更有吸引力的替代方案，原有业务就可能受到威胁。</p>
-<p>这里也能看出几个模型的联系。PEST 说明外部发生了什么变化，五力模型说明变化可能通过谁影响行业竞争，SWOT 则把这些影响放到特定企业的处境中考察。换一家企业，内部条件和比较对象随之改变，同一项变化的意义也可能改变。</p>
+<p class="sample"><span class="penC m045">判断优势和劣势需要一个比较对象。</span>企业拥有某项能力，说明它能完成相应工作。如果竞争者也有同样的能力，这项能力对于经营可能很重要，却未必构成相对优势。</p>
+<p class="sample">判断机会和威胁则需要说明外部变化与企业的联系。新技术的出现属于外部变化，企业掌握和运用这项技术的能力属于内部条件。如果技术让原先难以交付的利益变得可以交付，就可能形成机会。如果竞争者借助它提供了更有吸引力的替代方案，原有业务就可能受到威胁。</p>
+<p class="sample">这里也能看出几个模型的联系。PEST 说明外部发生了什么变化，五力模型说明变化可能通过谁影响行业竞争，SWOT 则把这些影响放到特定企业的处境中考察。换一家企业，内部条件和比较对象随之改变，同一项变化的意义也可能改变。</p>
 <h4 id="s3-5">3.5　竞争者的范围</h4>
-<p>如果优势要相对于竞争者才有意义，哪些企业应该进入比较范围？</p>
-<p>界定竞争范围，可以先问顾客还能用哪些方式满足同一需要。再看这些选择与本企业的产品有多接近，以及竞争是否已经发生。</p>
+<p class="sample">如果优势要相对于竞争者才有意义，哪些企业应该进入比较范围？</p>
+<p class="sample">界定竞争范围，可以先问顾客还能用哪些方式满足同一需要。再看这些选择与本企业的产品有多接近，以及竞争是否已经发生。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1120,19 +1272,19 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>间接竞争与替代的边界取决于所讨论的需要和业务范围。前者强调双方在哪些购买机会中相遇，后者强调顾客能否改用另一种方式满足需要。潜在进入者又多了一个时间条件，今天尚未参与竞争的组织，将来可能成为直接对手。</p>
-<p>五力模型和竞争者模型都提到替代与进入。前者关心这两种力量对整个行业产生多大压力，后者关心哪些具体参与者可能带来这种压力。供应商即使没有进入下游的意图，也可能具有很强的议价能力。因此，五种力量与四类竞争者不能逐项对应。</p>
-<p>回到开头的问题。即使产品和需要都没有变化，顾客可选的方案、企业取得资源的条件、交易各方能够获得的收益都可能改变。这些关系共同决定了企业能够服务的市场。</p>
-<p>不过，市场上存在的选择和顾客真正考虑过的选择还有一段距离。下一章将从这段距离谈起。</p>
+<p class="sample">间接竞争与替代的边界取决于所讨论的需要和业务范围。前者强调双方在哪些购买机会中相遇，后者强调顾客能否改用另一种方式满足需要。潜在进入者又多了一个时间条件，今天尚未参与竞争的组织，将来可能成为直接对手。</p>
+<p class="sample">五力模型和竞争者模型都提到替代与进入。前者关心这两种力量对整个行业产生多大压力，后者关心哪些具体参与者可能带来这种压力。供应商即使没有进入下游的意图，也可能具有很强的议价能力。<span class="penC m046">因此，五种力量与四类竞争者不能逐项对应。</span></p>
+<p class="sample">回到开头的问题。即使产品和需要都没有变化，顾客可选的方案、企业取得资源的条件、交易各方能够获得的收益都可能改变。这些关系共同决定了企业能够服务的市场。</p>
+<p class="sample">不过，市场上存在的选择和顾客真正考虑过的选择还有一段距离。下一章将从这段距离谈起。</p>
 
 
 <h3 id="ch04">第 04 章　消费者行为与组织采购</h3>
-<p>一位顾客知道某个品牌，也认可它的质量，最后却买了另一个品牌。仅凭这次购买，能否推断他更喜欢后者？</p>
-<p>他可能更看重另一项属性，也可能在准备购买时遇到了新的情况。如果购买是为一家组织进行的，认可产品质量的人、选择供应商的人和批准支出的人还可能各有分工。</p>
-<p>要理解一笔购买，既要解释偏好如何形成，也要解释偏好在什么条件下会变成行动。</p>
+<p class="sample">一位顾客知道某个品牌，也认可它的质量，最后却买了另一个品牌。仅凭这次购买，能否推断他更喜欢后者？</p>
+<p class="sample">他可能更看重另一项属性，也可能在准备购买时遇到了新的情况。如果购买是为一家组织进行的，认可产品质量的人、选择供应商的人和批准支出的人还可能各有分工。</p>
+<p class="sample">要理解一笔购买，既要解释偏好如何形成，也要解释偏好在什么条件下会变成行动。</p>
 <h4 id="s4-1">4.1　消费者行为模型</h4>
-<p>消费者行为研究个人、群体和组织怎样选择、购买、使用和处置产品、服务、体验或观念，以及这些活动如何满足需要。购买是其中一个可以直接观察到的结果。</p>
-<p>消费者行为模型把外界刺激与最终反应之间的过程分成几个相互联系的部分。</p>
+<p class="sample">消费者行为研究个人、群体和组织怎样选择、购买、使用和处置产品、服务、体验或观念，以及这些活动如何满足需要。购买是其中一个可以直接观察到的结果。</p>
+<p class="sample">消费者行为模型把外界刺激与最终反应之间的过程分成几个相互联系的部分。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1162,25 +1314,25 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <td>他选择什么品牌，从哪里买，买多少，何时买，怎样付款</td>
 </tr>
 </tbody>
-</table>
-<p>同一条产品信息可以传达给很多人。有人正好有相关需要，因而注意到了它。有人虽然看到了，却把它理解为自己原来就相信的事情。还有人当时能够理解，购买时却没有想起来。</p>
-<p>这几种差异分别涉及动机、知觉和记忆。它们与消费者原有的特征共同发挥作用。<strong>外部刺激说明消费者有机会接触什么，消费者特征和心理过程则解释这些接触为什么会产生不同反应。</strong></p>
+</table><figure class="plate" id="G10" aria-label="消费者行为模型"><figcaption><b>G10</b>消费者行为模型<button class="larger">放大</button></figcaption><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 345" class="plot land"><text x="300" y="23" class="sub">接触</text><text x="300" y="50" class="bold">营销刺激与环境刺激</text><path d="M18 72H5V179H18M582 72h13V179h-13" class="accent"/><text x="300" y="100" class="sub">共同作用</text><text x="226" y="143" class="bold">消费者特征</text><text x="374" y="143" class="bold">心理过程</text><path d="M300 120v31" class="guide"/><text x="300" y="221" class="bold">购买决策过程</text><text x="300" y="244" class="sub">如何搜索、比较与评价</text><path d="M204 269h192" class="guide"/><text x="300" y="305" class="bold">购买决定</text><text x="300" y="328" class="sub">品牌、购买地点、数量、时间和付款方式</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 345" class="plot port"><text x="170" y="23" class="sub">接触</text><text x="170" y="50" class="bold">营销刺激与环境刺激</text><path d="M18 72H5V179H18M322 72h13V179h-13" class="accent"/><text x="170" y="100" class="sub">共同作用</text><text x="96" y="143" class="bold">消费者特征</text><text x="244" y="143" class="bold">心理过程</text><path d="M170 120v31" class="guide"/><text x="170" y="221" class="bold">购买决策过程</text><text x="170" y="244" class="sub">如何搜索、比较与评价</text><path d="M74 269h192" class="guide"/><text x="170" y="305" class="bold">购买决定</text><text x="170" y="328" class="sub">品牌、购买地点、数量、时间和付款方式</text></svg><div class="legend">同样的刺激可能引起不同反应。括线内的两项共同解释这种差异。下方分别看决策活动和具体选择，接触信息并不保证购买。</div></div><div class="foot"><a href="#s4-1" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 4.1</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">同一条产品信息可以传达给很多人。有人正好有相关需要，因而注意到了它。有人虽然看到了，却把它理解为自己原来就相信的事情。还有人当时能够理解，购买时却没有想起来。</p>
+<p class="sample">这几种差异分别涉及动机、知觉和记忆。它们与消费者原有的特征共同发挥作用。<strong><span class="penA m047">外部刺激说明消费者有机会接触什么，消费者特征和心理过程则解释这些接触为什么会产生不同反应。</span></strong></p>
 <h4 id="s4-2">4.2　消费者特征</h4>
 <h5 id="文化与社会阶层">文化与社会阶层</h5>
-<p>文化为人们提供理解需要和评价行为的基本参照。个人在成长过程中从家庭和其他社会机构获得价值观、偏好和行为方式。共同的文化背景之下，还存在由地域、宗教等共同经历和认同形成的亚文化。</p>
-<p>社会阶层描述一个社会内部相对持久、具有层次的群体差异。职业、收入、教育等因素共同影响一个人的社会位置。处在相近位置的人，在价值观、兴趣和消费行为上可能表现出某些共同点。</p>
+<p class="sample">文化为人们提供理解需要和评价行为的基本参照。个人在成长过程中从家庭和其他社会机构获得价值观、偏好和行为方式。共同的文化背景之下，还存在由地域、宗教等共同经历和认同形成的亚文化。</p>
+<p class="sample">社会阶层描述一个社会内部相对持久、具有层次的群体差异。职业、收入、教育等因素共同影响一个人的社会位置。处在相近位置的人，在价值观、兴趣和消费行为上可能表现出某些共同点。</p>
 <h5 id="参考群体与家庭">参考群体与家庭</h5>
-<p>能够直接或间接影响个人态度和行为的群体，称为参考群体。人们经常交往的家庭、朋友和同事会提供新的信息和行为方式。一个人希望加入的群体，也可能在他尚未成为成员时就影响他的选择。相反，他还可能有意避开某些群体所认可的行为。</p>
-<p>群体影响可以通过不同途径发生。一个人可能从别人那里了解到原先不知道的选择，也可能因为在意群体评价，改变自己愿意公开使用的品牌。前一种影响扩大了信息范围，后一种影响改变了选择时的社会考虑。</p>
-<p>在某一类产品上，经常向身边人提供非正式建议、影响他人选择的人，称为<strong>意见领袖</strong>。他的影响与具体品类有关。</p>
-<p>家庭既参与早期价值观的形成，也直接参与日常购买。家庭成员在不同购买事项中承担的角色和影响程度可能变化。因此，付款人的记录只能说明交易由谁完成，未必能说明偏好最初来自谁。</p>
+<p class="sample">能够直接或间接影响个人态度和行为的群体，称为参考群体。人们经常交往的家庭、朋友和同事会提供新的信息和行为方式。一个人希望加入的群体，也可能在他尚未成为成员时就影响他的选择。相反，他还可能有意避开某些群体所认可的行为。</p>
+<p class="sample">群体影响可以通过不同途径发生。一个人可能从别人那里了解到原先不知道的选择，也可能因为在意群体评价，改变自己愿意公开使用的品牌。前一种影响扩大了信息范围，后一种影响改变了选择时的社会考虑。</p>
+<p class="sample">在某一类产品上，经常向身边人提供非正式建议、影响他人选择的人，称为<strong class="penB m048">意见领袖</strong>。他的影响与具体品类有关。</p>
+<p class="sample">家庭既参与早期价值观的形成，也直接参与日常购买。家庭成员在不同购买事项中承担的角色和影响程度可能变化。因此，付款人的记录只能说明交易由谁完成，未必能说明偏好最初来自谁。</p>
 <h5 id="个人特征价值观与生活方式">个人特征、价值观与生活方式</h5>
-<p>年龄和所处的人生阶段会改变消费内容。职业影响日常需要，收入、储蓄、负债和借贷能力则约束可以承担的支出。</p>
-<p>个性描述一个人相对稳定的心理特点。自我概念涉及一个人如何看待自己、希望自己成为什么样的人，以及认为别人怎样看待自己。当品牌形象恰好与其中一种自我认识相吻合时，消费者可能因此偏爱这个品牌。</p>
-<p>价值观影响一个人认为什么值得追求。生活方式则体现在日常活动、兴趣和看法中。即使职业和收入相近，两个人也可能把有限的时间和金钱分配给很不一样的活动。由此，同样的购买能力可以对应不同的购买内容。</p>
+<p class="sample">年龄和所处的人生阶段会改变消费内容。职业影响日常需要，收入、储蓄、负债和借贷能力则约束可以承担的支出。</p>
+<p class="sample">个性描述一个人相对稳定的心理特点。自我概念涉及一个人如何看待自己、希望自己成为什么样的人，以及认为别人怎样看待自己。当品牌形象恰好与其中一种自我认识相吻合时，消费者可能因此偏爱这个品牌。</p>
+<p class="sample">价值观影响一个人认为什么值得追求。生活方式则体现在日常活动、兴趣和看法中。即使职业和收入相近，两个人也可能把有限的时间和金钱分配给很不一样的活动。由此，同样的购买能力可以对应不同的购买内容。</p>
 <h4 id="s4-3">4.3　消费者心理</h4>
 <h5 id="需要欲望需求与动机">需要、欲望、需求与动机</h5>
-<p>顾客说自己需要某样东西时，可能在表达一种基本需要，也可能已经有了具体想买的对象。要理解购买动机，先区分需要、欲望和需求。</p>
+<p class="sample">顾客说自己需要某样东西时，可能在表达一种基本需要，也可能已经有了具体想买的对象。要理解购买动机，先区分需要、欲望和需求。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1207,23 +1359,23 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>一种需要有了具体的满足对象，就形成了欲望。判断这种欲望能否成为需求，要看顾客能否负担。企业估计有多少人可能购买时，还要了解其中有多少人愿意购买。营销可以影响人选择哪种产品来满足需要，基本需要在营销活动之前就已存在。动机则解释一种需要何时足以推动人采取行动。它有方向，也有强度，分别影响人追求什么目标、愿意为此付出多少精力。</p>
-<p>因此，一个人可以有很强的愿望和行动动机，却受购买能力限制。反过来，有能力购买的人也可能暂时没有迫切的行动理由。</p>
+<p class="sample">一种需要有了具体的满足对象，就形成了欲望。判断这种欲望能否成为需求，要看顾客能否负担。企业估计有多少人可能购买时，还要了解其中有多少人愿意购买。营销可以影响人选择哪种产品来满足需要，基本需要在营销活动之前就已存在。动机则解释一种需要何时足以推动人采取行动。它有方向，也有强度，分别影响人追求什么目标、愿意为此付出多少精力。</p>
+<p class="sample">因此，一个人可以有很强的愿望和行动动机，却受购买能力限制。反过来，有能力购买的人也可能暂时没有迫切的行动理由。</p>
 <h5 id="知觉与选择性信息处理">知觉与选择性信息处理</h5>
-<p>知觉是人选择、组织和解释所接收信息的过程。信息从出现到影响判断，至少面临两种选择。</p>
-<p>选择性注意影响哪些信息会进入意识。人更容易留意与当前需要相关、在预期之中或与通常水平有明显差异的刺激。选择性扭曲影响信息进入意识后得到怎样的解释。人可能按照已有信念理解新信息，使它更符合原有看法。</p>
-<p>这也解释了为什么两个人看过相同的材料，最后都觉得材料支持自己原先的判断。</p>
+<p class="sample">知觉是人选择、组织和解释所接收信息的过程。信息从出现到影响判断，至少面临两种选择。</p>
+<p class="sample">选择性注意影响哪些信息会进入意识。人更容易留意与当前需要相关、在预期之中或与通常水平有明显差异的刺激。选择性扭曲影响信息进入意识后得到怎样的解释。人可能按照已有信念理解新信息，使它更符合原有看法。</p>
+<p class="sample">这也解释了为什么两个人看过相同的材料，最后都觉得材料支持自己原先的判断。</p>
 <h5 id="情感与记忆">情感与记忆</h5>
-<p>产品、品牌和传播内容能唤起情感。消费者在接触和使用中形成的感受，也会成为日后评价的一部分。即使两个人对产品性能的判断接近，伴随这些判断的情感也可能不同。</p>
-<p>短期记忆暂时保留有限的信息，长期记忆则能较持久地保存知识和经验。按照联想网络记忆模型，信息以相互联系的节点存在。一个品牌名称可以同某种属性、使用场合或过去的感受建立联系。一个节点被激活时，与它联系紧密的信息也更容易被唤起。</p>
-<p>记忆编码涉及信息怎样进入记忆、形成哪些联系。记忆提取涉及已有信息在什么条件下能够被唤回。<strong>顾客曾经接触过某个品牌，与他在产生需要时能想起这个品牌，是两个不同的判断。</strong></p>
+<p class="sample">产品、品牌和传播内容能唤起情感。消费者在接触和使用中形成的感受，也会成为日后评价的一部分。即使两个人对产品性能的判断接近，伴随这些判断的情感也可能不同。</p>
+<p class="sample">短期记忆暂时保留有限的信息，长期记忆则能较持久地保存知识和经验。按照联想网络记忆模型，信息以相互联系的节点存在。一个品牌名称可以同某种属性、使用场合或过去的感受建立联系。一个节点被激活时，与它联系紧密的信息也更容易被唤起。</p>
+<p class="sample">记忆编码涉及信息怎样进入记忆、形成哪些联系。记忆提取涉及已有信息在什么条件下能够被唤回。<strong><span class="penA m049">顾客曾经接触过某个品牌，与他在产生需要时能想起这个品牌，是两个不同的判断。</span></strong></p>
 <h4 id="s4-4">4.4　购买决策的五个阶段</h4>
-<p>五阶段模型把购买前后的活动放在一起考察。有些购买会经历充分的搜索和比较，熟悉的日常购买则可能略过某些阶段。消费者也可能在评价方案时发现信息不足，重新开始搜索。</p>
+<p class="sample">五阶段模型把购买前后的活动放在一起考察。<span class="penC m050">有些购买会经历充分的搜索和比较，熟悉的日常购买则可能略过某些阶段。消费者也可能在评价方案时发现信息不足，重新开始搜索。</span></p><figure class="plate" id="G11" aria-label="购买决策的五个阶段"><figcaption><b>G11</b>购买决策的五个阶段<button class="larger">放大</button></figcaption><div class="art"><svg class="plot land" viewBox="0 0 636 118" xmlns="http://www.w3.org/2000/svg"><path class="box" d="M8 58h100v44h-100Z"/><text x="58" y="85" class="">问题识别</text><path class="" d="M108 80h28m-7 -5l7 5 -7 5"/><path class="box" d="M138 58h100v44h-100Z"/><text x="188" y="85" class="">信息搜索</text><path class="" d="M238 80h28m-7 -5l7 5 -7 5"/><path class="box" d="M268 58h100v44h-100Z"/><text x="318" y="85" class="">方案评估</text><path class="" d="M368 80h28m-7 -5l7 5 -7 5"/><path class="box" d="M398 58h100v44h-100Z"/><text x="448" y="85" class="">购买决策</text><path class="" d="M498 80h28m-7 -5l7 5 -7 5"/><path class="box" d="M528 58h100v44h-100Z"/><text x="578" y="85" class="">购后行为</text><path class="dash" d="M318 58V32H188V58"/><path class="accent" d="M183 50l5 8 5 -8"/><text x="253" y="21" class="sub">信息不足</text></svg><svg class="plot port" viewBox="0 0 340 302" xmlns="http://www.w3.org/2000/svg"><path class="box" d="M46 6h128v44H46Z"/><text x="110" y="33" class="">问题识别</text><path class="" d="M110 50v16m-5 -7l5 7 5 -7"/><path class="box" d="M46 67h128v44H46Z"/><text x="110" y="94" class="">信息搜索</text><path class="" d="M110 111v16m-5 -7l5 7 5 -7"/><path class="box" d="M46 128h128v44H46Z"/><text x="110" y="155" class="">方案评估</text><path class="" d="M110 172v16m-5 -7l5 7 5 -7"/><path class="box" d="M46 189h128v44H46Z"/><text x="110" y="216" class="">购买决策</text><path class="" d="M110 233v16m-5 -7l5 7 5 -7"/><path class="box" d="M46 250h128v44H46Z"/><text x="110" y="277" class="">购后行为</text><path class="dash" d="M174 150H221V89H174"/><path class="accent" d="M182 84l-8 5 8 5"/><text x="267" y="124" class="sub">信息不足</text></svg><div class="legend">实线示意一种购买经历。虚线表示方案评估时可能返回信息搜索。熟悉的日常购买也可能略过某些阶段。购买意向可能改变，购后体验也可能影响再次购买。</div></div><div class="foot"><a href="#s4-4" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 4.4</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <h5 id="一问题识别">一、问题识别</h5>
-<p>当消费者意识到现实状态与期望状态之间存在差距，购买过程就有了起点。差距可能来自内部刺激，如生理需要增强，也可能由外界信息唤起。此时消费者意识到的是某种需要，具体用什么来满足它仍有待确定。</p>
+<p class="sample">当消费者意识到现实状态与期望状态之间存在差距，购买过程就有了起点。差距可能来自内部刺激，如生理需要增强，也可能由外界信息唤起。此时消费者意识到的是某种需要，具体用什么来满足它仍有待确定。</p>
 <h5 id="二信息搜索">二、信息搜索</h5>
-<p>搜索有不同强度。较弱时，消费者只是比平时更留意相关信息。较强时，他会主动询问、查阅和接触产品。信息可以来自亲友等个人来源、企业提供的商业来源、公共媒体等公共来源，以及自己接触和使用产品的经验。</p>
-<p>不同来源发挥的作用有所不同。商业信息可以让消费者知道有哪些选项，个人经验和他人的意见则可能参与评价。随着信息积累，选择范围会发生变化。</p>
+<p class="sample">搜索有不同强度。较弱时，消费者只是比平时更留意相关信息。较强时，他会主动询问、查阅和接触产品。信息可以来自亲友等个人来源、企业提供的商业来源、公共媒体等公共来源，以及自己接触和使用产品的经验。</p>
+<p class="sample">不同来源发挥的作用有所不同。商业信息可以让消费者知道有哪些选项，个人经验和他人的意见则可能参与评价。随着信息积累，选择范围会发生变化。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1250,29 +1402,29 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>知晓集可以随着搜索扩大，原来进入考虑集的品牌也可能因新信息而被排除。<a href="#ch03">第 03 章</a>从企业角度界定竞争者，这里则从一次具体购买解释哪些品牌真正进入了最后的比较。</p>
+<p class="sample">知晓集可以随着搜索扩大，原来进入考虑集的品牌也可能因新信息而被排除。<a href="#ch03">第 03 章</a>从企业角度界定竞争者，这里则从一次具体购买解释哪些品牌真正进入了最后的比较。</p><figure class="plate" id="G12" aria-label="品牌选择集合"><figcaption><b>G12</b>品牌选择集合<button class="larger">放大</button></figcaption><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 337" class="plot land"><path d="M5 5h590v322h-590Z" class=""/><text x="300" y="32" class="bold">总集合</text><text x="300" y="55" class="sub">市场上存在的全部相关品牌</text><path d="M20 75h560v237h-560Z" class=""/><text x="300" y="102" class="bold">知晓集</text><text x="300" y="125" class="sub">消费者知道的品牌</text><path d="M35 145h530v152h-530Z" class=""/><text x="300" y="172" class="bold">考虑集</text><text x="300" y="195" class="sub">符合初步购买标准</text><path d="M50 215h500v67h-500Z" class="accent"/><text x="300" y="242" class="bold">选择集</text><text x="300" y="265" class="sub">进一步比较后仍有较大机会被选中</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 337" class="plot port"><path d="M5 5h330v322h-330Z" class=""/><text x="170" y="32" class="bold">总集合</text><text x="170" y="55" class="sub">市场上存在的全部相关品牌</text><path d="M20 75h300v237h-300Z" class=""/><text x="170" y="102" class="bold">知晓集</text><text x="170" y="125" class="sub">消费者知道的品牌</text><path d="M35 145h270v152h-270Z" class=""/><text x="170" y="172" class="bold">考虑集</text><text x="170" y="195" class="sub">符合初步购买标准</text><path d="M50 215h240v67h-240Z" class="accent"/><text x="170" y="242" class="bold">选择集</text><text x="170" y="265" class="sub">进一步比较后仍有较大机会被选中</text></svg><div class="legend">以一次购买的同一时点为准，内框包含在外框中，面积不表示数量。搜索可能扩大知晓集，新信息也可能让品牌退出考虑集。进入选择集仍未确定购买。</div></div><div class="foot"><a href="#s4-4" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 4.4</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <h5 id="三方案评估">三、方案评估</h5>
-<p>消费者希望通过产品取得某些利益，因而把产品看成一组能够带来这些利益的属性。不同属性的重要程度可以不同，消费者对各品牌在同一属性上的表现也可能有不同判断。两者结合起来，逐渐形成对备选方案的偏好。</p>
+<p class="sample">消费者希望通过产品取得某些利益，因而把产品看成一组能够带来这些利益的属性。不同属性的重要程度可以不同，消费者对各品牌在同一属性上的表现也可能有不同判断。两者结合起来，逐渐形成对备选方案的偏好。</p>
 <h5 id="四购买决策">四、购买决策</h5>
-<p>偏好可能进一步形成购买意向。要把意向变成一笔交易，消费者还要决定品牌、购买渠道、数量、时间和支付方式。其中任何一项尚未确定，都可能让交易延后。购买意向形成之后，也仍有改变的可能。</p>
+<p class="sample">偏好可能进一步形成购买意向。要把意向变成一笔交易，消费者还要决定品牌、购买渠道、数量、时间和支付方式。其中任何一项尚未确定，都可能让交易延后。购买意向形成之后，也仍有改变的可能。</p>
 <h5 id="五购后行为">五、购后行为</h5>
-<p>使用产品后，消费者会把实际感受到的表现与先前预期相比较。表现低于预期可能带来失望，达到预期会带来满意，超过预期则可能带来惊喜。因此，对同样的产品表现，原先预期不同的人可能作出不同评价。</p>
-<p>购买之后，消费者也可能因为注意到所选产品的不足，或听到其他品牌的优点而感到不安，继而留意支持原有选择的信息。购后感受会影响再次购买和向他人讲述这次经历的方式。产品怎样使用、消耗和处置，还会影响下一次购买何时发生。</p>
+<p class="sample">使用产品后，消费者会把实际感受到的表现与先前预期相比较。表现低于预期可能带来失望，达到预期会带来满意，超过预期则可能带来惊喜。因此，对同样的产品表现，原先预期不同的人可能作出不同评价。</p>
+<p class="sample">购买之后，消费者也可能因为注意到所选产品的不足，或听到其他品牌的优点而感到不安，继而留意支持原有选择的信息。购后感受会影响再次购买和向他人讲述这次经历的方式。产品怎样使用、消耗和处置，还会影响下一次购买何时发生。</p>
 <h4 id="s4-5">4.5　介入程度与判断</h4>
-<p>两位消费者同样看重质量，却可能得出不同结论。一个原因是他们对各品牌质量的看法不同，另一个原因是他们处理其他属性的方式不同。</p>
+<p class="sample">两位消费者同样看重质量，却可能得出不同结论。一个原因是他们对各品牌质量的看法不同，另一个原因是他们处理其他属性的方式不同。</p>
 <h5 id="信念与态度">信念与态度</h5>
-<p>信念是一个人对事物所持的描述性看法。态度包括相对持久的评价、情感和行动倾向。认为某个品牌具有一项属性，属于对它的信念。是否喜欢这个品牌、愿不愿意接近它，还涉及对这项属性和其他属性的评价。</p>
-<p>期望—价值模型把两类信息结合起来。一类是消费者相信各品牌在不同属性上表现如何，另一类是他赋予各项属性多大的重要性。综合评价时，重要性更高的属性对结果影响更大。一项属性上的不足，有可能由另一项属性上的优势补偿。</p>
+<p class="sample">信念是一个人对事物所持的描述性看法。态度包括相对持久的评价、情感和行动倾向。认为某个品牌具有一项属性，属于对它的信念。是否喜欢这个品牌、愿不愿意接近它，还涉及对这项属性和其他属性的评价。</p>
+<p class="sample">期望—价值模型把两类信息结合起来。一类是消费者相信各品牌在不同属性上表现如何，另一类是他赋予各项属性多大的重要性。综合评价时，重要性更高的属性对结果影响更大。一项属性上的不足，有可能由另一项属性上的优势补偿。</p>
 <h5 id="介入程度与判断方式">介入程度与判断方式</h5>
-<p>当消费者有动机、有能力也有机会仔细处理信息时，他更可能沿着中心路径形成态度，认真考虑与产品利益有关的主要理由。缺少这些条件时，他更可能沿着边缘路径，借助信息来源或呈现方式等线索形成判断。这是精细加工可能性模型对说服过程的解释。</p>
-<p>在实际选择中，时间和精力有限，消费者还可能采用启发式判断，即借助简化的经验规则作出选择。有些规则具有非补偿性。只要某项关键属性没有达到要求，其他方面再有吸引力，也可能无法使该方案继续留在选择集里。</p>
-<p>中心路径和边缘路径解释态度怎样形成或改变。补偿与非补偿则解释比较方案时，一项优点能否抵消另一项不足。两组概念回答的问题不同。</p>
+<p class="sample">当消费者有动机、有能力也有机会仔细处理信息时，他更可能沿着中心路径形成态度，认真考虑与产品利益有关的主要理由。缺少这些条件时，他更可能沿着边缘路径，借助信息来源或呈现方式等线索形成判断。这是精细加工可能性模型对说服过程的解释。</p>
+<p class="sample">在实际选择中，时间和精力有限，消费者还可能采用启发式判断，即借助简化的经验规则作出选择。有些规则具有非补偿性。只要某项关键属性没有达到要求，其他方面再有吸引力，也可能无法使该方案继续留在选择集里。</p>
+<p class="sample"><span class="penC m051">中心路径和边缘路径解释态度怎样形成或改变。补偿与非补偿则解释比较方案时，一项优点能否抵消另一项不足。</span>两组概念回答的问题不同。</p>
 <h5 id="从意向到行动">从意向到行动</h5>
-<p>他人的态度和临时出现的情境变化，都可能干扰购买意向。别人反对得有多强烈、消费者有多在意对方的意见，会影响他是否改变主意。原有购买条件突然改变，也会使先前的选择失去依据。</p>
-<p>此外，消费者还会考虑选择失误的后果。产品能否发挥预期功能、是否可能带来身体伤害、付出的价格是否值得，都涉及感知风险。风险也可能来自他人评价、自我感受，或选择不当后重新寻找产品所损失的时间和机会。消费者感到风险较高时，可能延迟、改变或放弃购买。</p>
+<p class="sample">他人的态度和临时出现的情境变化，都可能干扰购买意向。别人反对得有多强烈、消费者有多在意对方的意见，会影响他是否改变主意。原有购买条件突然改变，也会使先前的选择失去依据。</p>
+<p class="sample">此外，消费者还会考虑选择失误的后果。产品能否发挥预期功能、是否可能带来身体伤害、付出的价格是否值得，都涉及感知风险。风险也可能来自他人评价、自我感受，或选择不当后重新寻找产品所损失的时间和机会。消费者感到风险较高时，可能延迟、改变或放弃购买。</p>
 <h4 id="s4-6">4.6　组织采购情境与采购中心</h4>
-<p>企业购买原料、设备或服务，往往是为了继续向其他顾客提供产品和服务。终端顾客的购买变化会沿着供需关系向上传递。短期内，生产方式不易改变，某些投入品即使降价，采购量也未必明显增加。与此同时，终端需求的变化又可能引起生产设备采购量的较大波动。</p>
-<p>组织采购通常受到采购政策、技术要求和授权范围的约束。一次采购要重新作出多少判断，与组织过去是否处理过同类任务有关。</p>
+<p class="sample">企业购买原料、设备或服务，往往是为了继续向其他顾客提供产品和服务。终端顾客的购买变化会沿着供需关系向上传递。短期内，生产方式不易改变，某些投入品即使降价，采购量也未必明显增加。与此同时，终端需求的变化又可能引起生产设备采购量的较大波动。</p>
+<p class="sample">组织采购通常受到采购政策、技术要求和授权范围的约束。一次采购要重新作出多少判断，与组织过去是否处理过同类任务有关。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1295,8 +1447,8 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>全新采购一旦建立了稳定的规格、供应关系和评价依据，日后就可能成为日常重购。采购情境改变，参与决策的人及其影响程度也会改变。</p>
-<p>参与一项采购决策的个人和群体合称为<strong>采购中心</strong>。哪些人属于采购中心，取决于谁实际参与了这项决定。其成员可能来自多个部门。</p>
+<p class="sample">全新采购一旦建立了稳定的规格、供应关系和评价依据，日后就可能成为日常重购。采购情境改变，参与决策的人及其影响程度也会改变。</p>
+<p class="sample">参与一项采购决策的个人和群体合称为<strong class="penB m052">采购中心</strong>。哪些人属于采购中心，取决于谁实际参与了这项决定。其成员可能来自多个部门。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1335,9 +1487,9 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>一人可以承担多种角色，同一种角色也可能由多人共同承担。技术人员对规格的影响可能很大，采购人员在供应商选择和交易条款上则可能拥有更多决定权。各方共同承担采购结果，却可能关注不同的利益和风险。</p>
+<p class="sample"><span class="penC m053">一人可以承担多种角色，同一种角色也可能由多人共同承担。</span>技术人员对规格的影响可能很大，采购人员在供应商选择和交易条款上则可能拥有更多决定权。各方共同承担采购结果，却可能关注不同的利益和风险。</p>
 <h4 id="s4-7">4.7　组织采购流程与关系</h4>
-<p>完整的组织采购流程包括八个阶段。把相邻阶段放在一起，可以看清采购决定如何从一个有待解决的问题，逐步变成可以评价的履约结果。</p>
+<p class="sample">完整的组织采购流程包括八个阶段。把相邻阶段放在一起，可以看清采购决定如何从一个有待解决的问题，逐步变成可以评价的履约结果。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1364,28 +1516,28 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>需求描述和产品规格之间有一个重要区别。前者说明组织想取得怎样的结果，后者把结果转化为可以比较和检验的具体要求。规格一旦确定，能够参与后续比较的供应商范围也随之改变。</p>
-<p>供应商选择还涉及交付、支持和服务。采购方如果需要多项产品和服务共同解决问题，就会关心这些部分能否配合，以及由谁承担协调责任。成交价格相近的提案，可能因此具有不同的整体价值。</p>
-<p>绩效评估把这次采购与下次采购联系起来。组织可以依据实际表现维持、调整或结束供应关系。已有经验越充分，下一次采购越可能沿用部分结论，完整流程中的一些阶段也就可以简化。</p>
+<p class="sample">需求描述和产品规格之间有一个重要区别。前者说明组织想取得怎样的结果，后者把结果转化为可以比较和检验的具体要求。规格一旦确定，能够参与后续比较的供应商范围也随之改变。</p>
+<p class="sample">供应商选择还涉及交付、支持和服务。采购方如果需要多项产品和服务共同解决问题，就会关心这些部分能否配合，以及由谁承担协调责任。成交价格相近的提案，可能因此具有不同的整体价值。</p>
+<p class="sample">绩效评估把这次采购与下次采购联系起来。组织可以依据实际表现维持、调整或结束供应关系。已有经验越充分，下一次采购越可能沿用部分结论，完整流程中的一些阶段也就可以简化。</p>
 <h5 id="信任信誉与专项投资">信任、信誉与专项投资</h5>
-<p>长期合作使双方逐渐积累对彼此能力和行为的认识。企业信誉涉及顾客是否相信企业能够兑现承诺。可以从专业能力、诚实可靠程度和企业给人的好感三个方面解释这种判断。信任还涉及合作中一方是否愿意照顾另一方的利益。</p>
-<p>紧密协调有时要求双方为特定关系投入专门的设备、培训或系统。这类专项投资能提高合作效率，但一旦关系终止，原有投入转作其他用途时可能失去相当一部分价值。</p>
-<p>当一方已经作出难以转用的投入，另一方就可能利用这种依赖，隐瞒信息、减少原先承诺的交付，或在情况变化时拒绝作出必要配合。这类利用合作关系谋取自身利益、损害对方的行为，属于机会主义。由此，合作带来的效率和合作中承担的风险可以同时增加。</p>
-<p>回到本章开头，顾客最终买了另一个品牌，只能确定这次选择的结果。个人购买中，品牌可能在初步筛选时就被排除，也可能在形成偏好之后因情境变化而落选。组织采购中，技术认可、采购选择和正式批准还可能分别掌握在不同的人手里。</p>
-<p>这些解释都可能成立。要判断究竟是哪一种，就需要知道手里的资料记录了哪一段过程。</p>
+<p class="sample">长期合作使双方逐渐积累对彼此能力和行为的认识。企业信誉涉及顾客是否相信企业能够兑现承诺。可以从专业能力、诚实可靠程度和企业给人的好感三个方面解释这种判断。信任还涉及合作中一方是否愿意照顾另一方的利益。</p>
+<p class="sample">紧密协调有时要求双方为特定关系投入专门的设备、培训或系统。这类专项投资能提高合作效率，但一旦关系终止，原有投入转作其他用途时可能失去相当一部分价值。</p>
+<p class="sample">当一方已经作出难以转用的投入，另一方就可能利用这种依赖，隐瞒信息、减少原先承诺的交付，或在情况变化时拒绝作出必要配合。这类利用合作关系谋取自身利益、损害对方的行为，属于机会主义。由此，合作带来的效率和合作中承担的风险可以同时增加。</p>
+<p class="sample">回到本章开头，顾客最终买了另一个品牌，只能确定这次选择的结果。个人购买中，品牌可能在初步筛选时就被排除，也可能在形成偏好之后因情境变化而落选。组织采购中，技术认可、采购选择和正式批准还可能分别掌握在不同的人手里。</p>
+<p class="sample">这些解释都可能成立。要判断究竟是哪一种，就需要知道手里的资料记录了哪一段过程。</p>
 
 
 <h3 id="ch05">第 05 章　市场调研与需求洞察</h3>
-<p>顾客在调查中表示愿意购买一种产品。知道有多少人这样回答，能否据此预测产品上市后的销量？</p>
-<p>回答这道题，首先要知道说愿意买的是哪些人、他们回答时设想的购买条件是什么。即使这些人后来都买了，购买人数与一定时期内的销售量之间，还隔着每人买多少、会买几次等问题。如果市场上有多家企业满足同一种需要，整个市场的购买量与一家公司的销量又有差别。</p>
-<p>一份资料能把判断推进到哪一步，取决于它是为了解答什么问题、怎样取得的，以及判断所依赖的条件。</p>
+<p class="sample">顾客在调查中表示愿意购买一种产品。知道有多少人这样回答，能否据此预测产品上市后的销量？</p>
+<p class="sample">回答这道题，首先要知道说愿意买的是哪些人、他们回答时设想的购买条件是什么。即使这些人后来都买了，购买人数与一定时期内的销售量之间，还隔着每人买多少、会买几次等问题。如果市场上有多家企业满足同一种需要，整个市场的购买量与一家公司的销量又有差别。</p>
+<p class="sample">一份资料能把判断推进到哪一步，取决于它是为了解答什么问题、怎样取得的，以及判断所依赖的条件。</p>
 <h4 id="s5-1">5.1　调研与洞察</h4>
-<p>市场洞察是八大模块的起点。企业需要持续了解宏观环境、行业、竞争者和目标顾客。<a href="#ch03">第 03 章</a>介绍的几个模型，分别为这些资料中的一部分提供了组织方式。模型里关于环境变化、行业压力和企业能力的判断，又需要有相应的资料作为依据。</p>
-<p>当一项具体决策需要更多依据时，企业就要明确该研究什么。<strong>营销调研</strong>围绕一个具体的营销情境，系统地设计研究、收集和分析信息，并报告与问题有关的发现。<strong>营销洞察</strong>则进一步解释某项营销活动如何产生效果、为什么产生这样的效果，以及这些发现对决策意味着什么。</p>
-<p>哪些信息会改变我们原来的决定？这个问题把日常的市场观察转化为一次具体的调研任务。</p>
+<p class="sample">市场洞察是八大模块的起点。企业需要持续了解宏观环境、行业、竞争者和目标顾客。<a href="#ch03">第 03 章</a>介绍的几个模型，分别为这些资料中的一部分提供了组织方式。模型里关于环境变化、行业压力和企业能力的判断，又需要有相应的资料作为依据。</p>
+<p class="sample">当一项具体决策需要更多依据时，企业就要明确该研究什么。<strong class="penB m054">营销调研</strong>围绕一个具体的营销情境，系统地设计研究、收集和分析信息，并报告与问题有关的发现。<strong class="penB m055">营销洞察</strong>则进一步解释某项营销活动如何产生效果、为什么产生这样的效果，以及这些发现对决策意味着什么。</p>
+<p class="sample">哪些信息会改变我们原来的决定？这个问题把日常的市场观察转化为一次具体的调研任务。</p>
 <h5 id="从决策到研究问题">从决策到研究问题</h5>
-<p>管理者面临的是要作出什么选择。研究问题把这种选择转化为尚待弄清的事实或关系。资料需求再说明，要判断这些事实或关系，必须观察哪些对象、取得哪些信息。</p>
-<p>以本章开头的问题为例，了解顾客为什么愿意购买、估计愿意购买者所占的比例、判断某个条件的变化会不会提高购买率，分别对应三类研究目的。</p>
+<p class="sample">管理者面临的是要作出什么选择。研究问题把这种选择转化为尚待弄清的事实或关系。资料需求再说明，要判断这些事实或关系，必须观察哪些对象、取得哪些信息。</p>
+<p class="sample">以本章开头的问题为例，了解顾客为什么愿意购买、估计愿意购买者所占的比例、判断某个条件的变化会不会提高购买率，分别对应三类研究目的。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1408,20 +1560,20 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>如果把问题笼统地定为了解顾客，就很难决定哪些资料与决策有关。如果一开始就把购买不足归因于价格，研究范围又可能窄到无法容纳其他解释。</p>
-<p>问题的界定决定研究需要提供哪类信息，调研计划据此确定资料来源、方法、工具、样本和联系方式。信息收集之后，分析把资料整理成可以解释的结果，最终由决策者判断这些发现是否足以改变原来的选择。</p>
+<p class="sample">如果把问题笼统地定为了解顾客，就很难决定哪些资料与决策有关。如果一开始就把购买不足归因于价格，研究范围又可能窄到无法容纳其他解释。</p>
+<p class="sample">问题的界定决定研究需要提供哪类信息，调研计划据此确定资料来源、方法、工具、样本和联系方式。信息收集之后，分析把资料整理成可以解释的结果，最终由决策者判断这些发现是否足以改变原来的选择。</p>
 <h4 id="s5-2">5.2　资料来源与研究类型</h4>
 <h5 id="一手数据与二手数据">一手数据与二手数据</h5>
-<p>为当前研究专门收集的资料称为<strong>一手数据</strong>（也称原始数据）。此前为其他目的收集、现在用于这项研究的资料称为<strong>二手数据</strong>。区分两者要看最初收集的目的，与数据是否经过清洗无关。</p>
-<p>企业为了完成订单而保存的交易记录，后来用来研究购买频率，就属于二手数据。外部行业统计也可能是二手数据。相反，企业委托外部机构专门为当前问题实施的调查，得到的仍是一手数据。</p>
-<p>已有资料通常取得较快、成本较低。它是否有用，还取决于所覆盖的顾客、时期和统计内容是否符合当前问题。原有资料缺失、过时或可靠性不足时，就会产生重新收集资料的需要。</p>
+<p class="sample">为当前研究专门收集的资料称为<strong class="penB m056">一手数据</strong>（也称原始数据）。此前为其他目的收集、现在用于这项研究的资料称为<strong class="penB m057">二手数据</strong>。区分两者要看最初收集的目的，与数据是否经过清洗无关。</p>
+<p class="sample">企业为了完成订单而保存的交易记录，后来用来研究购买频率，就属于二手数据。外部行业统计也可能是二手数据。相反，企业委托外部机构专门为当前问题实施的调查，得到的仍是一手数据。</p>
+<p class="sample">已有资料通常取得较快、成本较低。它是否有用，还取决于所覆盖的顾客、时期和统计内容是否符合当前问题。原有资料缺失、过时或可靠性不足时，就会产生重新收集资料的需要。</p>
 <h5 id="定性研究与定量研究">定性研究与定量研究</h5>
-<p>定性研究允许受访者用自己的语言谈论经历、感受和判断。深度访谈可以沿着个人经历追问，焦点小组则让参与者在讨论中补充、质疑或引出彼此的看法。这些资料有助于发现原先没有想到的购买理由，也能揭示顾客如何理解某个词。</p>
-<p>定量研究用较为一致的测量方式记录回答或行为，使不同对象之间可以比较。它可以描述某种理由被提及的比例、行为发生的频率，以及不同群体之间的差异。</p>
-<p>两种研究可以前后衔接。先通过访谈发现顾客在意哪些属性，再通过结构化问卷了解这些属性受到重视的程度。前一项研究决定哪些内容值得测量，后一项研究说明这些看法在所调查的人群中怎样分布。</p>
-<p>资料来源与研究类型是两个维度。为当前研究新做的访谈和问卷都能产生一手数据，已有的交易记录也能用于定量分析。至于研究能否回答因果问题，还取决于研究设计能否排除其他解释。</p>
+<p class="sample">定性研究允许受访者用自己的语言谈论经历、感受和判断。深度访谈可以沿着个人经历追问，焦点小组则让参与者在讨论中补充、质疑或引出彼此的看法。这些资料有助于发现原先没有想到的购买理由，也能揭示顾客如何理解某个词。</p>
+<p class="sample">定量研究用较为一致的测量方式记录回答或行为，使不同对象之间可以比较。它可以描述某种理由被提及的比例、行为发生的频率，以及不同群体之间的差异。</p>
+<p class="sample">两种研究可以前后衔接。先通过访谈发现顾客在意哪些属性，再通过结构化问卷了解这些属性受到重视的程度。前一项研究决定哪些内容值得测量，后一项研究说明这些看法在所调查的人群中怎样分布。</p>
+<p class="sample"><span class="penC m058">资料来源与研究类型是两个维度。</span>为当前研究新做的访谈和问卷都能产生一手数据，已有的交易记录也能用于定量分析。至于研究能否回答因果问题，还取决于研究设计能否排除其他解释。</p>
 <h4 id="s5-3">5.3　研究方法与证据</h4>
-<p>顾客说自己怎样选、实际怎样选，以及改变某个条件后会怎样选，分别需要不同的证据。</p>
+<p class="sample">顾客说自己怎样选、实际怎样选，以及改变某个条件后会怎样选，分别需要不同的证据。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1459,18 +1611,18 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <h5 id="研究方法与测量工具">研究方法与测量工具</h5>
-<p>调查是一种取得信息的方法，问卷是承载问题的工具。封闭式问题预先给出选项，便于比较和汇总。开放式问题保留受访者自己的表达，能让研究者看到预设选项以外的想法。一份问卷也可以同时包含这两种问题。</p>
-<p>顾客有时很难直接说出对品牌的印象。<strong>词语联想</strong>记录首先想到的内容，<strong>投射技术</strong>请受访者补全或解释含义模糊的材料，<strong>视觉化</strong>让人用图画或照片表达看法。<strong>品牌人格化</strong>请人把品牌想象成一个人，描述它的性格。<strong>阶梯法</strong>则连续追问一项属性为什么重要，逐步找到背后的动机和目标。</p>
-<p>设备也能记录注意或身体反应等信息。记录到某种反应以后，这种反应对顾客意味着什么，仍然需要解释。</p>
+<p class="sample">调查是一种取得信息的方法，问卷是承载问题的工具。封闭式问题预先给出选项，便于比较和汇总。开放式问题保留受访者自己的表达，能让研究者看到预设选项以外的想法。一份问卷也可以同时包含这两种问题。</p>
+<p class="sample">顾客有时很难直接说出对品牌的印象。<strong class="penB m059">词语联想</strong>记录首先想到的内容，<strong class="penB m060">投射技术</strong>请受访者补全或解释含义模糊的材料，<strong class="penB m061">视觉化</strong>让人用图画或照片表达看法。<strong class="penB m062">品牌人格化</strong>请人把品牌想象成一个人，描述它的性格。<strong class="penB m063">阶梯法</strong>则连续追问一项属性为什么重要，逐步找到背后的动机和目标。</p>
+<p class="sample">设备也能记录注意或身体反应等信息。记录到某种反应以后，这种反应对顾客意味着什么，仍然需要解释。</p>
 <h5 id="行为记录增加了哪些信息">行为记录增加了哪些信息</h5>
-<p>传统顾客档案可能只有背景资料和少数交易记录。行为追踪能把广告浏览、网站访问、购买、复购和推荐等记录按时间串联起来，让研究者看见一次购买前后还发生了哪些接触。</p>
-<p>这也使意向和实际行为有机会相互对照。如果一个人曾表示愿意购买，后来没有成交，两份资料可以同时成立。前者记录了当时的想法，后者记录了此后在特定范围内发生的行为。两者的差距提示还有条件需要解释。要了解顾客当时如何权衡，可以结合访谈。要进一步判断某项改动是否影响购买，还需要合理的对照。</p>
+<p class="sample">传统顾客档案可能只有背景资料和少数交易记录。行为追踪能把广告浏览、网站访问、购买、复购和推荐等记录按时间串联起来，让研究者看见一次购买前后还发生了哪些接触。</p>
+<p class="sample">这也使意向和实际行为有机会相互对照。如果一个人曾表示愿意购买，后来没有成交，两份资料可以同时成立。前者记录了当时的想法，后者记录了此后在特定范围内发生的行为。两者的差距提示还有条件需要解释。要了解顾客当时如何权衡，可以结合访谈。要进一步判断某项改动是否影响购买，还需要合理的对照。</p>
 <h5 id="因果判断为什么需要比较">因果判断为什么需要比较</h5>
-<p>曾接触某项传播的人购买得更多，可能是传播产生了影响，也可能是原本就更愿意购买的人更关注这类信息。只比较两组已经发生的行为，两种解释都说得通。</p>
-<p>实验研究通过选择可比的受试群体、给予不同安排并控制其他影响，尽量使两组之间有意义的差别集中在所研究的因素上。随后还要检验观察到的反应差异是否具有统计显著性。只有研究设计能够排除相互竞争的解释，差异才更有理由归于所研究的因素。</p>
+<p class="sample">曾接触某项传播的人购买得更多，可能是传播产生了影响，也可能是原本就更愿意购买的人更关注这类信息。只比较两组已经发生的行为，两种解释都说得通。</p>
+<p class="sample">实验研究通过选择可比的受试群体、给予不同安排并控制其他影响，尽量使两组之间有意义的差别集中在所研究的因素上。随后还要检验观察到的反应差异是否具有统计显著性。<span class="penA m064">只有研究设计能够排除相互竞争的解释，差异才更有理由归于所研究的因素。</span></p>
 <h4 id="s5-4">5.4　抽样与信息分析</h4>
-<p>一项调查即使准确记录了每位受访者的回答，也仍然面临一个问题。这些回答能够说明谁的情况？</p>
-<p><strong>抽样计划</strong>由三个相互联系的决定组成。</p>
+<p class="sample">一项调查即使准确记录了每位受访者的回答，也仍然面临一个问题。这些回答能够说明谁的情况？</p>
+<p class="sample"><strong class="penB m065">抽样计划</strong>由三个相互联系的决定组成。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1493,15 +1645,15 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>如果研究关心的是所有潜在购买者，实际接触到的却只有已经成交的顾客，未购买者的理由就没有进入资料。即使再增加很多已有顾客的回答，缺少的仍然是同一群人。<strong>样本规模说明调查了多少对象，抽样范围和选择方式影响结果能够推及谁。</strong></p>
-<p>联系方式也会影响最后取得的资料。在线调查便于迅速取得回答和记录访问行为。面对面访谈可以追问并观察非语言反应，同时可能受到访谈者影响。邮件或电子邮件便于受访者自行作答，研究者却较难当场澄清误解。电话访问可以即时交流，能否联系到对方、对方是否愿意回答都会影响结果。</p>
+<p class="sample">如果研究关心的是所有潜在购买者，实际接触到的却只有已经成交的顾客，未购买者的理由就没有进入资料。即使再增加很多已有顾客的回答，缺少的仍然是同一群人。<strong><span class="penA m066">样本规模说明调查了多少对象，抽样范围和选择方式影响结果能够推及谁。</span></strong></p>
+<p class="sample">联系方式也会影响最后取得的资料。在线调查便于迅速取得回答和记录访问行为。面对面访谈可以追问并观察非语言反应，同时可能受到访谈者影响。邮件或电子邮件便于受访者自行作答，研究者却较难当场澄清误解。电话访问可以即时交流，能否联系到对方、对方是否愿意回答都会影响结果。</p>
 <h5 id="从记录到解释">从记录到解释</h5>
-<p>汇总资料时，平均数描述总体水平，离散程度说明不同对象之间的差异。两个群体的平均回答相近，内部意见可能一个集中、一个分散。按顾客特征或行为分别比较，还可能发现总体数字中看不出来的差别。</p>
-<p>数据挖掘从大量记录中寻找与个人、市场趋势和顾客群体有关的模式。顾客数据库可以把不同时间的接触和交易联系起来，帮助理解哪些行为经常一起出现、哪些顾客的购买发生了变化。</p>
-<p>这些模式为解释提供线索。它们究竟反映了顾客的选择、接触机会的差异，还是某项营销活动的影响，仍要结合资料的取得方式判断。至此，研究结果才能回到最初的决策问题。</p>
+<p class="sample">汇总资料时，平均数描述总体水平，离散程度说明不同对象之间的差异。两个群体的平均回答相近，内部意见可能一个集中、一个分散。按顾客特征或行为分别比较，还可能发现总体数字中看不出来的差别。</p>
+<p class="sample">数据挖掘从大量记录中寻找与个人、市场趋势和顾客群体有关的模式。顾客数据库可以把不同时间的接触和交易联系起来，帮助理解哪些行为经常一起出现、哪些顾客的购买发生了变化。</p>
+<p class="sample">这些模式为解释提供线索。它们究竟反映了顾客的选择、接触机会的差异，还是某项营销活动的影响，仍要结合资料的取得方式判断。至此，研究结果才能回到最初的决策问题。</p>
 <h4 id="s5-5">5.5　需求、预测与潜量</h4>
-<p><a href="#s4-3">第 4.3 节</a>讨论了购买能力怎样影响个人需求。要估计一群人会买多少，还要明确供应品、顾客群、地区、时期、市场环境和营销方案。</p>
-<p>衡量需求时，先分清要了解的是整个市场，还是其中一家公司。两个范围各有三个相关概念。</p>
+<p class="sample"><a href="#s4-3">第 4.3 节</a>讨论了购买能力怎样影响个人需求。要估计一群人会买多少，还要明确供应品、顾客群、地区、时期、市场环境和营销方案。</p>
+<p class="sample">衡量需求时，先分清要了解的是整个市场，还是其中一家公司。两个范围各有三个相关概念。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1513,30 +1665,30 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <tbody>
 <tr class="odd">
 <td>在给定条件下有多少购买？</td>
-<td><strong>市场需求</strong>是特定顾客群在相应条件下的总购买量</td>
-<td><strong>公司需求</strong>是估计在不同营销努力水平下，公司能够取得的那部分市场需求</td>
+<td><strong class="penB m067">市场需求</strong>是特定顾客群在相应条件下的总购买量</td>
+<td><strong class="penB m068">公司需求</strong>是估计在不同营销努力水平下，公司能够取得的那部分市场需求</td>
 </tr>
 <tr class="even">
 <td>按相应的营销投入或计划，预计会有多少？</td>
-<td><strong>市场预测</strong>是与行业实际营销支出水平相对应的市场需求</td>
-<td><strong>公司销售预测</strong>是在选定营销计划和假定环境下，公司预计实现的销售水平</td>
+<td><strong class="penB m069">市场预测</strong>是与行业实际营销支出水平相对应的市场需求</td>
+<td><strong class="penB m070">公司销售预测</strong>是在选定营销计划和假定环境下，公司预计实现的销售水平</td>
 </tr>
 <tr class="odd">
 <td>营销努力继续增加，销售能接近什么上限？</td>
-<td><strong>总市场潜量</strong>是给定环境和时期内，行业营销投入不断增加时，整个市场需求接近的极限</td>
-<td><strong>公司销售潜量</strong>是相对于竞争者持续增加营销努力时，公司需求接近的极限</td>
+<td><strong class="penB m071">总市场潜量</strong>是给定环境和时期内，行业营销投入不断增加时，整个市场需求接近的极限</td>
+<td><strong class="penB m072">公司销售潜量</strong>是相对于竞争者持续增加营销努力时，公司需求接近的极限</td>
 </tr>
 </tbody>
 </table>
 <h5 id="需求为什么随条件变化">需求为什么随条件变化</h5>
-<p>顾客对供应品的了解、取得供应品的便利程度等，都会受到营销活动影响。因此，即使顾客群和时期相同，不同的行业营销投入也可能对应不同的市场需求。当投入继续增加而新增购买已经很少时，市场需求便接近这一环境下的极限。</p>
-<p>环境本身也会改变。顾客购买能力变化，即使行业维持原有投入，市场所能达到的上限也可能随之变化。总市场潜量因而始终带有环境条件。</p>
-<p>估算总市场潜量的金额时，先估计潜在购买者有多少人，再以每位<strong>实际购买者</strong>在该时期内的平均购买量为依据，最后乘以单位价格。人数反映市场可能覆盖多大范围，人均购买量反映购买者在这一时期买多少。若只有每次购买的数量，还要考虑该期的购买频率。</p>
-<p>对于单家公司，还要考虑顾客如何比较它和竞争者的产品、服务、价格与沟通，以及各方营销支出的相对规模和成效。公司销售潜量受整个市场潜量约束。即使本公司的投入很高，顾客仍可能选择其他企业。</p>
+<p class="sample">顾客对供应品的了解、取得供应品的便利程度等，都会受到营销活动影响。因此，即使顾客群和时期相同，不同的行业营销投入也可能对应不同的市场需求。当投入继续增加而新增购买已经很少时，市场需求便接近这一环境下的极限。</p>
+<p class="sample">环境本身也会改变。顾客购买能力变化，即使行业维持原有投入，市场所能达到的上限也可能随之变化。<span class="penC m073">总市场潜量因而始终带有环境条件。</span></p>
+<p class="sample">估算总市场潜量的金额时，先估计潜在购买者有多少人，再以每位<strong class="penB m074">实际购买者</strong>在该时期内的平均购买量为依据，最后乘以单位价格。人数反映市场可能覆盖多大范围，人均购买量反映购买者在这一时期买多少。若只有每次购买的数量，还要考虑该期的购买频率。</p>
+<p class="sample">对于单家公司，还要考虑顾客如何比较它和竞争者的产品、服务、价格与沟通，以及各方营销支出的相对规模和成效。公司销售潜量受整个市场潜量约束。即使本公司的投入很高，顾客仍可能选择其他企业。</p><figure class="plate" id="G14" aria-label="市场需求、预测与潜量"><figcaption><b>G14</b>市场需求、预测与潜量<button class="larger">放大</button></figcaption><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 245" class="plot land"><text x="150" y="22" class="sub">整个市场</text><text x="150" y="55" class="bold">市场需求</text><text x="150" y="78" class="sub">特定顾客群在给定条件下的总购买量</text><path d="M25 97v89m0 -70h14m-14 70h14" class="accent"/><text x="159" y="121" class="bold">市场预测</text><text x="159" y="144" class="sub">行业实际营销支出水平</text><text x="159" y="191" class="bold">总市场潜量</text><text x="159" y="214" class="sub">给定环境和时期，行业投入持续增加</text><path d="M300 5v227" class="guide"/><text x="450" y="22" class="sub">单家公司</text><text x="450" y="55" class="bold">公司需求</text><text x="450" y="78" class="sub">不同努力下可取得的那部分市场需求</text><path d="M325 97v89m0 -70h14m-14 70h14" class="accent"/><text x="459" y="121" class="bold">公司销售预测</text><text x="459" y="144" class="sub">选定营销计划和假定环境</text><text x="459" y="191" class="bold">公司销售潜量</text><text x="459" y="214" class="sub">相对竞争者持续增加营销努力</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 460" class="plot port"><text x="170" y="20" class="sub">整个市场</text><text x="170" y="53" class="bold">市场需求</text><text x="170" y="76" class="sub">特定顾客群在给定条件下的总购买量</text><path d="M45 95v89m0 -70h14m-14 70h14" class="accent"/><text x="179" y="119" class="bold">市场预测</text><text x="179" y="142" class="sub">行业实际营销支出水平</text><text x="179" y="189" class="bold">总市场潜量</text><text x="179" y="212" class="sub">给定环境和时期，行业投入持续增加</text><path d="M22 238h296" class="guide"/><text x="170" y="267" class="sub">单家公司</text><text x="170" y="300" class="bold">公司需求</text><text x="170" y="323" class="sub">不同努力下可取得的那部分市场需求</text><path d="M45 342v89m0 -70h14m-14 70h14" class="accent"/><text x="179" y="366" class="bold">公司销售预测</text><text x="179" y="389" class="sub">选定营销计划和假定环境</text><text x="179" y="436" class="bold">公司销售潜量</text><text x="179" y="459" class="sub">相对竞争者持续增加营销努力</text></svg><div class="legend">先确定供应品、顾客群、地区、时期、市场环境和营销方案。预测看相应条件下的预计结果，潜量看需求能接近的极限。公司销售潜量受整个市场潜量约束。图中位置不表示数值大小。</div></div><div class="foot"><a href="#s5-5" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 5.5</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <h5 id="预测配额与预算">预测、配额与预算</h5>
-<p>公司销售预测表达在既定计划下预计会出现的结果。销售配额给产品线、部门或销售人员规定要争取的目标，出于激励目的，通常略高于预测。销售预算用于安排采购、生产和现金流，出于控制风险的考虑，通常采用较为保守的估计。三者的用途不同，数值也就可能不同。</p>
+<p class="sample">公司销售预测表达在既定计划下预计会出现的结果。销售配额给产品线、部门或销售人员规定要争取的目标，出于激励目的，通常略高于预测。销售预算用于安排采购、生产和现金流，出于控制风险的考虑，通常采用较为保守的估计。三者的用途不同，数值也就可能不同。</p>
 <h5 id="预测的依据">预测的依据</h5>
-<p>从整体环境推算时，宏观经济判断为行业销售预测提供条件，行业预测再结合公司预计取得的份额，形成公司销售预测。预测还可以依靠三类信息。</p>
+<p class="sample">从整体环境推算时，宏观经济判断为行业销售预测提供条件，行业预测再结合公司预计取得的份额，形成公司销售预测。预测还可以依靠三类信息。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1563,9 +1715,9 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>回到本章开头。调查中表示愿意购买的人所占的比例，直接说明的是特定受访者在调查条件下表达的意向。由此估计市场购买量，需要明确这些人代表谁、意向在什么条件下能够实现，以及一定时期内的购买频率和数量。再从市场购买量推到公司销量，还要解释顾客为什么会选择这家公司。</p>
-<p>第二篇从三个角度回答了怎样理解市场。市场环境与竞争分析说明顾客有哪些选择，购买行为解释这些选择怎样进入个人或组织的决定，市场调研则帮助判断哪些解释有证据支持、可以适用于哪些人。</p>
-<p>同一个市场中的顾客，可能需要不同的利益，也可能以不同方式作出决定。哪些差异值得用来划分市场？在划分出来的群体中，企业又依据什么决定优先服务谁？第三篇将从市场细分与目标市场选择开始。</p>
+<p class="sample">回到本章开头。调查中表示愿意购买的人所占的比例，直接说明的是特定受访者在调查条件下表达的意向。由此估计市场购买量，需要明确这些人代表谁、意向在什么条件下能够实现，以及一定时期内的购买频率和数量。再从市场购买量推到公司销量，还要解释顾客为什么会选择这家公司。</p>
+<p class="sample">第二篇从三个角度回答了怎样理解市场。市场环境与竞争分析说明顾客有哪些选择，购买行为解释这些选择怎样进入个人或组织的决定，市场调研则帮助判断哪些解释有证据支持、可以适用于哪些人。</p>
+<p class="sample">同一个市场中的顾客，可能需要不同的利益，也可能以不同方式作出决定。哪些差异值得用来划分市场？在划分出来的群体中，企业又依据什么决定优先服务谁？第三篇将从市场细分与目标市场选择开始。</p>
 
 
 <h2 id="第三篇-制定营销战略">第三篇　制定营销战略</h2>
@@ -1575,7 +1727,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>第二篇讨论了怎样认识市场中的差异。进入营销战略，这些差异有了新的用途。企业要据此确定，哪些顾客的需要值得放在一起考虑，哪些需要值得优先满足。</p>
 <h4 id="s6-1">6.1　市场细分与目标市场选择的区别</h4>
 <p>市场上有哪些需要不同的顾客群？其中哪些群体值得企业优先服务？</p>
-<p><strong>细分的结果是若干可以比较的顾客群，选择的结果是企业愿意为哪些顾客安排资源。</strong> 两者之间还隔着一次对企业能力、竞争状况和顾客价值的判断。</p>
+<p class="sample"><strong><span class="penA m075">细分的结果是若干可以比较的顾客群，选择的结果是企业愿意为哪些顾客安排资源。</span></strong> 两者之间还隔着一次对企业能力、竞争状况和顾客价值的判断。</p>
 <p>一个细分市场中的顾客，具有某些相近的需要和欲望。这种相近有特定的范围。两个人可以在生活习惯和职业上相差很远，却希望从某项服务中获得同一种利益。反过来，年龄、收入都接近的人，也可能对同一种产品提出相互冲突的要求。</p>
 <p>为什么要在这些差异中作出取舍？如果一部分顾客看重的改进会增加另一部分顾客不愿承担的成本，企业就很难用同一种供应品让两边都满意。确定优先服务的对象之后，产品应当保留什么、哪些环节值得增加投入，才有了共同的判断依据。</p>
 <p>这也解释了细分与差异化的联系。细分找出顾客之间的差异。差异化则要让选定的顾客感到，与其他选择相比，这家企业在他们重视的地方能提供更好的价值。前者为后者指出方向，能否做到还取决于企业的能力。</p>
@@ -1674,7 +1826,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>沿着同一行看，采购权的分布相同，履约要求发生了变化。沿着同一列看，交付要求相同，供应商要面对的决策单位却不同。把两项条件合起来，才能同时看见谁有权决定和企业需要怎样交付。</p>
-<p>这个网格按采购任务归类。同一家企业在不同时期的订单可以落入不同位置。因此，按格子统计的订单量与独立企业数含义不同。模型能够说明某一组由哪些条件界定，无法单凭格子的位置说明这一组有多大、是否值得进入。</p>
+<p class="sample">这个网格按采购任务归类。同一家企业在不同时期的订单可以落入不同位置。<span class="penC m076">因此，按格子统计的订单量与独立企业数含义不同。</span>模型能够说明某一组由哪些条件界定，无法单凭格子的位置说明这一组有多大、是否值得进入。</p><figure class="plate" id="G15" aria-label="多维市场细分网格"><figcaption><b>G15</b>多维市场细分网格<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 198" aria-label="多维市场细分网格"><title>多维市场细分网格</title><text x="210" y="19" class="hi">交付紧迫程度</text><text x="51" y="52" class="sm">采购组织方式</text><text x="156" y="52" class="sm">常规交付</text><text x="275" y="52" class="sm">紧急交付</text><path d="M3 66H337M3 129H337M3 192H337M98 33V192M215 33V192" class="light"/><text x="49" y="103" class="b">集中采购</text><text x="156" y="92" class="">集中决定</text><text x="156" y="114" class="sm">常规期限</text><text x="275" y="92" class="">集中决定</text><text x="275" y="114" class="sm">立即交付</text><text x="49" y="166" class="b">分散采购</text><text x="156" y="155" class="">各单位决定</text><text x="156" y="177" class="sm">常规期限</text><text x="275" y="155" class="">各单位决定</text><text x="275" y="177" class="sm">立即交付</text></svg><div class="legend">每格同时满足行、列两项条件。同一企业的不同订单可落入不同格，格子大小不代表市场规模或进入价值。</div></div><div class="foot"><a href="#s6-3" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 6.3</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>增加维度可以让描述更具体，也可能只是把具有相同需要的顾客拆得更细。判断新增差异有什么意义，要看它是否改变顾客所求的利益，或改变企业满足这些需要的方式。</p>
 <h4 id="s6-4">6.4　战略目标市场选择</h4>
 <p>面对已经划分出来的顾客群，企业需要从双方的角度各问一个问题。企业能为这群顾客创造怎样的价值？这群顾客又能为企业创造怎样的价值？</p>
@@ -1708,18 +1860,18 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>规模价值与成本结构有关。当固定投入较高、增加一位顾客的额外成本较低时，单个顾客贡献的利润即使有限，扩大服务规模仍可能有经济意义。信息价值则说明，较早使用产品的人为什么可能对后来的产品设计产生重要影响。</p>
-<p>两个方向必须合在一起看。吸引力很高的市场也会吸引其他竞争者。只有当企业具备相应能力，才能把市场中的机会转化为顾客愿意接受的供应品。反过来，企业即使很擅长满足一类需要，持续为此投入资源也要有相应的回报。</p>
+<p class="sample">两个方向必须合在一起看。吸引力很高的市场也会吸引其他竞争者。<span class="penA m077">只有当企业具备相应能力，才能把市场中的机会转化为顾客愿意接受的供应品。反过来，企业即使很擅长满足一类需要，持续为此投入资源也要有相应的回报。</span></p>
 <h4 id="s6-5">6.5　战术目标市场选择与画像</h4>
 <p>战略选择可以把目标顾客描述为重视某种利益、愿意为它承担一定成本的人。可是，企业在安排沟通与分销时，往往无法直接看见一个人有多重视这种利益。</p>
 <p>战术目标市场选择把需要与可观察的特征联系起来。顾客集中在哪里，习惯通过什么渠道获得信息，过去在什么场合使用过相关产品，这些线索共同构成顾客概貌。企业借此判断如何让选定的人了解并获得供应品。</p>
 <p>评价这种联系，可以采用两项标准。</p>
 <ul>
-<li><strong>有效性</strong>关心目标顾客中有多少人能够实际接触并获得供应品。识别条件过窄，一部分具有相关需要的人就会被遗漏。</li>
-<li><strong>成本效益</strong>关心沟通和分销资源有多少用于真正适合服务的人。识别条件过宽，投入也会落到许多难以从中受益的人身上。</li>
+<li><strong class="penB m078">有效性</strong>关心目标顾客中有多少人能够实际接触并获得供应品。识别条件过窄，一部分具有相关需要的人就会被遗漏。</li>
+<li><strong class="penB m079">成本效益</strong>关心沟通和分销资源有多少用于真正适合服务的人。识别条件过宽，投入也会落到许多难以从中受益的人身上。</li>
 </ul>
 <p>两个方向的偏差可以同时发生。一个特征即使在目标顾客中很常见，也可能在其他人中同样常见。知道许多目标顾客具有这项特征，还需要知道具有这项特征的人中，有多少确实属于目标群体。</p>
-<p><strong>顾客画像</strong>用一个具体人物来表达一类顾客的共同特征。背景资料交代这个人处在什么生活条件中，日常行为说明他怎样安排时间、获取信息，目标和挫折则帮助解释他为什么重视某些利益。</p>
-<p>画像给抽象的群体描述补上了情境。一个群体内部如果存在几种重要的使用方式，就可能需要多个画像。人物有姓名和经历，便于理解和讨论。至于每种人占多大比例、哪些特征确实共同出现，仍取决于<a href="#ch05">第 05 章</a>讨论的调研资料。</p>
+<p class="sample"><strong class="penB m080">顾客画像</strong>用一个具体人物来表达一类顾客的共同特征。背景资料交代这个人处在什么生活条件中，日常行为说明他怎样安排时间、获取信息，目标和挫折则帮助解释他为什么重视某些利益。</p>
+<p class="sample">画像给抽象的群体描述补上了情境。一个群体内部如果存在几种重要的使用方式，就可能需要多个画像。人物有姓名和经历，便于理解和讨论。<span class="penC m081">至于每种人占多大比例、哪些特征确实共同出现，仍取决于<a href="#ch05">第 05 章</a>讨论的调研资料。</span></p>
 <h4 id="s6-6">6.6　市场覆盖范围</h4>
 <p>当企业发现不止一个适合服务的群体时，营销战略还涉及覆盖范围。集中服务一个细分市场，可以使企业深入理解其中的需要，并通过专门化的生产、分销和沟通降低成本。</p>
 <p>其中，一些较小的群体寻求独特的利益组合，形成利基市场。有吸引力的利基市场要有足以支撑经营的规模、盈利能力和增长空间。顾客愿意为更充分的满足付费，竞争者又相对有限，专业化带来的效率才有机会转化为企业收益。</p>
@@ -1750,7 +1902,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>产品专业化与市场专业化提供了两个不同的观察方向。产品种类很多的企业，可能始终围绕同一类顾客经营。只有一类产品的企业，也可能面对需要差别很大的多个群体。判断覆盖范围，需要同时看产品服务于谁，以及各项产品分别满足什么需要。</p>
+<p>产品专业化与市场专业化提供了两个不同的观察方向。产品种类很多的企业，可能始终围绕同一类顾客经营。只有一类产品的企业，也可能面对需要差别很大的多个群体。判断覆盖范围，需要同时看产品服务于谁，以及各项产品分别满足什么需要。</p><figure class="plate" id="G16" aria-label="市场覆盖方式"><figcaption><b>G16</b>市场覆盖方式<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 310" aria-label="市场覆盖方式"><title>市场覆盖方式</title><text x="51" y="19" class="sm">产品</text><text x="290" y="19" class="sm">顾客群</text><text x="170" y="42" class="hi">产品专业化</text><path d="M94 74L246 51" class=""/><circle class="pt" cx="94" cy="74" r="3"/><circle class="pt" cx="246" cy="51" r="3"/><path d="M94 74L246 74" class=""/><circle class="pt" cx="94" cy="74" r="3"/><circle class="pt" cx="246" cy="74" r="3"/><path d="M94 74L246 97" class=""/><circle class="pt" cx="94" cy="74" r="3"/><circle class="pt" cx="246" cy="97" r="3"/><text x="46" y="79" class="">一类产品</text><text x="294" y="79" class="">多类顾客</text><text x="170" y="147" class="hi">市场专业化</text><path d="M94 156L246 179" class=""/><circle class="pt" cx="94" cy="156" r="3"/><circle class="pt" cx="246" cy="179" r="3"/><path d="M94 179L246 179" class=""/><circle class="pt" cx="94" cy="179" r="3"/><circle class="pt" cx="246" cy="179" r="3"/><path d="M94 202L246 179" class=""/><circle class="pt" cx="94" cy="202" r="3"/><circle class="pt" cx="246" cy="179" r="3"/><text x="46" y="184" class="">多种产品</text><text x="294" y="184" class="">一类顾客</text><path d="M5 222H335" class="light"/><text x="170" y="248" class="b">集中服务一个细分市场</text><text x="170" y="279" class="b">选择性专业化</text><text x="170" y="302" class="sm">分别选取有吸引力、能力又能匹配的业务</text></svg><div class="legend">连线只区分一与多。细分找出可比较的群体，覆盖方式说明企业选择服务哪些顾客、提供哪些产品。</div></div><div class="foot"><a href="#s6-6" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 6.6</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>回到开头，高频购买和较高的支付意愿提供了两条细分线索。要决定产品主要为谁设计，还要知道这些人寻求什么利益，企业在哪些利益上能够优于其他选择，服务他们又能为企业带来什么。</p>
 <p>选定顾客以后，竞争就有了具体的比较对象。接下来的问题是，在这些顾客眼里，什么才算更有价值？</p>
 
@@ -1760,7 +1912,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>如果等待期间可以照常安排其他事情，顾客可能更在意费用。如果后续工作都要等这件事办妥才能开始，确定的时间就可能很有价值。还有一种情形，顾客以为两项服务都能按时完成，根本没有察觉它们在时间上的差别。</p>
 <p><a href="#ch06">第 06 章</a>确定了企业希望服务谁。现在还要弄清楚，这群顾客怎样衡量得失，他们把哪些选择放在一起比较，又能否察觉企业希望强调的差异。</p>
 <h4 id="s7-1">7.1　顾客价值的比较</h4>
-<p>顾客把一项供应品能带来的利益和需要付出的成本放在一起，再与其他可行的选择比较，由此形成的判断就是<strong>顾客感知价值</strong>。这些得失可以从功能、心理和货币三个维度来考察。</p>
+<p class="sample"><span class="penA m083">顾客把一项供应品能带来的利益和需要付出的成本放在一起，再与其他可行的选择比较，由此形成的判断就是顾客感知价值。</span>这些得失可以从功能、心理和货币三个维度来考察。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1789,14 +1941,14 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>顾客总收益是顾客从产品、服务和形象等方面预期得到的全部利益。顾客总成本则贯穿评估、获取、使用和处置的过程。标价出现于成交环节，顾客在成交以前可能已经花费了大量时间，成交以后还可能承担长期费用。</p>
 <p>回到开头，明确的完成时间可以使后续工作更容易安排，这是功能上的利益。如果它还减少了等待时的不安，就同时带来了心理利益。顾客愿意为此多付多少钱，取决于这些利益对他的意义，以及其他服务在相同方面能做到什么程度。</p>
-<p><strong>顾客价值包含两层比较。</strong> 先看一项服务带来的便利和安心是否值得它的收费，再看换一家服务商，自己能得到什么、又要付出什么。</p>
-<p>这里的收益和成本都经过顾客感知。企业确实缩短了服务时间，顾客却不了解这一变化，改进就可能尚未影响购买判断。反过来，顾客在购买时给出很高的评价，使用之后发现结果低于预期，下一次比较也会随之改变。</p>
+<p>顾客价值包含两层比较。 先看一项服务带来的便利和安心是否值得它的收费，再看换一家服务商，自己能得到什么、又要付出什么。</p>
+<p>这里的收益和成本都经过顾客感知。企业确实缩短了服务时间，顾客却不了解这一变化，改进就可能尚未影响购买判断。反过来，顾客在购买时给出很高的评价，使用之后发现结果低于预期，下一次比较也会随之改变。</p><figure class="plate" id="G17" aria-label="顾客价值的两层比较"><figcaption><b>G17</b>顾客价值的两层比较<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 256" aria-label="顾客价值的两层比较"><title>顾客价值的两层比较</title><text x="170" y="18" class="hi">第一层　每项选择内部的权衡</text><rect x="4" y="35" width="160" height="151" rx="5" class=""/><text x="84" y="63" class="b">一项供应品</text><text x="84" y="96" class="">感知收益</text><path d="M34 110h100" class="light"/><text x="84" y="135" class="">感知成本</text><text x="84" y="166" class="sm">功能 · 心理 · 货币</text><rect x="176" y="35" width="160" height="151" rx="5" class=""/><text x="256" y="63" class="b">其他可行选择</text><text x="256" y="96" class="">感知收益</text><path d="M206 110h100" class="light"/><text x="256" y="135" class="">感知成本</text><text x="256" y="166" class="sm">功能 · 心理 · 货币</text><path d="M84 194v14h172v-14M170 208v14" class=""/><text x="170" y="246" class="hi">第二层　顾客在可行选择之间比较</text></svg><div class="legend">收益与成本都以顾客感知为准。顾客如何权衡功能、心理与货币因素，会影响对各项选择的判断。</div></div><div class="foot"><a href="#s7-1" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 7.1</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>顾客价值分析把这种比较分解到具体属性和利益上。顾客重视哪些方面，对它们各有多重视，认为本公司和竞争者分别表现如何，共同决定了总体判断。分群观察这些评价，能够解释为什么同一项改进在不同群体中产生的效果相差很大。</p>
 <p>这种比较还需要定期重做。经济条件、技术和产品属性变化时，顾客看重的利益和竞争者的表现都可能改变。</p>
 <h4 id="s7-2">7.2　价值主张与心智定位</h4>
 <p>一家企业可以同时承诺可靠、方便、费用清楚、出现问题时有人处理。顾客在需要这项服务时，最先想起它的理由却可能只有一个。</p>
-<p><strong>顾客价值主张</strong>涵盖企业向选定顾客承诺提供的全部利益。价值主张的吸引力取决于这些利益能否抵得上顾客承担的成本，以及其他选择能带来怎样的结果。</p>
-<p><strong>定位</strong>关心这项供应品在目标顾客心中相对于其他选择处在什么位置。企业需要从完整的价值主张中分辨出最能影响选择、最值得顾客记住的利益。其余利益仍然构成承诺的一部分，也可能是顾客愿意相信核心利益的条件。</p>
+<p class="sample"><strong class="penB m085">顾客价值主张</strong>涵盖企业向选定顾客承诺提供的全部利益。价值主张的吸引力取决于这些利益能否抵得上顾客承担的成本，以及其他选择能带来怎样的结果。</p>
+<p class="sample"><strong class="penB m086">定位</strong>关心这项供应品在目标顾客心中相对于其他选择处在什么位置。企业需要从完整的价值主张中分辨出最能影响选择、最值得顾客记住的利益。其余利益仍然构成承诺的一部分，也可能是顾客愿意相信核心利益的条件。</p>
 <p>从顾客的角度看，定位有两层含义。</p>
 <table>
 <thead>
@@ -1816,17 +1968,17 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>企业可以清楚写出第一层，而第二层要从顾客的记忆、联想和比较中了解。<a href="#ch04">第 04 章</a>介绍过选择性注意与记忆提取。顾客接触到的信息很多，能够在具体购买情境中想起的往往只有一部分。这也是定位表达需要有所取舍的原因。</p>
+<p class="sample"><span class="penC m087">企业可以清楚写出第一层，而第二层要从顾客的记忆、联想和比较中了解。</span><a href="#ch04">第 04 章</a>介绍过选择性注意与记忆提取。顾客接触到的信息很多，能够在具体购买情境中想起的往往只有一部分。这也是定位表达需要有所取舍的原因。</p>
 <p>一项定位即使很容易被记住，也可能只让顾客记住了品牌名称。能否在产生相应需要时想起这个品牌，还取决于名称与需要、利益和使用情境之间形成了怎样的联系。</p>
 <h4 id="s7-3">7.3　竞争参照系</h4>
 <p>“更快”这个判断至少留下两个问题。完成什么事情更快？同谁相比更快？第一个问题涉及顾客想取得的结果，第二个问题涉及竞争参照系。</p>
-<p>竞争参照系界定顾客用来评价一项供应品的其他选择。品类归属提供了一个起点。顾客把新供应品归入熟悉的品类，就可以借用过去的知识，推断它大致有什么用途、应具备哪些条件以及可以同谁比较。</p>
+<p class="sample"><strong class="penB m088">竞争参照系</strong>界定顾客用来评价一项供应品的其他选择。品类归属提供了一个起点。顾客把新供应品归入熟悉的品类，就可以借用过去的知识，推断它大致有什么用途、应具备哪些条件以及可以同谁比较。</p>
 <p><a href="#ch03">第 03 章</a>从需要出发界定竞争者，<a href="#ch04">第 04 章</a>讨论了顾客怎样把众多品牌缩小到选择集。在这里，参照系把两个问题联系起来。某个替代方案能满足相同需要，便有可能进入竞争范围。它有没有进入当前顾客的比较，还取决于顾客是否知道它、是否认可它有能力完成这项任务。</p>
 <p>一家企业可以通过说明品类通常带来的利益、同典型成员比较，或使用明确的产品描述词，帮助顾客理解产品的归属。顾客知道一家公司开始提供某种产品，与相信它已经达到这个品类应有的水平，仍有差别。</p>
 <p>同一项供应品有时会进入多个参照系。在一个品类中构成突出优势的属性，到了另一个品类可能只是基本要求。跨越两个品类的定位之所以有吸引力，是因为顾客可能同时得到两边的利益。它的困难也正在这里，顾客会分别用两个品类的标准检验它。</p>
 <h4 id="s7-4">7.4　共同点与差异点</h4>
 <p>明确了比较对象，顾客还会作出两种判断。它能否像其他可选方案一样，满足我不能放弃的要求？在能够满足这些要求的方案中，我为什么更愿意选它？</p>
-<p><strong>共同点</strong>是品牌与其他品牌共享的属性或利益联想。共同点成立，意味着顾客认为品牌在有关方面已经达到可以接受的水平。即使竞争者做得更好，这项差距也可能小到不足以左右选择。</p>
+<p class="sample"><strong class="penB m089">共同点</strong>是品牌与其他品牌共享的属性或利益联想。共同点成立，意味着顾客认为品牌在有关方面已经达到可以接受的水平。即使竞争者做得更好，这项差距也可能小到不足以左右选择。</p>
 <p>共同点可以分为三类。</p>
 <table>
 <thead>
@@ -1855,13 +2007,13 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>相关性共同点容易被忽略。强调低价，顾客可能担心质量。强调功能多，顾客可能担心操作复杂。在这类情况下，企业即使强化了有利联想，也可能同时放大顾客的顾虑。顾客相信产品质量可靠、操作足够简便之后，低价或功能丰富才更有机会发挥作用。</p>
-<p><strong>差异点</strong>是顾客认为某一品牌相对其他选择具有优势的属性或利益。判断一项差异能否成为差异点，可以看三个条件。</p>
+<p class="sample"><strong class="penB m090">差异点</strong>是顾客认为某一品牌相对其他选择具有优势的属性或利益。判断一项差异能否成为差异点，可以看三个条件。</p>
 <ul>
-<li><strong>合意性。</strong> 这项利益与顾客的需要有关，顾客能理解它，也有理由相信品牌能够提供它。</li>
-<li><strong>传达力。</strong> 企业拥有必要的资源，能够以可行且有利可图的方式兑现利益，并通过产品设计和营销活动使这种联想得以维持。</li>
-<li><strong>区分度。</strong> 同相关竞争者相比，顾客确实认为这个品牌在该项利益上有所不同，而且更好。</li>
+<li><strong class="penB m091">合意性。</strong> 这项利益与顾客的需要有关，顾客能理解它，也有理由相信品牌能够提供它。</li>
+<li><strong class="penB m092">传达力。</strong> 企业拥有必要的资源，能够以可行且有利可图的方式兑现利益，并通过产品设计和营销活动使这种联想得以维持。</li>
+<li><strong class="penB m093">区分度。</strong> 同相关竞争者相比，顾客确实认为这个品牌在该项利益上有所不同，而且更好。</li>
 </ul>
-<p>一项技术可以很独特，却没有带来顾客重视的利益。一项利益可以很重要，却已经成为所有合格产品都能提供的条件。前者缺少合意性，后者缺少区分度。两者都会使差异难以成为顾客偏好的依据。</p>
+<p>一项技术可以很独特，却没有带来顾客重视的利益。一项利益可以很重要，却已经成为所有合格产品都能提供的条件。前者缺少合意性，后者缺少区分度。两者都会使差异难以成为顾客偏好的依据。</p><figure class="plate" id="G18" aria-label="共同点与差异点"><figcaption><b>G18</b>共同点与差异点<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 258" aria-label="共同点与差异点"><title>共同点与差异点</title><text x="170" y="22" class="hi">共同点 · 三种类型</text><path d="M170 31v13M58 56v-12h224v12M170 44v12" class=""/><text x="58" y="79" class="b">品类</text><text x="170" y="79" class="b">相关性</text><text x="282" y="79" class="b">竞争性</text><text x="170" y="108" class="sm">达到顾客可以接受的水平</text><text x="170" y="160" class="hi">差异点 · 三项条件</text><path d="M170 169v13M58 194v-12h224v12M170 182v12" class=""/><text x="58" y="217" class="b">合意性</text><text x="170" y="217" class="b">传达力</text><text x="282" y="217" class="b">区分度</text><text x="170" y="246" class="sm">顾客认为这项利益有别于竞争者，而且更好</text><path d="M4 128H336" class="light"/></svg><div class="legend">在同一竞争参照系中，共同点无需完全相同。差异点要同时考察三项条件，两组概念没有逐项对应关系。</div></div><div class="foot"><a href="#s7-4" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 7.4</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <h5 id="当两项利益看起来彼此冲突">当两项利益看起来彼此冲突</h5>
 <p>有些冲突来自产品本身的限制，有些来自顾客惯有的推断。前一种情形涉及产品能否在两个方面都取得良好表现。后一种情形则涉及顾客能否看到各自的依据，理解两项利益如何同时成立。企业可以分别说明两项利益，也可以通过解释产生利益的原因，让顾客重新认识它们之间的关系。</p>
 <p>知觉地图把顾客对不同品牌的感知放到相同维度上比较。加入顾客偏好后，可以看出人们希望得到的组合与现有品牌的位置相隔多远。图上没有品牌的位置，只有在相应利益组合也受到顾客重视时，才提示可能存在尚未满足的需要。</p>
@@ -1897,7 +2049,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>这三种方式描述的是相对关系。新划分出来的类别一旦得到顾客承认，其他企业也可能进入。早先通过改变比较标准获得位置的品牌，后来就有可能成为新品类的代表。</p>
 <h5 id="定位脑图与知觉地图">定位脑图与知觉地图</h5>
 <p>定位脑图把本品牌与参照品牌放在一起，围绕“我们是谁”“我们做什么”“我们有何不同”组织内部讨论。身份让人知道在说哪个品牌，业务说明它解决什么问题，差异则解释与其他选择相比它特殊在哪里。面向顾客的表达可以很短，内部仍需要知道这句话省略了哪些比较条件。</p>
-<p>两种图都可能放入多个品牌，但它们承载的信息不同。定位脑图表达企业希望建立的关系，知觉地图呈现顾客实际感知到的关系。两张图如果出现差异，就能看清企业的设想与顾客的认识在哪些方面有出入。</p>
+<p class="sample">两种图都可能放入多个品牌，但它们承载的信息不同。<span class="penA m094">定位脑图表达企业希望建立的关系，知觉地图呈现顾客实际感知到的关系。</span>两张图如果出现差异，就能看清企业的设想与顾客的认识在哪些方面有出入。</p>
 <h4 id="s7-6">7.6　持续竞争优势与定位表达</h4>
 <p>今天构成差异点的属性，可能在明天成为整个品类的共同点。竞争者看见顾客愿意为某项改进付费，就有理由跟进。先行者仍能提供这项利益，顾客却不再需要为了它专门选择先行者。</p>
 <p>企业可以通过三种途径形成竞争优势。</p>
@@ -1928,7 +2080,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>有些优势能帮助企业取得下一项优势。现有成果为进一步改进提供了条件，即使最初的差距被追平，企业仍可能在新的方面领先。持续性由此也可以来自企业接连创造顾客所重视的利益的能力。</p>
-<p><strong>定位声明</strong>把目标顾客和关键利益放在一起，说明这群顾客选择该供应品的主要理由。它供参与设计、交付和沟通的人共同使用。定位脑图展开品牌之间的比较，定位声明则把比较所得的判断浓缩下来。</p>
+<p class="sample"><strong class="penB m095">定位声明</strong>把目标顾客和关键利益放在一起，说明这群顾客选择该供应品的主要理由。它供参与设计、交付和沟通的人共同使用。定位脑图展开品牌之间的比较，定位声明则把比较所得的判断浓缩下来。</p>
 <p>属性和利益在声明中承担的任务不同。顾客关心事情何时能办妥，明确的完成时间就是他获得的利益。企业凭什么能够给出这个时间，涉及服务流程和履约能力。这些具体条件构成相信承诺的理由。支持同一利益的属性可以随技术变化而改变，顾客所重视的结果却可能相当稳定。</p>
 <p>回到开头，两项服务哪一项更有价值，要看顾客承担等待的代价、他对两项服务的认识，以及他是否相信时间承诺。定位说明企业希望顾客因为什么记住它。等到下一次需要出现时，顾客为什么还愿意相信这一点？这就涉及品牌。</p>
 
@@ -1942,7 +2094,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>企业怎样管理这些预期？从确定品牌定位开始，企业安排和执行品牌营销，评估顾客反应与品牌表现，再决定如何维持和提升品牌价值。</p>
 <p>顾客第一次接触一个标志，就可能记住它。但下次看到这个标志时，他会期待怎样的表现？这取决于他过去听到了什么，又实际经历了什么。</p>
 <p>从顾客的角度看，品牌也代表一份承诺。承诺之所以能够影响选择，在于它让顾客对未来形成相对明确、稳定的预期。顾客能够预见一部分购买结果，就不必每次都从头搜集和比较所有资料。</p>
-<p><strong>品牌价值图</strong>把承诺与支持它的两类价值放在一起。</p>
+<p class="sample"><strong class="penB m096">品牌价值图</strong>把承诺与支持它的两类价值放在一起。</p>
 <table>
 <thead>
 <tr class="header">
@@ -1967,7 +2119,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>沿用上一章的时间承诺。顾客可以据此安排后续工作，获得的是实际便利。等待中少了一份不确定，产生的是安心感。顾客经历多次准时交付之后，看到品牌便预期事情能够按约定办妥。一次具体的服务表现，就这样逐渐成为对今后服务的判断依据。</p>
 <p>功能价值和情感价值的比重随产品与顾客需要而变化。日常用品也能带来熟悉感和信任，强调身份与声望的产品同样需要质量和工艺支持。品牌价值图把这两方面放在承诺之下，便于解释顾客为什么会从某种实际表现中获得特定感受。</p>
-<p><a href="#ch07">第 07 章</a>的功能、心理和货币三个维度用于比较顾客的全部得失。这里的功能价值和情感价值则用来说明品牌承诺的内容。价格、费用和返利仍然影响购买，只是品牌价值图没有把货币单列为第三部分。</p>
+<p class="sample"><a href="#ch07">第 07 章</a>的功能、心理和货币三个维度用于比较顾客的全部得失。这里的功能价值和情感价值则用来说明品牌承诺的内容。<span class="penC m097">价格、费用和返利仍然影响购买，只是品牌价值图没有把货币单列为第三部分。</span></p>
 <h4 id="s8-2">8.2　品牌资产与品牌力</h4>
 <p>一个熟悉的名字可能使顾客更愿意购买，也可能为企业带来额外收入。本章用品牌力说明顾客的反应怎样变化，用品牌资产说明品牌本身值多少钱。</p>
 <h5 id="品牌资产的财务含义">品牌资产的财务含义</h5>
@@ -2004,7 +2156,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>品牌力（brand power）也称基于顾客的品牌资产。它关心的是，当顾客知道供应品属于哪个品牌时，已有的品牌知识使他对同一产品及其营销活动产生了怎样的不同反应。</p>
 <p>如果知道品牌后，顾客对相同供应品的评价更高、购买意愿更强，就表现出正面品牌力。如果知道品牌后反而降低了评价，就可能存在负面品牌力。因此，品牌容易被认出只说明相关知识可以被唤起，仍需知道被唤起的内容是什么。</p>
 <p>衡量品牌力有两条互补的思路。间接衡量考察顾客记住了什么、形成了哪些联想，从中寻找品牌力的来源。直接衡量则考察品牌知识对评价、选择和其他营销反应实际产生了多大影响。品牌审计集中考察品牌当前的状况和价值来源，品牌追踪通过重复观察了解这些认识与反应怎样变化。</p>
-<p><strong>顾客更愿意选择某个品牌，解释了企业为什么有可能获得额外回报。要知道这部分回报值多少钱，还需要了解它怎样影响收入、成本和未来收益。</strong></p>
+<p class="sample"><strong><span class="penA m098">顾客更愿意选择某个品牌，解释了企业为什么有可能获得额外回报。要知道这部分回报值多少钱，还需要了解它怎样影响收入、成本和未来收益。</span></strong></p>
 <h4 id="s8-3">8.3　品牌元素与联想</h4>
 <p>产品设计、销售、服务和外部合作人员分别参与顾客体验的一部分。他们凭什么判断，哪些变化仍然符合原有承诺？</p>
 <p>品牌箴言（brand mantra）把品牌最核心的含义浓缩为很短的内部表达。一种常见的写法是用三到五个词概括。它应能传达品牌的独特之处，简洁到便于记忆，并能让员工理解自己的工作与品牌有什么关系。它也划定边界，帮助组织判断哪些产品、销售方式或传播活动与品牌相容。</p>
@@ -2030,7 +2182,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>名称和符号能唤起顾客直接使用产品时形成的记忆。品牌还可以同顾客已经熟悉的其他对象建立联系，借此获得新的含义。这些联系称为<strong>次级联想</strong>。</p>
+<p class="sample">名称和符号能唤起顾客直接使用产品时形成的记忆。品牌还可以同顾客已经熟悉的其他对象建立联系，借此获得新的含义。这些联系称为<strong class="penB m099">次级联想</strong>。</p>
 <p>顾客可能根据生产企业、原产地、销售渠道、合作品牌、代表人物或相关事件来推断产品的特点。一个人即使尚未用过产品，也可能因为熟悉其中某个来源而产生初步预期。</p>
 <p>次级联想能够发挥多大作用，取决于顾客对另一个对象了解多少，以及他认为其中哪些特点与当前产品有关。顾客熟悉某个对象，并不意味着会把对它的全部评价都转给品牌。这也为品牌之间的合作划出了边界。</p>
 <h4 id="s8-4">8.4　品牌层级与组合</h4>
@@ -2064,7 +2216,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>旗舰产品往往最能代表顾客心中的品牌。顾客可能先通过它认识品牌，再用这段经验判断同名的其他产品。因此，旗舰产品带来的影响可能超出自身销售额。</p>
-<p>从整个组合看，多个品牌可以覆盖偏好不同的群体，也可能反复争取同一批顾客。新增品牌的销量如果主要来自原有品牌，企业还要承担新增的沟通和管理成本。评价组合要同时考虑覆盖范围、品牌重合程度与整体盈利能力。</p>
+<p>从整个组合看，多个品牌可以覆盖偏好不同的群体，也可能反复争取同一批顾客。新增品牌的销量如果主要来自原有品牌，企业还要承担新增的沟通和管理成本。评价组合要同时考虑覆盖范围、品牌重合程度与整体盈利能力。</p><figure class="plate" id="G19" aria-label="品牌层级与组合"><figcaption><b>G19</b>品牌层级与组合<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 296" aria-label="品牌层级与组合"><title>品牌层级与组合</title><text x="170" y="22" class="hi">品牌层级　名字怎样相连</text><text x="45" y="70" class="b">公司品牌</text><text x="170" y="70" class="b">旗下品牌</text><text x="295" y="70" class="b">具体产品</text><path d="M86 64H129M211 64H254" class=""/><text x="170" y="103" class="sm">独立命名　／　共用名称　／　上下层结合</text><path d="M4 129H336" class="light"/><text x="170" y="161" class="hi">品牌组合　放在一起看</text><rect x="18" y="181" width="304" height="72" rx="5" class=""/><text x="170" y="208" class="sm">同一品类或细分市场内</text><text x="170" y="235" class="b">企业的全部品牌和品牌系列</text><text x="51" y="287" class="sm">覆盖范围</text><text x="164" y="287" class="sm">品牌重合程度</text><text x="285" y="287" class="sm">整体盈利能力</text></svg><div class="legend">层级描述关联，企业可采用不同命名策略。组合考察同一范围内各品牌合起来覆盖哪些顾客、创造多少整体价值。</div></div><div class="foot"><a href="#s8-4" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 8.4</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <h5 id="联合品牌和成分品牌">联合品牌和成分品牌</h5>
 <p>联合品牌让两个或更多品牌共同出现在一项供应品或营销活动中。顾客可以借助各方已有的专长理解产品，企业也可能更快进入新的顾客群和渠道。与此同时，各方对最终体验的控制有限，一次令人失望的合作可能同时损害多个品牌。</p>
 <p>成分品牌把最终产品中的材料、部件或技术单独赋予可识别的品牌。顾客要先相信这一成分对成品表现很重要，再相信带有该品牌的成分质量出众，还要能够识别哪些成品确实使用了它。当这几个条件同时成立，原先只有制造商关注的部件也可能进入最终顾客的选择标准。</p>
@@ -2078,8 +2230,8 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>延伸的影响是双向的。母品牌可以减轻顾客尝试新品时的不确定感，降低企业建立认知的成本。新产品的表现又会给顾客提供关于母品牌的新信息。一次成功的延伸可能丰富原有联想，失败的延伸则可能使顾客重新评价原有承诺。</p>
 <p>即使新品卖得很好，也还存在两种不同的风险。</p>
 <ul>
-<li><strong>品牌稀释</strong>发生在记忆和联想上。一个名字对应的产品越来越杂，顾客产生某种具体需要时，反而不容易想到这个名字。</li>
-<li><strong>产品蚕食</strong>发生在销售来源上。新产品吸引的购买来自企业原有产品，整个组合增加的销售可能远少于新品自身的销售。</li>
+<li><strong class="penB m100">品牌稀释</strong>发生在记忆和联想上。一个名字对应的产品越来越杂，顾客产生某种具体需要时，反而不容易想到这个名字。</li>
+<li><strong class="penB m101">产品蚕食</strong>发生在销售来源上。新产品吸引的购买来自企业原有产品，整个组合增加的销售可能远少于新品自身的销售。</li>
 </ul>
 <p>向更高或更低价位延伸，还会改变原有的质量和价格联想。母品牌长期形成的形象可能限制顾客对高端产品的接受程度，低价产品也可能改变顾客对原有系列的判断。子品牌能帮助说明各系列的区别，顾客是否接受这种区别仍取决于实际体验。</p>
 <h5 id="品牌危机">品牌危机</h5>
@@ -2088,7 +2240,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <h4 id="s8-6">8.6　品牌定位的表达</h4>
 <p>品牌既要说明产品能做什么，也要让顾客理解选择它意味着什么。奢侈品品牌尤其能说明这两类利益怎样联系起来。购买者希望取得出众的质量，也希望得到某种独特体验、身份感或声望。工艺、历史、传承和原真性既能帮助说明产品质量，也会影响顾客怎样理解它的独特性。</p>
 <p>在这样的购买中，顾客会把接触品牌的过程也算进体验。产品、包装、价格、销售环境和服务方式共同影响判断。到了线上，顾客同样会用原有预期评价浏览、购买与服务体验。一个品牌还可能跨越多个品类，与它争取相同情感利益的其他选择也就超出了单一品类。</p>
-<p><strong>品牌定位靶盘</strong>把核心承诺、竞争位置、支持证据和顾客能感知的表达放在同一张图里。从中心向外，可以分成四层。</p>
+<p class="sample"><strong class="penB m102">品牌定位靶盘</strong>把核心承诺、竞争位置、支持证据和顾客能感知的表达放在同一张图里。从中心向外，可以分成四层。</p>
 <table>
 <thead>
 <tr class="header">
@@ -2120,7 +2272,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>从企业一侧向外看，靶盘说明一个简短的品牌箴言怎样落实到具体利益、支持依据和识别方式。顾客接触品牌时，往往先看到外面的名称与表现，再根据经历判断承诺是否可信。两种方向合在一起，就能理解为什么只改一个标志，未必能改变顾客对品牌的看法。</p>
+<p class="sample">从企业一侧向外看，靶盘说明一个简短的品牌箴言怎样落实到具体利益、支持依据和识别方式。顾客接触品牌时，往往先看到外面的名称与表现，再根据经历判断承诺是否可信。<span class="penC m103">两种方向合在一起，就能理解为什么只改一个标志，未必能改变顾客对品牌的看法。</span></p><figure class="plate" id="G20" aria-label="品牌定位靶盘"><figcaption><b>G20</b>品牌定位靶盘<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 406" aria-label="品牌定位靶盘"><title>品牌定位靶盘</title><g data-k="3" aria-pressed="false" role="button" tabindex="0" aria-label="价值观、个性与形象，以及具体执行和视觉识别"><circle class="ring" cx="170" cy="168" r="163"/><text x="170" y="36" class="sm">价值观、个性与形象</text><text x="170" y="309" class="sm">具体执行和视觉识别</text></g><g data-k="2" aria-pressed="false" role="button" tabindex="0" aria-label="令顾客相信的理由"><circle class="ring" cx="170" cy="168" r="123"/><text x="170" y="77" class="sm">令顾客相信的理由</text><text x="170" y="275" class="sm">支持第二圈</text></g><g data-k="1" aria-pressed="false" role="button" tabindex="0" aria-label="共同点与差异点"><circle class="ring" cx="170" cy="168" r="83"/><text x="170" y="110" class="">共同点</text><text x="170" y="236" class="">差异点</text></g><g data-k="0" aria-pressed="false" role="button" tabindex="0" aria-label="品牌箴言"><circle class="ring" cx="170" cy="168" r="43"/><text x="170" y="174" class="hi">品牌箴言</text></g><text x="170" y="365" class="b">企业　靶心 → 第二圈 → 第三圈 → 外圈</text><text x="170" y="394" class="sm">顾客往往从外圈向内理解品牌</text></svg><div class="directions"><button data-read="0">企业 · 由内向外</button><button data-read="1">顾客 · 由外向内</button></div><div class="layers"><button data-k="0" aria-pressed="false"><b>靶心</b><span>品牌箴言</span></button><button data-k="1" aria-pressed="false"><b>第二圈</b><span>共同点与差异点</span></button><button data-k="2" aria-pressed="false"><b>第三圈</b><span>令顾客相信的理由</span></button><button data-k="3" aria-pressed="false"><b>外圈</b><span>价值观、个性与形象，以及具体执行和视觉识别</span></button></div><div class="legend">点选任一圈可突出该层，再点取消。外圈两类表达处于同一层，顾客的读向不限定接触顺序。</div></div><div class="foot"><a href="#s8-6" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 8.6</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>至此，第三篇出现的几种品牌表达工具可以放在一起区分。</p>
 <table>
 <thead>
@@ -2156,7 +2308,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>从品牌承诺到顾客实际得到的东西，中间还有哪些决定？</p>
 <h4 id="s9-1">9.1　4P 与品牌承诺</h4>
 <p>顾客相信一个品牌会提供某种服务，购买时却发现所选型号无法享受这项服务，承诺就落了空。产品、价格、渠道和促销必须相互配合，顾客才能看懂承诺，并且实际得到所承诺的利益。</p>
-<p>这四类决定的英文名称都以 P 开头，合称 <strong>4P</strong>。</p>
+<p class="sample">这四类决定的英文名称都以 P 开头，合称 <strong class="penB m104">4P</strong>。</p>
 <table>
 <thead>
 <tr class="header">
@@ -2191,8 +2343,8 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>顾客在看到广告以前，可能已经从售价、包装和销售场所对产品有了初步判断。买过之后，他也会根据实际使用经验，重新理解广告里的说法。因此，四项决定都在传递信息，只是传递信息的方式有所不同。</p>
 <p>价格尤其能说明这种双重作用。它一方面决定了购买者付出的货币成本，另一方面也会成为购买者推断质量的线索。价格降低，前一种负担减轻了，后一种判断却可能随之改变。顾客最后觉得产品更超值，还是开始怀疑原来的质量印象，取决于他还有哪些证据可以用来判断。</p>
 <h4 id="s9-2">9.2　7T 的决策范围</h4>
-<p>企业为满足特定需要而向市场提供的整套内容，称为<strong>市场供应品</strong>。市场价值地图用目标市场说明参与价值创造的各方，用价值主张说明各方能得到什么，再用市场供应品说明企业怎样实现这些价值。</p>
-<p>本章用 4P 概括营销组合，再用 <strong>7T</strong> 逐项分析企业怎样设计和交付供应品。</p>
+<p class="sample">企业为满足特定需要而向市场提供的整套内容，称为<strong class="penB m105">市场供应品</strong>。市场价值地图用目标市场说明参与价值创造的各方，用价值主张说明各方能得到什么，再用市场供应品说明企业怎样实现这些价值。</p>
+<p class="sample"><span class="penA m107">本章用 4P 概括营销组合，再用 7T 逐项分析企业怎样设计和交付供应品。</span></p>
 <table>
 <thead>
 <tr class="header">
@@ -2268,9 +2420,9 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>首先，同一种实物可以附带不同的服务，也可以使用不同的品牌。实物性能完全相同，顾客为使用它所花的精力、购买时承担的不确定性和从中获得的心理满足仍可能有差别。将三项分别列出，便能说明差别究竟来自哪里。</p>
 <p>其次，中文里常把临时降价称作促销。4P 中的促销范围更广，广告、公共关系和人员沟通也包含在内。7T 进一步区分了两种作用机制。</p>
-<p><strong>激励改变行动的所得，沟通改变人们对行动及其后果的认识。</strong> 一张优惠券规定了符合条件的购买者可以少付多少钱。把券的适用范围、期限和领取方式告诉购买者，又是另一项工作。顾客不知道优惠存在，优惠就难以影响他的决定。顾客清楚知道优惠存在，也可能因为使用条件不合适而放弃。</p>
-<p>同一次活动可以兼有两种作用。分类时把它们分开，是为了辨明究竟哪一个条件发生了变化。</p>
-<p>除了把决策分得更细，还可以扩展 4P 的范围，或转换观察角度。<strong>6P</strong> 增加政治力量和公共关系，用来解释企业面对市场准入壁垒时还需要考虑哪些外部关系。<strong>4C</strong> 换到顾客一侧看同一组决定。产品能否满足需要？顾客承担的购买成本有多大？取得产品是否方便？沟通能否让双方交换信息？</p>
+<p class="sample"><strong><span class="penA m108">激励改变行动的所得，沟通改变人们对行动及其后果的认识。</span></strong> 一张优惠券规定了符合条件的购买者可以少付多少钱。把券的适用范围、期限和领取方式告诉购买者，又是另一项工作。顾客不知道优惠存在，优惠就难以影响他的决定。顾客清楚知道优惠存在，也可能因为使用条件不合适而放弃。</p>
+<p class="sample"><span class="penC m109">同一次活动可以兼有两种作用。</span>分类时把它们分开，是为了辨明究竟哪一个条件发生了变化。</p><figure class="plate" id="G21" aria-label="4P 与 7T 映射关系"><figcaption><b>G21</b>4P 与 7T 映射关系<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 379" aria-label="4P 与 7T 映射关系"><title>4P 与 7T 映射关系</title><text x="46" y="20" class="hi">4P</text><text x="230" y="20" class="hi">7T</text><g data-k="0" aria-pressed="false" role="button" tabindex="0" aria-label="产品对应产品 服务 品牌"><rect x="3" y="35" width="334" height="120" style="fill:transparent;stroke:none"/><text x="46" y="100" class="b">产品</text><path d="M79 95H139" class=""/><path d="M139 95V59H195" class=""/><text x="230" y="64" class="">产品</text><path d="M139 95V95H195" class=""/><text x="230" y="100" class="">服务</text><path d="M139 95V131H195" class=""/><text x="230" y="136" class="">品牌</text></g><g data-k="1" aria-pressed="false" role="button" tabindex="0" aria-label="价格对应价格"><rect x="3" y="165" width="334" height="48" style="fill:transparent;stroke:none"/><text x="46" y="194" class="b">价格</text><path d="M79 189H139" class=""/><path d="M139 189V189H195" class=""/><text x="230" y="194" class="">价格</text></g><g data-k="2" aria-pressed="false" role="button" tabindex="0" aria-label="渠道对应分销"><rect x="3" y="227" width="334" height="48" style="fill:transparent;stroke:none"/><text x="46" y="256" class="b">渠道</text><path d="M79 251H139" class=""/><path d="M139 251V251H195" class=""/><text x="230" y="256" class="">分销</text></g><g data-k="3" aria-pressed="false" role="button" tabindex="0" aria-label="促销对应激励 沟通"><rect x="3" y="288" width="334" height="84" style="fill:transparent;stroke:none"/><text x="46" y="335" class="b">促销</text><path d="M79 330H139" class=""/><path d="M139 330V312H195" class=""/><text x="230" y="317" class="">激励</text><path d="M139 330V348H195" class=""/><text x="230" y="353" class="">沟通</text></g><path d="M6 159H334" class="light"/><path d="M6 220H334" class="light"/><path d="M6 282H334" class="light"/></svg><div class="legend">每组连线表示对应范围。激励改变行动的所得，沟通改变对行动及其后果的认识。同一次活动可以兼有两种作用。</div></div><div class="foot"><a href="#s9-3" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 9.3</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">除了把决策分得更细，还可以扩展 4P 的范围，或转换观察角度。<strong class="penB m110">6P</strong> 增加政治力量和公共关系，用来解释企业面对市场准入壁垒时还需要考虑哪些外部关系。<strong class="penB m111">4C</strong> 换到顾客一侧看同一组决定。产品能否满足需要？顾客承担的购买成本有多大？取得产品是否方便？沟通能否让双方交换信息？</p>
 <p>这也解释了为什么同一项公共关系工作会出现在不同分类里。讨论传播工具时，关注它如何影响理解与信任。讨论市场准入时，关注它怎样影响企业开展经营的条件。</p>
 <h4 id="s9-4">9.4　组合的一致性</h4>
 <p>回到 4P 的四个方面，产品、价格、渠道和促销都会影响顾客选择。企业需要在每个方面都胜过竞争者吗？</p>
@@ -2278,7 +2430,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>检查这种差别，可以从两个方向入手。一个方向是形成差异优势，让顾客在重视的方面确实能得到比替代方案更好的结果。另一个方向是找出薄弱环节。某一环节一旦妨碍顾客取得或使用产品，其他方面已经形成的优势就可能发挥不了作用。</p>
 <p>二者的关系可以从购买条件看出来。购买地点少，是否构成弱点，要看目标顾客愿意为取得产品付出多少时间，也要看那些地点能提供什么服务。扩大分销让购买更方便，却可能使原有成员不再愿意承担费时的售前服务。如果这项服务恰好是顾客愿意购买的重要理由，渠道覆盖的改善便会削弱原来的优势。</p>
 <p>同样，沟通能让更多人形成预期，服务系统却有一定的接待能力。需求集中到来时，等候时间延长，原本能够兑现的承诺可能变得难以兑现。单看传播，接触到的人增加了。把服务过程也算进来，顾客亲身感受到的价值可能下降。</p>
-<p><strong>组合的一致性，最终要看同一位目标顾客能否在同一组实际交易条件下得到企业承诺的利益。</strong> 这也解释了为什么营销组合需要产品、销售、服务和渠道成员共同参与。各自作出决定的人，往往只掌握了兑现承诺所需的一部分条件。</p>
+<p class="sample"><strong><span class="penA m112">组合的一致性，最终要看同一位目标顾客能否在同一组实际交易条件下得到企业承诺的利益。</span></strong> 这也解释了为什么营销组合需要产品、销售、服务和渠道成员共同参与。各自作出决定的人，往往只掌握了兑现承诺所需的一部分条件。</p>
 <p>接下来先看承诺中最容易被直接体验到的部分。顾客拿到产品以后，哪些差别来自产品本身，哪些又发生在使用和服务过程中？</p>
 
 
@@ -2326,13 +2478,13 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>性能水平与符合规格的程度尤其容易混淆。性能目标定得较高，实际交付的产品之间仍可能差异很大。性能目标适中，每一件都能稳定达到承诺的水平，顾客对结果的把握反而可能更大。顾客愿意为多高的性能付费，与企业能否稳定地交付这一性能，是两个问题。</p>
+<p class="sample">性能水平与符合规格的程度尤其容易混淆。性能目标定得较高，实际交付的产品之间仍可能差异很大。性能目标适中，每一件都能稳定达到承诺的水平，顾客对结果的把握反而可能更大。<span class="penC m113">顾客愿意为多高的性能付费，与企业能否稳定地交付这一性能，是两个问题。</span></p>
 <p>耐用性和可靠性也可以分开。一件产品在整个使用寿命中允许多次维修，它最终能使用很久，期间却可能频繁中断。看重连续使用的顾客，往往还会单独关心出现故障的可能性。</p>
-<p><strong>设计</strong>把这些属性放回完整的使用过程。对顾客来说，产品是否容易打开、安装、操作、修理和处理，都会影响他能从功能中取得多少利益。对生产者来说，同样的设计还决定制造和分销的难易。外观相近的产品，可能因为内部结构不同，给顾客和生产者带来很不一样的使用与维护成本。</p>
-<p>用<strong>设计思维</strong>组织这些工作，可以分为观察、构思和实施。观察帮助设计者了解顾客实际怎样使用产品，构思把发现的问题转成不同的解决办法，实施则把想法做出来并检验。</p>
+<p class="sample"><strong class="penB m114">设计</strong>把这些属性放回完整的使用过程。对顾客来说，产品是否容易打开、安装、操作、修理和处理，都会影响他能从功能中取得多少利益。对生产者来说，同样的设计还决定制造和分销的难易。外观相近的产品，可能因为内部结构不同，给顾客和生产者带来很不一样的使用与维护成本。</p>
+<p class="sample">用<strong class="penB m115">设计思维</strong>组织这些工作，可以分为观察、构思和实施。观察帮助设计者了解顾客实际怎样使用产品，构思把发现的问题转成不同的解决办法，实施则把想法做出来并检验。</p>
 <h4 id="s10-2">10.2　产品组合与产品线</h4>
 <p>顾客通常从若干选择中挑一件产品，企业却要决定把哪些选择同时保留下来。增加一件产品以后，原来没有合适选择的人可能开始购买，原来准备购买另一款的人也可能转过来。这两部分销量对企业的意义不同。</p>
-<p>一组在功能、顾客群、销售渠道或价格范围上密切相关的产品，构成一条<strong>产品线</strong>。企业提供的全部产品线和产品项目合在一起，构成<strong>产品组合</strong>。</p>
+<p class="sample">一组在功能、顾客群、销售渠道或价格范围上密切相关的产品，构成一条<strong class="penB m116">产品线</strong>。企业提供的全部产品线和产品项目合在一起，构成<strong class="penB m117">产品组合</strong>。</p>
 <table>
 <thead>
 <tr class="header">
@@ -2367,15 +2519,15 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>单独看一条线，线内项目数就是这条产品线的长度。把各条线的长度相加得到组合总长度，再除以产品线数，才是平均产品线长度。两家企业即使项目总数相同，也可能一家覆盖很多类别，另一家只在少数类别内提供丰富选择。</p>
 <p>产品线分析还要看销售额和利润分别集中在哪些项目上。销售占比很高的项目未必贡献同样高的利润。有些项目本身利润有限，却能吸引顾客进入这条产品线，或者带动相关项目的购买。缩减产品线时，删掉一个项目所损失的收益，可能超出这个项目账面上的利润。</p>
 <p>改变产品线长度有两种容易混在一起的方式。</p>
-<p><strong>产品线扩展</strong>改变现有范围的边界。向下扩展进入较低价位，可以覆盖对价格更敏感的需求，也可能让原有顾客转向低价项目。向上扩展进入较高价位，有机会获得更高收益，同时要取得顾客对质量和服务能力的信任。原来居于中间的产品线还可以双向扩展。</p>
-<p><strong>产品线填充</strong>在现有边界内增加选择。填充可以弥补空缺、利用闲置能力，或让经销商获得更完整的产品线。相邻项目过于接近时，顾客难以辨认差别，新增选择还会分走原有项目的销量。</p>
+<p class="sample"><strong class="penB m118">产品线扩展</strong>改变现有范围的边界。向下扩展进入较低价位，可以覆盖对价格更敏感的需求，也可能让原有顾客转向低价项目。向上扩展进入较高价位，有机会获得更高收益，同时要取得顾客对质量和服务能力的信任。原来居于中间的产品线还可以双向扩展。</p>
+<p class="sample"><strong class="penB m119">产品线填充</strong>在现有边界内增加选择。填充可以弥补空缺、利用闲置能力，或让经销商获得更完整的产品线。相邻项目过于接近时，顾客难以辨认差别，新增选择还会分走原有项目的销量。</p>
 <p>从企业整体看，判断一条线是否过短，要看增加项目能否提高总利润。判断它是否过长，则要看删减项目能否提高总利润。这个判断把顾客在项目之间的转移也计算在内。</p>
 <h4 id="s10-3">10.3　包装、标签、担保与保修</h4>
 <p>产品从生产者手中到达使用者手中，需要在储运中受到保护，在陈列时被辨认，在使用时让人知道怎样取得它的功能。包装把这几个阶段连在一起。</p>
 <p>直接容纳产品的包装会影响开启、取用与保存。外层包装便于保护和展示。运输包装还要适应装卸、储存和识别的需要。在自助购买的环境里，顾客接触产品时未必有人在旁讲解，包装便承担了吸引注意、说明特征和建立信心的部分工作。</p>
 <p>标签可以标明产品和品牌，区分等级，说明成分、来源、用途与使用方法。顾客因包装认出了产品，还需要依靠标签确认眼前这一款是否符合自己的需要。识别来源和辨别具体规格是相连的两步。</p>
 <p>即使购买前能读懂所有说明，顾客也很难预先知道产品以后会不会达到预期。企业可以通过担保和保修，事先说明达不到约定时由谁承担后果。</p>
-<p>按本节采用的定义，<strong>担保</strong>可以覆盖整体满意程度，也可以只针对某项属性，允许在相应条件下退货退款。<strong>保修</strong>通常约定修理或更换，还可能提供另行付费的延长期限。</p>
+<p class="sample"><span class="penC m122">按本节采用的定义</span>，<strong class="penB m120">担保</strong>可以覆盖整体满意程度，也可以只针对某项属性，允许在相应条件下退货退款。<strong class="penB m121">保修</strong>通常约定修理或更换，还可能提供另行付费的延长期限。</p>
 <p>一项保证对购买决定有多大影响，取决于它覆盖的功能是否重要、条款是否容易理解，以及顾客在问题出现后能否方便地获得补救。期限很长，却排除了顾客最担心的故障，顾客感受到的风险就未必下降多少。</p>
 <h4 id="s10-4">10.4　服务的四项特征</h4>
 <p>有些供应品的主要利益来自实物，服务帮助顾客取得这些利益。有些供应品的主要利益来自他人为顾客完成的一项活动，实物只是完成活动所需的条件。按实物与服务所占的分量，可以依次区分纯粹的有形商品、附带服务的有形商品、混合供应品、附带少量产品或服务的主体服务和纯粹的服务。</p>
@@ -2413,10 +2565,10 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>无形性解释了顾客为什么会观察那些看得见的细节。设施和人员形象可以帮助他预判服务能力，真正的结果却要在互动中才逐渐显现。由于不可分性，顾客本人以及同时接受服务的其他人，都可能影响这一过程。</p>
 <p>可变性使服务标准面临一个难题。顾客希望同一项承诺每次都能兑现，也希望自己的特殊需要被理解。企业可以统一那些影响基本可靠性的步骤，同时为需要判断的环节保留适当调整空间。</p>
-<p>要找出同一项服务为什么时好时坏，可以绘制<strong>服务蓝图</strong>。沿着顾客接受服务的过程，标出他在哪些环节与企业接触、能看到哪些服务证据。这样既能找到顾客容易遇到困难的地方，也能看出哪些环节需要统一做法。</p>
+<p class="sample">要找出同一项服务为什么时好时坏，可以绘制<strong class="penB m123">服务蓝图</strong>。沿着顾客接受服务的过程，标出他在哪些环节与企业接触、能看到哪些服务证据。这样既能找到顾客容易遇到困难的地方，也能看出哪些环节需要统一做法。</p>
 <p>易逝性带来的损失在需求波动时尤其明显。一天内的总能力足够，仍然可能在某些时段出现排队，另一些时段大量闲置。预约和分时价格能改变需求出现的时间，弹性用工、顾客参与和共享设施则能改变高峰时可利用的服务能力。</p>
 <h4 id="s10-5">10.5　服务质量与预期</h4>
-<p>顾客把需要告诉服务者、提供资料、作出选择，有时还要亲自完成一部分操作。这种参与称为<strong>顾客共同生产</strong>。顾客能否理解任务、是否具备完成任务的条件，会影响最终结果。</p>
+<p class="sample">顾客把需要告诉服务者、提供资料、作出选择，有时还要亲自完成一部分操作。这种参与称为<strong class="penB m124">顾客共同生产</strong>。顾客能否理解任务、是否具备完成任务的条件，会影响最终结果。</p>
 <p>自助技术改变了双方的分工。顾客可以减少等待，自行决定何时办理。原先由服务人员识别和处理的异常，也可能转到顾客面前。自助过程是否清楚、遇到困难时能否及时获得帮助，因而成为服务质量的一部分。</p>
 <p>服务差异可以发生在订购、配送、安装、培训、咨询、维护和退换等不同阶段。即使产品本身没有变化，顾客取得它、学会使用它，以及在出问题后恢复使用所花的时间，都可能随服务变化。</p>
 <p>顾客究竟依据什么评价这一过程？过去的经验、他人的介绍、个人需要和企业的沟通共同影响服务预期。服务发生以后，顾客用自己感知到的表现同预期比较。两位顾客经历了相近的过程，却可能因为预期不同而给出不同评价。</p>
@@ -2457,7 +2609,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>最后一行描述顾客的评价，前四行帮助解释评价怎样形成。即使员工每一步都符合规范，只要规范本身遗漏了顾客在意的内容，最终差距依然可能存在。</p>
+<p class="sample"><span class="penA m125">最后一行描述顾客的评价，前四行帮助解释评价怎样形成。</span><span class="penC m126">即使员工每一步都符合规范，只要规范本身遗漏了顾客在意的内容，最终差距依然可能存在。</span></p><figure class="plate" id="G22" aria-label="服务质量差距模型"><figcaption><b>G22</b>服务质量差距模型<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 392" aria-label="服务质量差距模型"><title>服务质量差距模型</title><rect x="4" y="3" width="332" height="79" rx="5" class="wash"/><text x="170" y="27" class="hi">顾客感受到的差距</text><text x="74" y="60" class="b">预期服务</text><text x="266" y="60" class="b">感知服务</text><path d="M117 55H223" class=""/><text x="170" y="116" class="sm">可能的解释</text><text x="170" y="152" class="hi">认识差距</text><text x="69" y="178" class="">顾客期望</text><text x="257" y="178" class="">管理者对期望的理解</text><path d="M128 173H181" class=""/><text x="170" y="218" class="hi">标准差距</text><text x="69" y="244" class="">管理者的理解</text><text x="257" y="244" class="">服务质量规范</text><path d="M128 239H181" class=""/><text x="170" y="284" class="hi">交付差距</text><text x="69" y="310" class="">服务规范</text><text x="257" y="310" class="">实际提供的服务</text><path d="M128 305H181" class=""/><text x="170" y="350" class="hi">沟通差距</text><text x="69" y="376" class="">实际交付</text><text x="257" y="376" class="">对外承诺</text><path d="M128 371H181" class=""/><path d="M116 106H9V383H21M9 185H21M9 251H21M9 317H21" class="light"/></svg><div class="legend">横线连接各自比较的两端。下面四种差距可以帮助解释顾客评价怎样形成。</div></div><div class="foot"><a href="#s10-5" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 10.5</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>SERVQUAL 量表从五个方面衡量顾客感受到的服务质量。</p>
 <table>
 <thead>
@@ -2489,10 +2641,10 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>顾客能接受的表现通常有一个范围。下限是他愿意接受的最低水平，上限是他认为企业有能力且应该达到的水平。两者之间称为<strong>容忍区域</strong>。服务表现略有波动，仍可能落在可接受的范围内。一旦低于下限，顾客对这次服务的评价就可能明显改变。</p>
+<p class="sample">顾客能接受的表现通常有一个范围。下限是他愿意接受的最低水平，上限是他认为企业有能力且应该达到的水平。两者之间称为<strong class="penB m127">容忍区域</strong>。服务表现略有波动，仍可能落在可接受的范围内。一旦低于下限，顾客对这次服务的评价就可能明显改变。</p>
 <h4 id="s10-6">10.6　新供应品开发</h4>
 <p>现有产品和服务暴露出一个缺口，并不意味着企业已经找到了值得开发的新供应品。顾客也许很在意这个问题，却不愿采用企业设想的解决方式。顾客愿意采用，企业也可能缺少持续提供它的能力。</p>
-<p><strong>门径管理</strong>把开发过程分成若干阶段，每个阶段完成一组工作，阶段之间设置评审关口。随着投入逐渐增加，用来判断下一步是否值得继续的证据也随之改变。</p>
+<p class="sample"><strong class="penB m128">门径管理</strong>把开发过程分成若干阶段，每个阶段完成一组工作，阶段之间设置评审关口。随着投入逐渐增加，用来判断下一步是否值得继续的证据也随之改变。</p>
 <p>创意有两种不同的出发点。企业可以先发现尚未满足的需要，再寻找解决办法。也可以先掌握一种新能力，再寻找它能解决的实际问题。无论从哪里开始，创意验证都要回到同一组问题上来。这个需要是否重要？设想的方案能否改善顾客的处境？企业有没有可能从中受益？</p>
 <p>评审创意会犯两种方向相反的错误。高估一个缺乏价值的创意，会把资源投入前景有限的开发。低估一个好创意，也会使企业失去本可利用的机会。早期的探索性研究有助于发现需求、提出假设，和后期让顾客评价具体方案所能回答的问题不同。</p>
 <table>
@@ -2531,12 +2683,12 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>从创意到概念，顾客开始能够判断具体由谁使用、在什么情况下使用，以及使用后有什么好处。原型进一步把设想中最需要验证的部分表现出来。顾客对一段描述表示赞同，与亲自使用后确实能取得所说的利益，提供的是两种不同的证据。</p>
-<p>验证商业模式时，需要分别作出三项判断。<strong>吸引力</strong>涉及顾客和合作者是否愿意参与。<strong>技术可行性</strong>涉及所需的技术、知识和执行能力是否能够取得。<strong>商业生命力</strong>涉及企业创造的收益能否支持它持续投入。原型运行成功只回答了其中一部分问题。</p>
+<p class="sample">从创意到概念，顾客开始能够判断具体由谁使用、在什么情况下使用，以及使用后有什么好处。原型进一步把设想中最需要验证的部分表现出来。<span class="penC m129">顾客对一段描述表示赞同，与亲自使用后确实能取得所说的利益，提供的是两种不同的证据。</span></p>
+<p class="sample">验证商业模式时，需要分别作出三项判断。<strong class="penB m130">吸引力</strong>涉及顾客和合作者是否愿意参与。<strong class="penB m131">技术可行性</strong>涉及所需的技术、知识和执行能力是否能够取得。<strong class="penB m132">商业生命力</strong>涉及企业创造的收益能否支持它持续投入。原型运行成功只回答了其中一部分问题。</p><figure class="plate" id="G23" aria-label="新供应品开发与门径管理"><figcaption><b>G23</b>新供应品开发与门径管理<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 409" aria-label="新供应品开发与门径管理"><title>新供应品开发与门径管理</title><text x="65" y="19" class="hi">开发阶段</text><text x="237" y="19" class="hi">关口判断</text><text x="65" y="67" class="b">创意产生</text><path d="M119 62h11l8 -8 8 8 -8 8 -8 -8" class=""/><text x="244" y="57" class="sm">问题值得解决吗？</text><text x="244" y="77" class="sm">企业有可能受益吗？</text><path d="M138 71v28H65v22" class="dotted"/><path d="M60 116l5 6 5 -6" class=""/><text x="65" y="145" class="b">概念开发</text><path d="M119 140h11l8 -8 8 8 -8 8 -8 -8" class=""/><text x="244" y="135" class="sm">顾客怎样评价？</text><text x="244" y="155" class="sm">关键利益能实现吗？</text><path d="M138 149v28H65v22" class="dotted"/><path d="M60 194l5 6 5 -6" class=""/><text x="65" y="223" class="b">商业模式设计</text><path d="M119 218h11l8 -8 8 8 -8 8 -8 -8" class=""/><text x="244" y="213" class="sm">顾客与合作者愿接受吗？</text><text x="244" y="233" class="sm">企业能持续获益吗？</text><path d="M138 227v28H65v22" class="dotted"/><path d="M60 272l5 6 5 -6" class=""/><text x="65" y="301" class="b">供应品开发</text><path d="M119 296h11l8 -8 8 8 -8 8 -8 -8" class=""/><text x="244" y="291" class="sm">具备向市场提供</text><text x="244" y="311" class="sm">供应品的条件了吗？</text><path d="M138 305v28H65v22" class="dotted"/><path d="M60 350l5 6 5 -6" class=""/><text x="65" y="379" class="b">商业部署</text><path d="M119 374h11l8 -8 8 8 -8 8 -8 -8" class=""/><text x="244" y="369" class="sm">初期表现支持</text><text x="244" y="389" class="sm">扩大市场范围吗？</text></svg><div class="legend">菱形为评审关口，虚线只表示评审后可能继续。最后一道关口判断能否扩大市场范围。</div></div><div class="foot"><a href="#s10-6" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 10.6</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <h4 id="s10-7">10.7　开发与商业部署</h4>
-<p>商业模式确定了企业需要什么资源。供应品开发所需的<strong>核心资源</strong>包括生产和服务设施、材料供应渠道、分销渠道、具备专业技能的人员，以及支持开发和上市的资金。到了开发阶段，企业还得决定哪些资源自行建立，哪些通过购买、授权或合作取得。取得一种资源的使用权与拥有这种资源，对投入规模、控制程度和合作关系的要求各不相同。</p>
+<p class="sample">商业模式确定了企业需要什么资源。供应品开发所需的<strong class="penB m133">核心资源</strong>包括生产和服务设施、材料供应渠道、分销渠道、具备专业技能的人员，以及支持开发和上市的资金。到了开发阶段，企业还得决定哪些资源自行建立，哪些通过购买、授权或合作取得。取得一种资源的使用权与拥有这种资源，对投入规模、控制程度和合作关系的要求各不相同。</p>
 <p>原型可以只呈现最需要验证的功能。面向市场的供应品还要有稳定的生产与服务能力，有可以识别的品牌、明确的价格和交易条件，有人向顾客说明，也有渠道负责交付。<a href="#ch09">第 09 章</a>的七项决定，到这里才完整地落在顾客可以买到的东西上。</p>
-<p>商业部署可以先覆盖目标市场的一部分。最先得到供应的那部分顾客称为<strong>初级目标</strong>。这些顾客通常较容易认识到产品的价值，购买可能性较高，还可能提供有助于改进产品的反馈和早期收入。选择性部署使企业在有限投入下观察实际表现，发现问题时也较容易调整。</p>
+<p class="sample">商业部署可以先覆盖目标市场的一部分。最先得到供应的那部分顾客称为<strong class="penB m134">初级目标</strong>。这些顾客通常较容易认识到产品的价值，购买可能性较高，还可能提供有助于改进产品的反馈和早期收入。选择性部署使企业在有限投入下观察实际表现，发现问题时也较容易调整。</p>
 <p>这恰好说明了为什么初期成功很难直接推算出整个市场的表现。先接触的顾客本来就更容易接受产品。接下来要争取的顾客，可能更难触达，需要更多说明，对产品规格也有不同要求。</p>
 <p>市场扩张因而涉及三项相互依赖的工作。生产和服务能力要能支持增加的需求，沟通要覆盖更广的目标人群，分销要让这些顾客真正取得供应品。顾客范围扩大后，如果还要增加产品变体，生产、库存和服务方面的资源需求也会随之变化。</p>
 <h4 id="s10-8">10.8　产品生命周期</h4>
@@ -2576,7 +2728,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>成长阶段，企业可以把更多收入用于改进产品和扩大分销，以争取市场份额。这样做会压低当期可取得的利润，却可能增强以后的竞争地位。销量上涨期间仍然存在当前收益和长期份额之间的选择。</p>
 <p>成熟阶段的增长可以从两个方向理解。其一是增加使用者，让原来没有使用的人开始使用，或吸引竞争品牌的顾客。其二是改变现有顾客的使用量，包括增加使用频率、提高每次用量或发现新的使用场合。产品改进能否带来增长，取决于它是否真的改变了其中一种行为。</p>
 <p>进入衰退阶段以后，保留弱势项目还会占用管理时间、生产能力和渠道空间。收割意味着逐步减少投入，取得尚能实现的现金收益。剥离则把相关业务转让或退出。仍有稳定需求、竞争对手先行退出时，继续经营也可能具有吸引力。</p>
-<p>生命周期曲线并没有规定每个阶段持续多久。<strong>时髦型</strong>产品可能短期内受到追捧，很快又失去热度。<strong>趋势型</strong>产品背后的变化更为持久，也较容易预判。仅看初期销量迅速上升，还很难分辨属于哪一类。企业减少投入也会加快销售下滑，如果再用下滑来证明产品已经走到尽头，便容易忽略自身决策对曲线的影响。</p>
+<p class="sample"><span class="penC m137">生命周期曲线并没有规定每个阶段持续多久。</span><strong class="penB m135">时髦型</strong>产品可能短期内受到追捧，很快又失去热度。<strong class="penB m136">趋势型</strong>产品背后的变化更为持久，也较容易预判。仅看初期销量迅速上升，还很难分辨属于哪一类。企业减少投入也会加快销售下滑，如果再用下滑来证明产品已经走到尽头，便容易忽略自身决策对曲线的影响。</p><figure class="plate" id="G24" aria-label="产品生命周期"><figcaption><b>G24</b>产品生命周期<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280" aria-label="产品生命周期"><title>产品生命周期</title><path d="M23 46V235M23 199H330" class=""/><path d="M89 40V235" class="dotted light"/><path d="M163 40V235" class="dotted light"/><path d="M255 40V235" class="dotted light"/><text x="55" y="23" class="b">导入</text><text x="125" y="23" class="b">成长</text><text x="209" y="23" class="b">成熟</text><text x="293" y="23" class="b">衰退</text><path d="M23 191C47 188 69 185 89 174S133 106 163 81S227 55 255 55C282 55 301 111 326 142" class="heavy"/><path d="M23 220C47 224 70 221 89 213S140 149 163 139S228 146 255 151S302 177 326 187" class="alt"/><text x="11" y="203" class="sm">0</text><text x="296" y="224" class="sm">时间 →</text><path d="M69 263h40" class="heavy"/><text x="137" y="268" class="">销售</text><path d="M186 263h40" class="alt"/><text x="254" y="268" class="">利润</text></svg><div class="legend">示意曲线只展示一种典型变化。成熟期销售增速放缓，利润承压。生命周期曲线并没有规定每个阶段持续多久。企业调整投入也会改变走势。</div></div><div class="foot"><a href="#s10-8" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 10.8</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>回到开头，产品能否持续正常工作、出问题以后多久恢复使用，分别涉及产品设计和服务能力。企业把这些利益组合起来，顾客还要作出另一项比较。为了获得更稳定的表现和更方便的服务，多付多少钱才值得？</p>
 
 
@@ -2585,7 +2737,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>降价同时改变了两件事。新增加的购买带来了收入，原先愿意按较高价格购买的顾客，现在也可以少付钱。企业还要为多卖出的产品承担新的成本。即使销售收入已经增加，仍要比较新增收入与新增成本，才能知道利润有没有增长。<a href="#s11-4">第 11.4 节</a>会用销量和单位贡献解释这一点。</p>
 <p>这个问题要从顾客怎样理解价格说起。</p>
 <h4 id="s11-1">11.1　价格感知</h4>
-<p>顾客很少在毫无参照的情况下判断一个价格。他可能记得上一次支付的金额，知道通常的售价，也可能已经看过其他卖家的报价。这些用来比较的价格称为<strong>参考价格</strong>。</p>
+<p class="sample">顾客很少在毫无参照的情况下判断一个价格。他可能记得上一次支付的金额，知道通常的售价，也可能已经看过其他卖家的报价。这些用来比较的价格称为<strong class="penB m138">参考价格</strong>。</p>
 <p>记忆中的正常价、认为公平的价格、愿意支付的最高价和预期未来会出现的价格，各自回答不同的问题。现在的售价可以低于顾客愿付的上限，同时又高于他预计下次能够买到的价格。前一个比较使他觉得买得起，后一个比较却可能让他决定再等一等。</p>
 <p>内部参考价格来自以往经验和记忆。外部参考价格则来自眼前可见的标价、对照价格和相邻选项。商家把哪些选择放在一起展示，也就改变了顾客用来理解当前价格的背景。</p>
 <p>当质量在购买前很难判断时，顾客还可能把价格当作品质的线索。供应品带来的身份和形象利益越重要，价格本身越可能参与这种形象的形成。这是形象定价能够发挥作用的一个条件。当顾客已经掌握可信的质量信息，价格作为质量线索的作用就可能减弱。</p>
@@ -2624,12 +2776,12 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>给定目标以后，需求、成本和竞争分别约束可以选择的价格。</p>
-<p><strong>需求</strong>说明在一定时期、其他条件相近时，各个价格可能对应多少购买量。通常价格上升，需求量减少。价格同时承担质量或形象信号时，部分区间里的反应可能不同。需求曲线描述这种关系，需求价格弹性进一步说明反应有多强。</p>
+<p class="sample"><strong class="penB m139">需求</strong>说明在一定时期、其他条件相近时，各个价格可能对应多少购买量。通常价格上升，需求量减少。价格同时承担质量或形象信号时，部分区间里的反应可能不同。需求曲线描述这种关系，需求价格弹性进一步说明反应有多强。</p>
 <p>在价格和需求量反向变动时，衡量敏感程度要比较两者相对变化的幅度。若价格只下降很小的比例，需求量就上升更大的比例，说明这一价格附近的需求富有弹性。若需求量变动的比例更小，说明需求缺乏弹性。两者幅度相等时称为单位弹性。</p>
-<p>对于通常向下倾斜的需求曲线，在当前价格附近小幅降价，富有弹性时销售收入倾向于增加，缺乏弹性时销售收入倾向于减少。这个判断只涉及价格与数量的乘积。利润还要扣除成本。</p>
+<p class="sample"><span class="penC m140">对于通常向下倾斜的需求曲线，在当前价格附近小幅降价，富有弹性时销售收入倾向于增加，缺乏弹性时销售收入倾向于减少。</span>这个判断只涉及价格与数量的乘积。利润还要扣除成本。</p>
 <p>顾客能否找到接近的替代品、是否容易比较、支出占预算多大比例，以及购买费用由谁承担，都会影响价格敏感程度。短期内顾客来不及调整选择，长期内可能找到替代办法，因此估计弹性还要注明观察期间。</p>
-<p><strong>成本</strong>说明不同销量下企业需要付出多少。固定成本在相关产量范围内不会随每一件产量变化。变动成本总额随产量变化。平均成本既受固定成本分摊影响，也可能随生产经验积累而下降。达到现有能力上限以后，扩大规模又可能需要新的固定投入。</p>
-<p><strong>竞争</strong>提供顾客实际可以买到的替代方案。比较时要把产品特性和服务差异放回价格里。竞争者多收的费用如果对应顾客很重视的利益，这部分差价就有了依据。企业调整价格以后，竞争者还可能跟进，原来预计的销量变化也会随之改变。</p>
+<p class="sample"><strong class="penB m141">成本</strong>说明不同销量下企业需要付出多少。固定成本在相关产量范围内不会随每一件产量变化。变动成本总额随产量变化。平均成本既受固定成本分摊影响，也可能随生产经验积累而下降。达到现有能力上限以后，扩大规模又可能需要新的固定投入。</p>
+<p class="sample"><strong class="penB m142">竞争</strong>提供顾客实际可以买到的替代方案。比较时要把产品特性和服务差异放回价格里。竞争者多收的费用如果对应顾客很重视的利益，这部分差价就有了依据。企业调整价格以后，竞争者还可能跟进，原来预计的销量变化也会随之改变。</p>
 <h4 id="s11-3">11.3　五种定价方法</h4>
 <p>即使掌握了同一批资料，从成本出发、从顾客节省的费用出发，或从竞争者的报价出发，仍可能得到不同的候选价格。五种定价方法的差别，首先在于各自选择什么作为起点。</p>
 <table>
@@ -2668,7 +2820,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>感知经济价值定价把购买价格放到整个使用过程里考虑。顾客采用一种供应品以后，可能减少运行费用、缩短停用时间，或者增加可以取得的收入。只有相对于可行替代方案多出来的利益，才能解释为什么顾客愿意支付差价。即便企业能够证明这些利益确实存在，顾客还要相信自己有条件实现它们。</p>
+<p class="sample">感知经济价值定价把购买价格放到整个使用过程里考虑。顾客采用一种供应品以后，可能减少运行费用、缩短停用时间，或者增加可以取得的收入。<span class="penC m143">只有相对于可行替代方案多出来的利益，才能解释为什么顾客愿意支付差价。</span>即便企业能够证明这些利益确实存在，顾客还要相信自己有条件实现它们。</p>
 <p>竞争性定价在产品相近、成本难以估计或价格反应难以预测时，给企业提供了一个容易观察的参照。跟随市场价格仍会留下一个问题。按照本企业的销量和成本结构，这个价格能否维持经营？</p>
 <p>拍卖把一部分价格决定交给竞价过程。英式拍卖中买方逐步提高出价，荷兰式拍卖可以由卖方从高价逐步下调直到有人接受，采购时也可以由多个供应者向下竞价。密封拍卖中，各方在看不到其他报价的情况下提交自己的报价。参与者能看到什么、能否再次报价，都会影响最终结果。</p>
 <h4 id="s11-4">11.4　成本、收益与销量</h4>
@@ -2699,20 +2851,20 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p><strong>单位成本</strong>由每件产品的变动成本和分摊到每件上的固定成本组成。</p>
+<p class="sample"><strong class="penB m144">单位成本</strong>由每件产品的变动成本和分摊到每件上的固定成本组成。</p>
 <div class="eq">c = <wbr>v <wbr>+ F / Q</div>
-<p>这里要求 Q 大于零。预计销量越高，分摊到每件的固定成本越少。先估销量再算成本，已经把一个关于市场需求的判断放进了成本数字里。</p>
-<p><strong>按销售利润率定价</strong>时，单位利润是 p − c，它占售价的比例为 m。</p>
+<p class="sample"><span class="penC m145">这里要求 Q 大于零。</span>预计销量越高，分摊到每件的固定成本越少。先估销量再算成本，已经把一个关于市场需求的判断放进了成本数字里。</p>
+<p class="sample"><strong class="penB m146">按销售利润率定价</strong>时，单位利润是 p − c，它占售价的比例为 m。</p>
 <div class="eq">p = <wbr>c / (1 − m)</div>
-<p>这里售价为正，m 小于 1。若按成本计算加成率，分母改为正的单位成本 c。用同一个百分数分别代入这两种口径，会得出不同售价。</p>
-<p><strong>目标投资收益率定价</strong>先计算投入资本希望取得的利润 r × K，再把它分摊到预计售出的每一件产品上。</p>
+<p class="sample"><span class="penC m147">这里售价为正，m 小于 1。若按成本计算加成率，分母改为正的单位成本 c。</span>用同一个百分数分别代入这两种口径，会得出不同售价。</p>
+<p class="sample"><strong class="penB m148">目标投资收益率定价</strong>先计算投入资本希望取得的利润 r × K，再把它分摊到预计售出的每一件产品上。</p>
 <div class="eq">p = <wbr>c <wbr>+ r × K / Q</div>
-<p>这个价格让企业在实际销量等于预计销量、成本符合估计时达到目标。销量不足时，原来预计分摊出去的固定成本和目标利润都要由更少的产品承担。</p>
-<p><strong>盈亏平衡销量</strong>把问题倒过来。给定售价，每卖出一件取得 p − v 的单位贡献，先用来弥补固定成本。假定固定成本总额、单价和单位变动成本在所考察的销量范围内保持不变。当全部单位贡献恰好抵偿固定成本时，利润为零。</p>
+<p class="sample"><span class="penC m149">这个价格让企业在实际销量等于预计销量、成本符合估计时达到目标。</span>销量不足时，原来预计分摊出去的固定成本和目标利润都要由更少的产品承担。</p>
+<p class="sample"><strong class="penB m150">盈亏平衡销量</strong>把问题倒过来。给定售价，每卖出一件取得 p − v 的单位贡献，先用来弥补固定成本。<span class="penC m151">假定固定成本总额、单价和单位变动成本在所考察的销量范围内保持不变。</span>当全部单位贡献恰好抵偿固定成本时，利润为零。</p>
 <div class="eq">盈亏平衡销量 Q₀ = <wbr>F / (p − v)</div>
-<p>这个计算要求 p 大于 v。固定成本为正且单位贡献不为正时，增加销量无法弥补这笔固定成本。产品必须整件出售时，计算结果若含小数，达到不亏损所需的件数要向上取整。</p>
-<p>为什么这里扣除的是 v，而前面算利润率时扣除的是 c？因为盈亏平衡式已经把全部固定成本 F 单独扣除。若再用含有固定成本分摊的 c 计算单位贡献，同一笔固定成本就会被重复扣除。</p>
-<p>现在可以回答本章开头的问题。在固定成本不变的范围内，降价以后能否多赚，取决于新的单位贡献乘以新销量，能否超过原来的单位贡献乘以原销量。销售额上升只说明售价与销量的乘积增加了。</p>
+<p class="sample"><span class="penC m152">这个计算要求 p 大于 v。</span>固定成本为正且单位贡献不为正时，增加销量无法弥补这笔固定成本。产品必须整件出售时，计算结果若含小数，达到不亏损所需的件数要向上取整。</p>
+<p>为什么这里扣除的是 v，而前面算利润率时扣除的是 c？因为盈亏平衡式已经把全部固定成本 F 单独扣除。若再用含有固定成本分摊的 c 计算单位贡献，同一笔固定成本就会被重复扣除。</p><figure class="plate" id="G25" aria-label="盈亏平衡图"><figcaption><b>G25</b>盈亏平衡图<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 397" aria-label="盈亏平衡图"><title>盈亏平衡图</title><path d="M36 38V259H329M31 44L36 38L41 44M323 254L329 259L323 264" class=""/><text x="37" y="21" class="sm">金额</text><text x="300" y="284" class="sm">销量 Q</text><path d="M36 198.4H316" class="dotted"/><text x="18" y="203" class="hi">F</text><text x="269" y="217" class="sm">固定成本</text><path d="M36.0 259.0L316.0 57.0" class="heavy"/><path d="M36.0 198.4L316.0 117.6" class="alt"/><path d="M176.0 158.0V259" class="dotted"/><text x="176.0" y="284" class="hi">Q₀</text><text x="23" y="276" class="sm">0</text><text x="132" y="113" class="b">盈亏平衡点</text><path d="M151 122L176.0 158.0" class=""/><circle cx="176.0" cy="158.0" r="4.5" class="pt"/><text x="65" y="219" class="hi">亏损</text><text x="293" y="115" class="hi">盈利</text><path d="M49 312h32" class="heavy"/><text x="165" y="317" class="">总收入 = p × Q</text><path d="M49 341h32" class="alt"/><text x="184" y="346" class="">总成本 = F + v × Q</text><text x="170" y="386" class="b">盈亏平衡销量 Q₀ = F / (p − v)</text></svg><div class="legend">同一期间、考察范围内，固定成本 F、单位售价 p 和单位变动成本 v 保持不变，且 p > v。图示 F 为正。两条直线由原文的单位贡献和固定成本关系推得。交点左侧亏损，右侧盈利。</div></div><div class="foot"><a href="#s11-4" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 11.4</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">现在可以回答本章开头的问题。<span class="penA m153">在固定成本不变的范围内，降价以后能否多赚，取决于新的单位贡献乘以新销量，能否超过原来的单位贡献乘以原销量。</span>销售额上升只说明售价与销量的乘积增加了。</p>
 <h4 id="s11-5">11.5　价格结构与变动</h4>
 <p>顾客看到的标价只是价格结构的一部分。购买数量、交付频率、购买时间、附带服务和付款条件改变，每笔交易最终取得的收入也会改变。即使标价相同，企业从不同交易中取得的利润仍可能不同。</p>
 <p>同一产品或服务按不同价格出售，价差又不能由相应比例的成本差异解释时，这种做法称为差别定价。按个别顾客的需求强度分别报价，属于一级差别定价。让顾客按购买量或用量档次面对不同单价，属于二级差别定价。按可辨认的细分市场设置不同价格，则属于三级差别定价。顾客类别、产品形式、渠道、位置和时间都可以成为区分条件。</p>
@@ -2784,7 +2936,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>同样是降低顾客的实际支出，直接降价在购买时生效，优惠券要求顾客取得并使用凭证，购后退款则把一部分利益推迟到购买之后。兑现时间、额外手续和参与条件，会影响哪些人愿意响应。</p>
-<p>激励还会改变购买发生的时间。能够储存的产品在优惠期间卖得更多，其中一部分可能来自以后本来就会发生的购买。渠道也可能趁进货折扣增加库存，而最终顾客的使用量没有同步增加。制造商的出货、零售商的售出和顾客的消费由此可能出现在不同期间。</p>
+<p class="sample">激励还会改变购买发生的时间。<span class="penC m154">能够储存的产品在优惠期间卖得更多，其中一部分可能来自以后本来就会发生的购买。</span>渠道也可能趁进货折扣增加库存，而最终顾客的使用量没有同步增加。制造商的出货、零售商的售出和顾客的消费由此可能出现在不同期间。</p>
 <p>长期频繁提供优惠，还可能改变顾客心中的正常价格。原先足以鼓励购买的优惠一旦成为预期，恢复常规价格就容易被感受为涨价。判断一项激励带来的收益，需要同时考虑优惠让渡的金额、真正增加的购买，以及优惠结束后的需求变化。</p>
 <p>这里已经出现了一个新的问题。企业把货交给经销商，销售记录上可能已经出现一笔收入。可对最终顾客来说，商品也许仍然买不到。从制造商出货到顾客取得商品，中间还要完成哪些工作？</p>
 
@@ -2793,7 +2945,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>生产者愿意直接把商品卖给顾客，顾客也愿意直接向生产者购买。双方少经过一层中间商，商品到达顾客手里的成本就一定更低吗？</p>
 <p>生产者通常希望一次发出较大的批量。顾客却可能一次只需要其中很少一部分，还希望把不同生产者供应的商品放在一起比较、购买。原来负责集货、分装、储存和配送的人退出以后，这些事情仍然要有人完成。</p>
 <h4 id="s12-1">12.1　渠道功能与层次</h4>
-<p>生产者、批发商、零售商等组织相互依赖，共同把产品或服务提供给使用者。参与这项工作的组织构成<strong>分销渠道</strong>。生产和使用在地点、时间、数量和品种上存在差异，渠道成员通过分工来弥合这些差异。</p>
+<p class="sample">生产者、批发商、零售商等组织相互依赖，共同把产品或服务提供给使用者。参与这项工作的组织构成<strong class="penB m155">分销渠道</strong>。生产和使用在地点、时间、数量和品种上存在差异，渠道成员通过分工来弥合这些差异。</p>
 <p>先看联系的数量。每个生产者分别寻找所有潜在购买者，每个购买者也分别寻找所需的生产者，双方要建立许多联系。中间机构把若干生产者的供应集中起来，再按购买者所需的组合提供，便有机会减少重复寻找、接洽和交易的工作。</p>
 <p>渠道里流动的东西也比货物多。</p>
 <table>
@@ -2832,14 +2984,14 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>渠道层次按生产者与最终顾客之间的中间层级计算。零层渠道由生产者直接面对最终顾客。一层渠道经过一个中间层级，两层渠道则可能先经过批发商，再由零售商销售。处在同一层的零售商即使有很多家，也不会因此增加渠道的层数。</p>
+<p>渠道层次按生产者与最终顾客之间的中间层级计算。零层渠道由生产者直接面对最终顾客。一层渠道经过一个中间层级，两层渠道则可能先经过批发商，再由零售商销售。处在同一层的零售商即使有很多家，也不会因此增加渠道的层数。</p><figure class="plate" id="G26" aria-label="分销渠道层级"><figcaption><b>G26</b>分销渠道层级<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 386" aria-label="分销渠道层级"><title>分销渠道层级</title><text x="170" y="20" class="hi">零层</text><text x="32" y="48" class="">生产者</text><text x="300" y="48" class="">最终顾客</text><path d="M65 42H260m-6 -5l6 5 -6 5" class=""/><text x="170" y="92" class="hi">一层</text><text x="32" y="120" class="">生产者</text><text x="300" y="120" class="">最终顾客</text><path d="M65 114H119m-6 -5l6 5 -6 5" class=""/><text x="164" y="120" class="">中间层级</text><path d="M209 114H260m-6 -5l6 5 -6 5" class=""/><text x="170" y="164" class="hi">两层示例</text><text x="32" y="192" class="">生产者</text><text x="300" y="192" class="">最终顾客</text><path d="M65 186H81m-6 -5l6 5 -6 5" class=""/><text x="111" y="192" class="">批发商</text><path d="M141 186H186m-6 -5l6 5 -6 5" class=""/><text x="216" y="192" class="">零售商</text><path d="M246 186H260m-6 -5l6 5 -6 5" class=""/><path d="M4 224H336" class="light"/><text x="170" y="255" class="sm">供应与交付　生产端 → 使用端</text><text x="170" y="284" class="sm">订货与支付　购买端 → 供应端</text><text x="170" y="313" class="sm">信息与谈判　参与者 ↔ 参与者</text><text x="170" y="342" class="sm">回收与退回　使用端 → 相关处理环节</text><text x="170" y="371" class="sm">融资与风险承担　随所有权和交易条件分配</text></svg><div class="legend">上图按供应到达方向读，只计中间层级，同层多家仍为一层。下方列出不同工作的通常流向与分配方式。</div></div><div class="foot"><a href="#s12-1" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 12.1</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>同一家企业可以同时采用多条渠道。直接渠道便于取得顾客信息并控制服务过程，间接渠道可以借助中间机构已有的客户关系、网点和专业能力。多渠道分销让企业有机会覆盖购买习惯不同的顾客，也可能使不同渠道接触到同一批人。</p>
-<p>因此，减少一层渠道究竟节省了多少，要看原有职能转移给谁。生产者自己承担小批量发货与售后，或者顾客自己承担更多寻找和提取的工作，都可能使原先支付给中间商的一部分费用换一种形式重新出现。</p>
+<p class="sample"><span class="penA m156">因此，减少一层渠道究竟节省了多少，要看原有职能转移给谁。</span>生产者自己承担小批量发货与售后，或者顾客自己承担更多寻找和提取的工作，都可能使原先支付给中间商的一部分费用换一种形式重新出现。</p>
 <h4 id="s12-2">12.2　渠道成员与权力</h4>
 <p>渠道设计首先要确定目标顾客希望获得什么水平的服务。顾客每次购买多少、愿意等待多久、希望购买地点有多方便、需要多丰富的选择和多少相关服务，都会影响渠道结构。服务水平越高，承担这些工作的成员通常也需要更多资源。</p>
 <p>在一个地区让多少成员经营同一种供应品，形成了三种典型安排。独家分销严格限制成员数量，便于明确责任和维持服务要求。选择性分销从愿意合作的成员中挑选一部分，在覆盖范围与管理投入之间取得平衡。密集性分销尽可能增加购买地点，适合购买便利性很重要的产品。</p>
 <p>选择成员时，企业会考察对方经营哪些品类、接触哪些顾客、销售与服务能力如何、财务是否稳定，以及以往的合作声誉。愿意进货只能说明最初交易有可能成立，长期合作还取决于利润空间、库存责任、地域范围和服务义务怎样分配。</p>
-<p><strong>特许经营</strong>通过契约把品牌、经营方式和持续支持联系起来。特许人允许受许人在约定条件下使用经营标识和方法，受许人投入资源、支付相应费用，并按约定规范经营。顾客在不同地点接触同一个品牌，经营这些地点的主体却可以相互独立。</p>
+<p class="sample"><strong class="penB m157">特许经营</strong>通过契约把品牌、经营方式和持续支持联系起来。特许人允许受许人在约定条件下使用经营标识和方法，受许人投入资源、支付相应费用，并按约定规范经营。顾客在不同地点接触同一个品牌，经营这些地点的主体却可以相互独立。</p>
 <p>独立成员为什么会配合另一方的要求？根据一方影响另一方行为的方式，可以区分五种渠道权力。</p>
 <table>
 <thead>
@@ -2940,14 +3092,14 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>库存决策里的两个问题尤其值得分开。<strong>订货点</strong>决定库存降到什么水平就要补货。补货所需时间越长，期间需求越难预测，为避免缺货通常需要保留越多余量。<strong>订货量</strong>决定一次补进多少。每次多订一些，可以减少下单次数，却会增加平均库存和资金占用。</p>
+<p class="sample">库存决策里的两个问题尤其值得分开。<strong class="penB m158">订货点</strong>决定库存降到什么水平就要补货。补货所需时间越长，期间需求越难预测，为避免缺货通常需要保留越多余量。<strong class="penB m159">订货量</strong>决定一次补进多少。每次多订一些，可以减少下单次数，却会增加平均库存和资金占用。</p>
 <p>运输要分别决定怎样运、由谁运。铁路、公路、水路和航空可以组合使用。企业可以用自己的运输设备，也可以委托为签约客户服务的合同承运商，或选择按标准费率在指定地点之间提供服务的公共承运商。</p>
 <p>顾客实际感受到的速度取决于整段过程。运输时间缩短，订单如果仍然等待确认，或者所需规格尚未到库，最终交付日期可能完全不变。</p>
 <h4 id="s12-5">12.5　零售与全渠道</h4>
 <p>把商品或服务出售给最终消费者，供个人或家庭使用，属于零售。判断一项交易是否属于零售，要看购买用途。生产者直接面向消费者销售，同样可以承担零售职能。</p>
 <p>零售商首先选择服务哪一类顾客，再决定商品组合、采购来源、服务程度、商店氛围、价格、激励和沟通。品类丰富使顾客有机会集中完成购买，同一品类下选择较深则能满足更细的偏好。两种丰富程度对陈列空间、库存和采购能力的要求并不相同。</p>
 <p>服务程度也会改变零售成本。自助服务让顾客自己寻找和比较。有限服务在部分环节提供协助。全面服务由人员参与更多选择和购买过程。顾客是否愿意为服务多付钱，取决于他在比较时需要多少帮助，以及自己完成这些工作要付出多大精力。</p>
-<p>多渠道零售说明顾客可以从几个入口购买。<strong>全渠道零售</strong>进一步关注顾客从一个入口转到另一个入口时，同一次购买能否顺利继续。</p>
+<p class="sample">多渠道零售说明顾客可以从几个入口购买。<strong class="penB m160">全渠道零售</strong>进一步关注顾客从一个入口转到另一个入口时，同一次购买能否顺利继续。</p>
 <p>顾客可能在线上查到信息，到实体店确认是否合适，随后选择配送，又在另一个地点提出退换。产品资料、可售库存、订单状态和退换条件能否相互衔接，会影响顾客是否需要重新寻找、重复说明或再次等待。对零售商来说，哪个渠道促成了判断、哪个渠道收款、哪个渠道承担履约成本，也会影响各渠道继续合作的意愿。</p>
 <p>零售商还可以经营自有品牌。它掌握销售场所和购买信息，可以据此选择品类、组织采购并形成独特的商品组合。自有品牌有机会提高毛利和顾客对零售商的依赖，同时也把品质管理与品牌信誉的责任更多地交给零售商。制造商品牌仍能凭借已有认知吸引顾客，两者在货架上的关系既有竞争，也有相互需要。</p>
 <h4 id="s12-6">12.6　批发的经济职能</h4>
@@ -2965,10 +3117,10 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <h4 id="s13-1">13.1　沟通过程与反应层次</h4>
 <p>观察沟通，可以采用两个尺度。宏观模型沿着信息从发送者到接收者、再返回发送者的过程展开。微观模型把目光放到接收者身上，考察他在接触信息以后发生了什么变化。</p>
 <p>宏观模型包含九个要素。发送者和接收者是参与双方，信息和媒介是沟通工具，编码、解码、反应和反馈描述沟通中的活动，噪声则代表可能干扰过程的因素。</p>
-<p>发送者先把想表达的利益转成语言、画面或其他符号，这一步称为<strong>编码</strong>。信息经由媒介到达接收者。接收者用自己的知识、经验和当前处境解释这些符号，这一步称为<strong>解码</strong>。双方熟悉的含义重合得越少，同一句话就越可能被理解成不同的意思。</p>
-<p>接收者可能产生新的认识、形成好感、提出疑问，也可能采取行动。这些都是反应。其中能够传回发送者的部分构成反馈。一个人看完信息以后改变了看法，却没有留下可见记录，他已经产生了反应，发送者当下能看到的反馈却很有限。</p>
-<p>噪声可以使信息没有被注意，也可以让顾客只记住最引人注目的部分。开头那位记得广告却忘了品牌的顾客，说明吸引注意与建立品牌联系之间还隔着一步。</p>
-<p>微观模型把反应分成认知、情感和行为。认知涉及知道和理解，情感涉及喜欢、偏好与评价，行为涉及尝试和购买。三者出现的顺序与顾客有多在意这次选择、能否感到备选产品之间有明显差异有关。</p>
+<p class="sample">发送者先把想表达的利益转成语言、画面或其他符号，这一步称为<strong class="penB m161">编码</strong>。信息经由媒介到达接收者。接收者用自己的知识、经验和当前处境解释这些符号，这一步称为<strong class="penB m162">解码</strong>。双方熟悉的含义重合得越少，同一句话就越可能被理解成不同的意思。</p>
+<p class="sample">接收者可能产生新的认识、形成好感、提出疑问，也可能采取行动。<span class="penA m163">这些都是反应。其中能够传回发送者的部分构成反馈。</span>一个人看完信息以后改变了看法，却没有留下可见记录，他已经产生了反应，发送者当下能看到的反馈却很有限。</p>
+<p>噪声可以使信息没有被注意，也可以让顾客只记住最引人注目的部分。开头那位记得广告却忘了品牌的顾客，说明吸引注意与建立品牌联系之间还隔着一步。</p><figure class="plate" id="G27" aria-label="九要素沟通模型"><figcaption><b>G27</b>九要素沟通模型<button class="larger">放大</button></figcaption><div class="art"><svg class="plot six" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 378" aria-label="九要素沟通模型"><title>九要素沟通模型</title><text x="49" y="31" class="b">发送者</text><text x="166" y="31" class="b">编码</text><text x="283" y="31" class="b">信息</text><path d="M83 26H135m-6 -5l6 5 -6 5" class=""/><path d="M194 26H252m-6 -5l6 5 -6 5" class=""/><path d="M283 46V83m-5 -6l5 6 5 -6M283 117V155m-5 -6l5 6 5 -6" class=""/><text x="283" y="105" class="">媒介</text><text x="283" y="181" class="b">接收者</text><path d="M245 176H192m6 -5l-6 5 6 5" class=""/><text x="160" y="181" class="">解码</text><text x="146" y="104" class="sm">噪声 · 可能干扰沟通过程</text><path d="M146 82V48M229 99H251" class="dotted"/><path d="M160 195V230m-5 -6l5 6 5 -6" class=""/><rect x="85" y="233" width="245" height="132" rx="5" class=""/><text x="207" y="260" class="b">反应</text><text x="207" y="286" class="sm">认识、好感、疑问或行动等</text><rect x="100" y="300" width="215" height="49" rx="5" class="wash"/><text x="207" y="330" class="hi">反馈 · 能传回发送者的部分</text><path d="M100 324H49V49m-5 6l5 -6 5 6" class="heavy"/></svg><div class="legend">信息经媒介到达接收者，由接收者解码。反应中只有传回发送者的部分构成反馈。虚线表示可能的干扰。</div></div><div class="foot"><a href="#s13-1" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 13.1</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">微观模型把反应分成认知、情感和行为。认知涉及知道和理解，情感涉及喜欢、偏好与评价，行为涉及尝试和购买。<span class="penC m164">三者出现的顺序与顾客有多在意这次选择、能否感到备选产品之间有明显差异有关。</span></p>
 <table>
 <thead>
 <tr class="header">
@@ -3000,7 +3152,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <h4 id="s13-2">13.2　传播目标与信息</h4>
 <p>一个品牌的知晓度很高，了解品牌的人却很少愿意把它列入优先考虑的范围。另一个品牌在了解它的人中很受欢迎，知道它的人却很少。两者最后的购买人数可能相近，需要解决的沟通问题却不同。</p>
 <p>沟通目标可以集中在建立知晓、形成偏好或激励行为。要判断目标是否达到，还需说明针对哪一群人，希望什么反应改变多少，以及在什么时间内发生。定量基准给出期望达到的程度，时间基准规定观察变化的期间。</p>
-<p><strong>目标—任务预算法</strong>从这一关系推导沟通费用。企业先说明希望改变的反应，再确定为了取得这种反应需要完成哪些传播任务，估算各项任务的成本后汇总。预算背后的关键假设是，多少接触、什么样的信息和怎样的媒介环境，能够使目标受众产生所期待的变化。</p>
+<p class="sample"><strong class="penB m165">目标—任务预算法</strong>从这一关系推导沟通费用。企业先说明希望改变的反应，再确定为了取得这种反应需要完成哪些传播任务，估算各项任务的成本后汇总。预算背后的关键假设是，多少接触、什么样的信息和怎样的媒介环境，能够使目标受众产生所期待的变化。</p>
 <p>新产品需要建立基本认识，成熟产品可能更关心提醒和维持偏好。已有市场份额、信息的复杂程度、接触受众的难度、竞争信息的密度和可用资源，也都会影响预算。用过去的销售额来理解企业能承担多少费用，与从沟通任务推算需要多少费用，回答的是两个不同问题。</p>
 <p>确定受众时，还要区分谁在使用、谁作决定、谁影响判断，以及哪些人已经购买过。初次接触者可能连产品属于哪个类别都不清楚，已有使用经验的人则能直接比较新旧方案。即使最终希望他们选择同一品牌，说明的起点也会不同。</p>
 <p>信息内容可以从定位中提取，但同一利益有不同的表达方式。</p>
@@ -3030,8 +3182,8 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <h4 id="s13-3">13.3　媒介组合与排期</h4>
 <p>决定了对谁说、说什么，接下来才是通过什么方式让信息有机会被接收。媒介可以按企业取得接触机会的方式分为付费媒体、自有媒体和赢得媒体（Earned Media，也称赚得媒体或免费媒体）。购买版位或展示机会属于付费使用，企业自己运营的传播渠道属于自有媒体，第三方主动报道、讨论和转述则带来赢得的接触。这里的“免费”指企业没有购买这次传播机会，策划和运营仍可能产生费用。</p>
 <p>同一条信息经过不同媒介时，能够接触的人、重复出现的机会和被理解的条件都可能变化。媒介计划用三个量描述这些区别。</p>
-<p><strong>覆盖范围</strong>看有多少不同的人或家庭至少接触过一次。<strong>频率</strong>看已接触者平均接触多少次。<strong>影响力</strong>看媒介环境赋予一次接触怎样的相对价值。三者描述接触机会，顾客是否注意、记住或购买还需要另行观察。曝光量的计算与跨媒介去重见<a href="#s15-3">第 15.3 节</a>。</p>
-<p>曝光总量相同，覆盖与频率可以有不同组合。希望更多人第一次知道某种选择时，扩大覆盖很重要。信息较复杂、顾客原有看法难以改变或很容易遗忘时，多次接触可能更加重要。平均频率和总量相同，接触发生在购买之前还是之后，也可能改变结果。</p>
+<p class="sample"><strong class="penB m166">覆盖范围</strong>看有多少不同的人或家庭至少接触过一次。<strong class="penB m167">频率</strong>看已接触者平均接触多少次。<strong class="penB m168">影响力</strong>看媒介环境赋予一次接触怎样的相对价值。三者描述接触机会，顾客是否注意、记住或购买还需要另行观察。曝光量的计算与跨媒介去重见<a href="#s15-3">第 15.3 节</a>。</p>
+<p class="sample"><span class="penC m169">曝光总量相同，覆盖与频率可以有不同组合。</span>希望更多人第一次知道某种选择时，扩大覆盖很重要。信息较复杂、顾客原有看法难以改变或很容易遗忘时，多次接触可能更加重要。平均频率和总量相同，接触发生在购买之前还是之后，也可能改变结果。</p>
 <table>
 <thead>
 <tr class="header">
@@ -3066,7 +3218,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>安排间隔还取决于新购买者进入市场的速度、购买频率和遗忘速度。新的潜在顾客不断进入，过去取得的覆盖就不能完全代表今天的覆盖。顾客购买频繁或遗忘较快时，过长的空档也更容易错过实际选择发生的时点。</p>
 <h4 id="s13-4">13.4　促销组合与 AIDA</h4>
 <p>媒介计划说明信息有多少机会到达顾客。安排促销组合时，还要看顾客已经走到购买决定的哪一步。哪种沟通工具更有可能推动他继续往前走？</p>
-<p>本节用 <strong>AIDA</strong> 比较四类工具可能引起的反应，依次考察认知（Awareness）、兴趣（Interest）、决策（Decision Making）和购买（Action）。这里的 D 指决策。这四项用于比较工具的作用，实际反应的顺序可以变化。</p>
+<p class="sample">本节用 <strong class="penB m170">AIDA</strong> 比较四类工具可能引起的反应，依次考察认知（Awareness）、兴趣（Interest）、决策（Decision Making）和购买（Action）。<span class="penC m171">这里的 D 指决策。这四项用于比较工具的作用，实际反应的顺序可以变化。</span></p>
 <table>
 <thead>
 <tr class="header">
@@ -3103,8 +3255,8 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>AIDA 便于比较传播工具如何分工。<a href="#s13-1">第 13.1 节</a>的微观沟通模型则提醒我们，购买有时先于完整评价。顾客通过试用才形成偏好时，购买后的说明和使用体验也会继续影响下一次选择。</p>
 <h4 id="s13-5">13.5　整合营销传播与 POES</h4>
 <p>一项传播计划使用的媒介越多，同一位顾客就越可能从不同地方听到同一个品牌的说法。顾客也可能只接触其中一部分，或者以企业没有预料到的顺序接触。怎样使这些信息合在一起以后仍然能被理解？</p>
-<p><a href="#s1-4">第 1.4 节</a>的整合营销涉及企业各项活动如何配合。<strong>整合营销传播</strong>把注意力放在顾客接收的信息上，关注不同工具和渠道传达的内容能否相互补充，以及各部门如何协作。</p>
-<p>这种协作涉及四种关系。<strong>横向整合</strong>让沟通同产品、包装、定价和分销等活动协调。<strong>纵向整合</strong>让具体沟通目标服务于上层营销目标。<strong>内部整合</strong>使产品、研究、销售等部门掌握的信息能够进入沟通决策。<strong>外部整合</strong>则协调企业与广告、公关及其他合作方的工作。</p>
+<p class="sample"><a href="#s1-4">第 1.4 节</a>的整合营销涉及企业各项活动如何配合。<strong class="penB m172">整合营销传播</strong>把注意力放在顾客接收的信息上，关注不同工具和渠道传达的内容能否相互补充，以及各部门如何协作。</p>
+<p class="sample">这种协作涉及四种关系。<strong class="penB m173">横向整合</strong>让沟通同产品、包装、定价和分销等活动协调。<strong class="penB m174">纵向整合</strong>让具体沟通目标服务于上层营销目标。<strong class="penB m175">内部整合</strong>使产品、研究、销售等部门掌握的信息能够进入沟通决策。<strong class="penB m176">外部整合</strong>则协调企业与广告、公关及其他合作方的工作。</p>
 <p>评价一个组合，还可以从六个方面观察。</p>
 <table>
 <thead>
@@ -3142,10 +3294,10 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>共性与互补性可以同时成立。广告可以使人记得一项利益，详细资料可以说明利益成立的条件，销售人员可以回答个人疑问。三者围绕同一项利益，却各自提供了顾客尚未掌握的内容。若顾客先接触详细资料，这些资料也应当让初次接触者明白产品解决什么问题。</p>
 <p>落实到每种传播工具，还要回答三个问题。信息送给谁，经由什么渠道送达，具体说什么？渠道变了，能接触的顾客和适合的表达方式也可能变化。</p>
-<p>按投放目的看，<strong>品牌型广告</strong>侧重认知与好感，<strong>流量型广告</strong>侧重通过直接互动带来潜客。较早的品牌接触可能影响后来的一次点击。若只看当下新增的潜客，就很难判断前一次接触的作用。四类工具如何分配预算，要结合希望改变的反应来判断。<a href="#s15-2">第 15.2 节</a>再讨论两类结果怎样观察。</p>
-<p><strong>品牌型广告和流量型广告怎样分配预算？</strong> 同一家企业在不同城市的发展阶段可能不同。安排品牌传播时，要看当地人口规模、地域范围和媒体价格。安排流量投放时，还要看能获得多少有效接触。先分市场、分时段估计两类花费，再汇总成整体预算，才能看清总比例的来由。</p>
+<p class="sample">按投放目的看，<strong class="penB m177">品牌型广告</strong>侧重认知与好感，<strong class="penB m178">流量型广告</strong>侧重通过直接互动带来潜客。较早的品牌接触可能影响后来的一次点击。若只看当下新增的潜客，就很难判断前一次接触的作用。四类工具如何分配预算，要结合希望改变的反应来判断。<a href="#s15-2">第 15.2 节</a>再讨论两类结果怎样观察。</p>
+<p>品牌型广告和流量型广告怎样分配预算？ 同一家企业在不同城市的发展阶段可能不同。安排品牌传播时，要看当地人口规模、地域范围和媒体价格。安排流量投放时，还要看能获得多少有效接触。先分市场、分时段估计两类花费，再汇总成整体预算，才能看清总比例的来由。</p>
 <p>传播渠道变化还会影响人员分工。企业转向新的媒介时，除了调整采购预算，也要安排能制作相应内容、管理投放和跟踪效果的人。</p>
-<p><strong>POES</strong> 的前三个字母 P、O、E 对应<a href="#s13-3">第 13.3 节</a>介绍的付费媒体、自有媒体和赢得媒体，合称 POE。第四个字母 S 指销售平台。</p>
+<p class="sample"><strong class="penB m180">POES</strong> 的前三个字母 P、O、E 对应<a href="#s13-3">第 13.3 节</a>介绍的付费媒体、自有媒体和赢得媒体，合称 POE。第四个字母 S 指销售平台。</p>
 <table>
 <thead>
 <tr class="header">
@@ -3177,7 +3329,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>前三项问的是接触机会从哪里来，最后一项问的是顾客在哪里完成交易。同一个线上入口由企业自己运营，又可以直接下单，就同时有自有媒体和销售平台的功能。顾客购买以后发表评价，这次交易又可能为下一位顾客带来新的信息。</p>
+<p class="sample"><span class="penC m181">前三项问的是接触机会从哪里来，最后一项问的是顾客在哪里完成交易。</span>同一个线上入口由企业自己运营，又可以直接下单，就同时有自有媒体和销售平台的功能。顾客购买以后发表评价，这次交易又可能为下一位顾客带来新的信息。</p>
 <p>由此可以分清三种常放在一起讨论的分类。AIDA 描述顾客的反应，促销组合区分企业使用的工具，POES 说明传播资源与交易场所怎样联系。一次数字营销活动可以买入付费流量，也可以在自有媒体中继续说明产品。只知道它属于数字营销，还无法判断顾客走到了哪一步。</p>
 <h4 id="s13-6">13.6　传播接触点</h4>
 <p><a href="#s13-4">第 13.4 节</a>的四类工具便于安排促销组合。换到顾客一侧，还可以按接触信息的方式区分九种模式。两套分类有交叉。比如，顾客在货架前读到的包装说明也能传递信息。</p>
@@ -3199,14 +3351,14 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p><strong>广告</strong>让可以识别的发起者通过付费媒介传递信息。企业能较多地决定说什么、以什么形式出现以及安排在哪些时段。画面、声音、文字和展示时间的限制，又决定了不同媒介能把一项利益解释到什么程度。</p>
-<p><strong>在线与移动沟通</strong>允许顾客主动查找、比较和继续阅读。搜索时，顾客往往已经带着一个问题，展示信息则可能在他处理其他事情时出现。移动设备与个人、时间和地点联系紧密，信息出现的时机可能增加便利，也可能造成打扰。</p>
-<p>顾客进入网站后，内容是否容易理解、导航是否方便、页面是否美观，都会影响他是否愿意再来。顾客怎样找到网站，则涉及另一组决定。<strong>搜索引擎优化</strong>（SEO）通过改善网站本身争取自然搜索展示。这里的<strong>搜索引擎营销</strong>（SEM）专指付费搜索，展示机会与关键词出价和广告相关性有关。</p>
-<p><strong>社交媒体与口碑</strong>有交集。社交媒体提供交流的环境，企业、顾客及其他参与者都可以在其中发布和回应。口碑关注的是人与人之间怎样传递使用经验和评价，它在线下同样存在。顾客认为信息提供者了解自己的处境，或者拥有相关使用经验时，这种介绍可能更有说服力。企业可以促成讨论，却无法预先决定讨论结论。</p>
-<p><strong>活动和体验</strong>让受众在参与中直接接触品牌。顾客有机会自己观察产品怎样工作，也会把现场感受同品牌联系起来。如果活动吸引了很多人，参与者却不清楚活动与品牌利益有什么关系，参与本身就很难解释品牌认识发生了多少变化。</p>
-<p><strong>公共关系</strong>处理企业同不同公众的关系，包括媒体关系、企业沟通、公共事务和声誉维护。新闻报道可能使顾客接触到企业自己较难传达的观点，报道的内容和解释权也部分掌握在第三方手里。</p>
-<p><strong>包装</strong>在选择现场继续承担沟通。顾客带着先前形成的印象走到商品面前，需要认出品牌，辨别版本，确认用途和使用条件。<a href="#ch10">第 10 章</a>从保护和使用过程讨论包装，这里关注的是它怎样帮助顾客把记忆中的选择同眼前的实物对应起来。</p>
-<p>从传播效果看，包装要经得起三项检查。<strong>可见性</strong>看顾客能否注意到它，<strong>区分度</strong>看顾客能否从其他选择中辨认出它，<strong>清晰度</strong>看顾客能否理解它传达的关键信息。</p>
+<p class="sample"><strong class="penB m182">广告</strong>让可以识别的发起者通过付费媒介传递信息。企业能较多地决定说什么、以什么形式出现以及安排在哪些时段。画面、声音、文字和展示时间的限制，又决定了不同媒介能把一项利益解释到什么程度。</p>
+<p class="sample"><strong class="penB m183">在线与移动沟通</strong>允许顾客主动查找、比较和继续阅读。搜索时，顾客往往已经带着一个问题，展示信息则可能在他处理其他事情时出现。移动设备与个人、时间和地点联系紧密，信息出现的时机可能增加便利，也可能造成打扰。</p>
+<p class="sample">顾客进入网站后，内容是否容易理解、导航是否方便、页面是否美观，都会影响他是否愿意再来。顾客怎样找到网站，则涉及另一组决定。<strong class="penB m184">搜索引擎优化</strong>（SEO）通过改善网站本身争取自然搜索展示。这里的<strong class="penB m185">搜索引擎营销</strong>（SEM）专指付费搜索，展示机会与关键词出价和广告相关性有关。</p>
+<p class="sample"><strong class="penB m186">社交媒体与口碑</strong>有交集。社交媒体提供交流的环境，企业、顾客及其他参与者都可以在其中发布和回应。口碑关注的是人与人之间怎样传递使用经验和评价，它在线下同样存在。顾客认为信息提供者了解自己的处境，或者拥有相关使用经验时，这种介绍可能更有说服力。企业可以促成讨论，却无法预先决定讨论结论。</p>
+<p class="sample"><strong class="penB m187">活动和体验</strong>让受众在参与中直接接触品牌。顾客有机会自己观察产品怎样工作，也会把现场感受同品牌联系起来。如果活动吸引了很多人，参与者却不清楚活动与品牌利益有什么关系，参与本身就很难解释品牌认识发生了多少变化。</p>
+<p class="sample"><strong class="penB m188">公共关系</strong>处理企业同不同公众的关系，包括媒体关系、企业沟通、公共事务和声誉维护。新闻报道可能使顾客接触到企业自己较难传达的观点，报道的内容和解释权也部分掌握在第三方手里。</p>
+<p class="sample"><strong class="penB m189">包装</strong>在选择现场继续承担沟通。顾客带着先前形成的印象走到商品面前，需要认出品牌，辨别版本，确认用途和使用条件。<a href="#ch10">第 10 章</a>从保护和使用过程讨论包装，这里关注的是它怎样帮助顾客把记忆中的选择同眼前的实物对应起来。</p>
+<p>从传播效果看，包装要经得起三项检查。可见性看顾客能否注意到它，区分度看顾客能否从其他选择中辨认出它，清晰度看顾客能否理解它传达的关键信息。</p>
 <p>这些接触点的关系在购买后仍然继续。顾客实际得到的服务，会影响他以后怎样理解企业的承诺。他把经验告诉其他人时，原来属于一个人的交付结果，又成了另一个人购买前接触的信息。</p>
 <h4 id="s13-7">13.7　人员销售与直接营销</h4>
 <p>有些问题必须先听顾客说出自己的情况，才知道怎样回答。顾客已经理解一般功能，仍想知道某项条件是否适用于自己。此时，人员销售的优势来自双向沟通。销售人员能够观察顾客的反应，调整说明内容，也能在多次接触中逐渐了解对方的需要。</p>
@@ -3246,7 +3398,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>同一句“再考虑一下”，可能代表顾客没有理解某项条件，也可能代表他已经理解，却认为这项条件不适合自己。人员销售能够通过追问区分这两种情况。如果真正的障碍是供应品本身不合适，重复原来的说明也很难改变判断。</p>
-<p><strong>直接营销</strong>强调企业直接接触目标顾客，向他提供商品或服务，并给他直接回应的途径。直邮可以把信息送给选定的对象，目录把多个项目组织起来供顾客比较，电话允许即时问答，信息性广告则通过较完整的介绍邀请受众进一步咨询或订购。</p>
+<p class="sample"><strong class="penB m193">直接营销</strong>强调企业直接接触目标顾客，向他提供商品或服务，并给他直接回应的途径。直邮可以把信息送给选定的对象，目录把多个项目组织起来供顾客比较，电话允许即时问答，信息性广告则通过较完整的介绍邀请受众进一步咨询或订购。</p>
 <p>人员销售和直接营销的分类依据有所不同。前者关注人与人之间如何互动和说服，后者关注企业怎样直接接触顾客并取得回应。一次直接电话沟通可以同时具有两种特点。<a href="#ch12">第 12 章</a>所说的直接渠道又是另一个问题，它关心生产者和最终购买者之间有多少分销层级。</p>
 <p>直接回应使企业较容易观察咨询、索取资料或订购等行为。顾客愿意咨询，说明他采取了进一步了解的行动。顾客完成订购，才说明交易发生。至于他是否愿意继续使用、再次购买和介绍给别人，还要等到交付以后才能逐渐看清。</p>
 <p>回到本章开头，记住广告却记不住品牌，问题可能出在表达与品牌之间的联系。了解产品却维持原来的选择，则要继续区分顾客是否形成偏好、是否相信差异，以及购买条件是否合适。再增加一次曝光，对这些问题的作用并不相同。</p>
@@ -3262,7 +3414,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>再往前想一步，即使仍在购买的人数没有改变，企业也可能卖出了更多产品。原有顾客增加使用量、转向其他产品，或者愿意为更好的服务多付钱，都可能改变销售收入。要理解增长，得先弄清企业究竟在哪个市场、通过什么变化取得了新增业务。</p>
 <h4 id="s14-1">14.1　产品与市场的增长方向</h4>
 <p>第四篇讨论产品生命周期时，成熟阶段的企业可以寻找新的使用者，也可以改进产品。前一种选择改变了企业面对的人，后一种选择改变了企业提供的东西。把产品和市场分别按现有与新增划分，就得到了产品—市场增长框架，也称安索夫矩阵。</p>
-<table>
+<table id="G28" aria-label="产品与市场增长矩阵">
 <thead>
 <tr class="header">
 <th>产品与市场</th>
@@ -3273,21 +3425,21 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <tbody>
 <tr class="odd">
 <td>现有产品</td>
-<td>市场渗透。让更多现有市场中的顾客购买，或使原有顾客增加使用</td>
-<td>市场开发。把已有产品提供给新的顾客群或地区</td>
+<td><span class="quad">市场渗透</span>。让更多现有市场中的顾客购买，或使原有顾客增加使用</td>
+<td><span class="quad">市场开发</span>。把已有产品提供给新的顾客群或地区</td>
 </tr>
 <tr class="even">
 <td>新产品</td>
-<td>产品开发。用新的功能、形式或替代技术满足原有顾客的需要</td>
-<td>多元化。为新的市场提供新的产品</td>
+<td><span class="quad">产品开发</span>。用新的功能、形式或替代技术满足原有顾客的需要</td>
+<td><span class="quad">多元化</span>。为新的市场提供新的产品</td>
 </tr>
 </tbody>
 </table>
-<p>这里的“新”以企业原来经营的业务为参照。一个人过去从未购买过本企业的产品，他仍可能属于企业一直服务的市场。如果他原来购买竞争品牌，现在改买本企业的品牌，企业获得了新顾客，采取的仍可能是市场渗透战略。</p>
+<p class="sample"><span class="penC m194">这里的“新”以企业原来经营的业务为参照。</span>一个人过去从未购买过本企业的产品，他仍可能属于企业一直服务的市场。如果他原来购买竞争品牌，现在改买本企业的品牌，企业获得了新顾客，采取的仍可能是市场渗透战略。</p>
 <p>同样，增加一个销售渠道究竟属于哪种增长，要看它使谁获得了购买机会。原来的顾客换了购买地点，销售可能只是在渠道之间转移。过去接触不到的顾客群开始购买，渠道扩展才可能带来市场开发意义上的增长。</p>
 <p>产品开发以对现有市场的了解为起点。企业可以改进功能，在不同价格层次提供新的利益，也可以借助替代技术满足同一个需要。多元化则还要判断企业原有的能力能否迁移。有些新业务能够利用现有技术或营销经验，有些能与原有产品互补，还有一些与原业务几乎没有联系。</p>
-<p>矩阵说明业务向哪里扩展。至于扩展所需的能力从哪里来，企业可以依靠内部经营积累，实现<strong>有机增长</strong>，也可以通过兼并和收购取得现成的产品、渠道或客户关系。向上游取得供应能力属于后向一体化，向下游进入分销或销售环节属于前向一体化，整合同一经营层次的业务属于横向一体化。</p>
-<p>企业可以率先创新，也可以在先行者验证了部分需要以后跟进。按跟进的方式，可区分三类追随者。<strong>克隆者</strong>在产品、名称和包装上与领先者高度相似。<strong>模仿者</strong>借鉴部分做法，仍在包装、广告、定价或销售地点上保留差异。<strong>改良者</strong>调整或改进已有产品，也可能进入不同的市场。增长方向、取得资源的方式和进入市场的先后次序，是三项可以分别作出的决定。</p>
+<p class="sample">矩阵说明业务向哪里扩展。至于扩展所需的能力从哪里来，企业可以依靠内部经营积累，实现<strong class="penB m195">有机增长</strong>，也可以通过兼并和收购取得现成的产品、渠道或客户关系。向上游取得供应能力属于后向一体化，向下游进入分销或销售环节属于前向一体化，整合同一经营层次的业务属于横向一体化。</p>
+<p class="sample">企业可以率先创新，也可以在先行者验证了部分需要以后跟进。按跟进的方式，可区分三类追随者。<strong class="penB m196">克隆者</strong>在产品、名称和包装上与领先者高度相似。<strong class="penB m197">模仿者</strong>借鉴部分做法，仍在包装、广告、定价或销售地点上保留差异。<strong class="penB m198">改良者</strong>调整或改进已有产品，也可能进入不同的市场。增长方向、取得资源的方式和进入市场的先后次序，是三项可以分别作出的决定。</p>
 <h4 id="s14-2">14.2　市场地位与竞争</h4>
 <p>企业销售额增长，市场地位却可能下降。只要整个市场增长得更快，企业在其中所占的比例就会缩小。即使市场份额暂时没有变化，顾客心中优先想到和更愿意选择的品牌也可能已经改变。</p>
 <p>判断企业的市场地位，可以从三个方面入手。</p>
@@ -3320,7 +3472,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>按数量计算的份额与按金额计算的份额可能不同，因为不同企业的平均售价不同。想到某个品牌的人很多，最终买到它的人却可能较少，原因还涉及价格、供应和服务条件。三个份额放在一起，才看得出顾客的认识、偏好和实际选择在哪些地方出现了分离。</p>
 <p>企业可以从扩大总需求中获得增长。原有顾客使用得更频繁、每次用得更多，或发现新的使用场合，都能扩大需求。企业也可以识别新的用途，吸引过去没有使用这一类产品的人。市场领导者通常能从市场扩张中取得较多新增销售，但其他企业同样可能受益。</p>
 <p>先进入市场的企业有机会影响顾客用什么标准评价这一品类，先建立分销关系，积累使用经验和顾客偏好。先行者也承担了探索技术、解释用途和培育需求的成本。后来者如果能避开已经暴露的问题，利用更好的技术或更强的分销能力，先发优势就可能减弱。</p>
-<p>另一种取得市场地位的方式是选择<strong>利基市场</strong>。在较大的市场里，有些顾客的需要很特殊，对综合经营者来说规模有限，对专门服务他们的企业却可能足够。企业可以集中了解某类顾客，也可以围绕某项产品或服务积累专长。利基的吸引力取决于顾客是否愿意为适合自己的供应品付费，以及这部分需求能否支持专业经营。</p>
+<p class="sample">另一种取得市场地位的方式是选择<strong class="penB m199">利基市场</strong>。在较大的市场里，有些顾客的需要很特殊，对综合经营者来说规模有限，对专门服务他们的企业却可能足够。企业可以集中了解某类顾客，也可以围绕某项产品或服务积累专长。利基的吸引力取决于顾客是否愿意为适合自己的供应品付费，以及这部分需求能否支持专业经营。</p>
 <p>取得一定地位以后，企业如何防止顾客转向其他选择？常见的防御方式有六类。</p>
 <table>
 <thead>
@@ -3403,7 +3555,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>因此，统一方案能够节省多少重复投入，要与当地顾客因方案不适合而放弃购买的损失一起考虑。企业完成第一次出口，只能说明商品进入了当地市场。顾客愿不愿意继续买，仍然要回到购买和使用过程。</p>
 <h4 id="s14-4">14.4　顾客获取与保留</h4>
 <p>一位顾客第一次听说一种产品以后，怎样才会走到主动向别人推荐它的那一步？</p>
-<p>获客漏斗用五个阶段描述顾客与品牌的关系怎样变化，合称 <strong>5A</strong>。</p>
+<p class="sample">获客漏斗用五个阶段描述顾客与品牌的关系怎样变化，合称 <strong class="penB m200">5A</strong>。</p>
 <table>
 <thead>
 <tr class="header">
@@ -3434,31 +3586,31 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>漏斗便于观察从一种状态到另一种状态有多少人留下。具体到一个人，他可能询问以后重新比较，也可能没有充分询问就购买。还有人熟悉并赞赏一种产品，虽然自己没有买过，却愿意推荐给别人。因此，各阶段的统计人数只有在追踪同一群人、明确先后条件时，才能直接用来计算逐步转化。</p>
-<p>获取新顾客与保留原有顾客共同影响顾客基础。观察一年内的<strong>顾客保留率</strong>时，先固定年初已有的顾客，再看其中年底仍在购买的人占年初这批人的比例。把年内新顾客也算入留下来的人数，就容易掩盖原有顾客的流失。</p>
+<p class="sample">漏斗便于观察从一种状态到另一种状态有多少人留下。具体到一个人，他可能询问以后重新比较，也可能没有充分询问就购买。还有人熟悉并赞赏一种产品，虽然自己没有买过，却愿意推荐给别人。<span class="penA m201">因此，各阶段的统计人数只有在追踪同一群人、明确先后条件时，才能直接用来计算逐步转化。</span></p>
+<p class="sample">获取新顾客与保留原有顾客共同影响顾客基础。观察一年内的<strong class="penB m202">顾客保留率</strong>时，先固定年初已有的顾客，再看其中年底仍在购买的人占年初这批人的比例。把年内新顾客也算入留下来的人数，就容易掩盖原有顾客的流失。</p>
 <p>“还在购买”也需要根据购买周期理解。购买间隔本来就长的顾客，在较短期间没有订单，并不足以说明他已经转向竞争者。判断流失时，还要分清顾客是否不再需要这一类产品，是否遇到无法继续购买的条件，或者仍有需要却改选了其他供应者。不同原因留给企业的改善空间不同。</p>
-<p>顾客为什么留下？<a href="#ch10">第 10 章</a>讨论的服务预期，在这里扩展到整个购买和使用结果。<strong>满意度</strong>来自顾客把感受到的表现与原先预期进行比较。表现低于预期，顾客容易失望。符合预期，顾客可能满意。明显超过预期，则可能产生更强的愉悦感。</p>
+<p class="sample">顾客为什么留下？<a href="#ch10">第 10 章</a>讨论的服务预期，在这里扩展到整个购买和使用结果。<strong class="penB m203">满意度</strong>来自顾客把感受到的表现与原先预期进行比较。表现低于预期，顾客容易失望。符合预期，顾客可能满意。明显超过预期，则可能产生更强的愉悦感。</p>
 <p>质量影响顾客实际体验到什么，购买前的沟通则影响他预期会得到什么。提高承诺可能促成第一次购买，交付没有相应改善时，也可能增加购后的失望。只看当期成交，很难同时看见这两个方向的影响。</p>
-<p><strong>忠诚</strong>还包含继续选择的意愿。满意的顾客遇到更合适的选择仍可能离开。连续购买的顾客也可能只是暂时缺少替代方案。企业通过持续交流了解需要，通过忠诚计划让长期购买者取得额外利益，通过品牌社区使顾客相互交流。判断关系是否牢固，还要看交易条件改变以后，顾客是否依然愿意留下。</p>
+<p class="sample"><strong class="penB m204">忠诚</strong>还包含继续选择的意愿。满意的顾客遇到更合适的选择仍可能离开。<span class="penC m205">连续购买的顾客也可能只是暂时缺少替代方案。</span>企业通过持续交流了解需要，通过忠诚计划让长期购买者取得额外利益，通过品牌社区使顾客相互交流。判断关系是否牢固，还要看交易条件改变以后，顾客是否依然愿意留下。</p>
 <h4 id="s14-5">14.5　顾客关系管理</h4>
 <p>同一位顾客在购买时提出过要求，在使用时报告过问题，后来又收到一份推荐。如果推荐完全忽略了前两次接触，企业虽然保存了多条记录，顾客仍得从头说明自己的情况。</p>
-<p>顾客关系管理把有关个别顾客的信息和各次接触联系起来，使企业能够根据已经了解的需要调整后续服务。<strong>定制化</strong>可以改变提供的内容、联系的时间和沟通方式。它的价值取决于顾客是否因此少花精力、得到更合适的选择。联系次数增加，也可能使原本有用的信息变成干扰。</p>
-<p><strong>顾客赋权</strong>进一步改变了谁能影响这段关系。顾客可以自行寻找资料、选择参与方式、提出改进意见，也能把体验公开告诉其他人。企业获得了更多来自使用者的信息，顾客也获得了影响其他购买者判断的能力。</p>
+<p class="sample">顾客关系管理把有关个别顾客的信息和各次接触联系起来，使企业能够根据已经了解的需要调整后续服务。<strong class="penB m206">定制化</strong>可以改变提供的内容、联系的时间和沟通方式。它的价值取决于顾客是否因此少花精力、得到更合适的选择。联系次数增加，也可能使原本有用的信息变成干扰。</p>
+<p class="sample"><strong class="penB m207">顾客赋权</strong>进一步改变了谁能影响这段关系。顾客可以自行寻找资料、选择参与方式、提出改进意见，也能把体验公开告诉其他人。企业获得了更多来自使用者的信息，顾客也获得了影响其他购买者判断的能力。</p>
 <p>口碑因此有两层作用。对正在寻找产品的人，它是来自其他使用者的判断依据。对企业，它揭示顾客在实际使用中关注哪些细节。愿意公开表达的人只是顾客中的一部分，评论中经常出现的问题值得追查，评论数量却不能直接代表全部顾客的满意程度。</p>
-<p>投诉尤其容易被误读。顾客遇到问题后，要在继续交涉、默默离开和向他人讲述之间作选择。申诉渠道难找，投诉记录可能很少。渠道变得方便，原本沉默的人开始表达意见，投诉数量反而可能上升。</p>
+<p class="sample">投诉尤其容易被误读。顾客遇到问题后，要在继续交涉、默默离开和向他人讲述之间作选择。<span class="penC m208">申诉渠道难找，投诉记录可能很少。渠道变得方便，原本沉默的人开始表达意见，投诉数量反而可能上升。</span></p>
 <p>处理投诉时，企业先要让顾客能够方便地反映问题，及时联系并听清事情经过，再承担相应责任，尽快提供解决办法。顾客在意的既有原来损失能否得到补救，也有企业在知道问题以后怎样对待他。</p>
-<p>后一项评价关系到信任。顾客会判断企业有没有能力做到、是否诚实地说明情况，以及作决定时是否顾及顾客利益。这些判断分别涉及<strong>能力、诚实和善意</strong>。一次能力上的失误有时能靠及时补救和过去的可靠表现获得谅解。顾客一旦认为企业有意隐瞒，原有的长期关系反而可能使失望更深。</p>
+<p class="sample">后一项评价关系到信任。顾客会判断企业有没有能力做到、是否诚实地说明情况，以及作决定时是否顾及顾客利益。这些判断分别涉及<strong class="penB m209">能力、诚实和善意</strong>。一次能力上的失误有时能靠及时补救和过去的可靠表现获得谅解。顾客一旦认为企业有意隐瞒，原有的长期关系反而可能使失望更深。</p>
 <h4 id="s14-6">14.6　顾客终身价值</h4>
 <p>如果一家企业愿意为获得顾客承担一笔费用，今天付出的钱，可能要靠以后多次交易才能收回。只用第一次购买的利润去比较获客成本，会遗漏后续收益。把顾客未来可能支付的全部金额相加，又会遗漏为了取得这些收入还要付出的成本。</p>
-<p><a href="#s7-1">第 7.1 节</a>讲顾客感知价值，问的是顾客觉得这项选择值不值得。企业看同一段关系，关心的是在预计的关系存续期内能取得多少净收益。把各期预期净收益折算到同一时点，就得到<strong>顾客终身价值（CLV）</strong>。</p>
+<p class="sample"><a href="#s7-1">第 7.1 节</a>讲顾客感知价值，问的是顾客觉得这项选择值不值得。企业看同一段关系，关心的是在预计的关系存续期内能取得多少净收益。<span class="penA m211">把各期预期净收益折算到同一时点，就得到顾客终身价值（CLV）。</span></p>
 <p>估计时要先确定观察起点和预计关系期限，再用与每期时长相符的贴现率，把预计收支折算到同一时点。这里有三项容易遗漏的调整。</p>
-<p>第一，收入要扣除相应成本。购买金额相同的顾客，所需的联系、配送和服务投入可能不同。已经在期初单列的获客成本，后面不能再扣一次。</p>
-<p>第二，未来的购买有不确定性。假设顾客仍然购买时能取得多少收益，与考虑他可能离开以后平均能取得多少收益，是两个口径。若预期收支已经包含继续购买的概率，再乘一次相同概率就会低估收益。即使当期没有成交仍会发生的维护费用，也要按它实际发生的条件估计。</p>
+<p class="sample">第一，收入要扣除相应成本。购买金额相同的顾客，所需的联系、配送和服务投入可能不同。<span class="penC m212">已经在期初单列的获客成本，后面不能再扣一次。</span></p>
+<p class="sample">第二，未来的购买有不确定性。假设顾客仍然购买时能取得多少收益，与考虑他可能离开以后平均能取得多少收益，是两个口径。<span class="penC m213">若预期收支已经包含继续购买的概率，再乘一次相同概率就会低估收益。</span>即使当期没有成交仍会发生的维护费用，也要按它实际发生的条件估计。</p>
 <p>第三，未来的净收益要折算到同一时点。其他条件相同，正的贴现率使较晚取得的同额收益具有较低的现值。比较两种顾客关系时，回收投入需要多久也就会影响判断。</p>
-<p>提高留存能延长未来交易的机会，同时可能增加服务和奖励支出。交叉销售有机会增加收入，也可能带来过高的履约成本。两项活动是否提高顾客终身价值，要看新增预期净收益的现值能否覆盖相应投入。</p>
+<p>提高留存能延长未来交易的机会，同时可能增加服务和奖励支出。交叉销售有机会增加收入，也可能带来过高的履约成本。两项活动是否提高顾客终身价值，要看新增预期净收益的现值能否覆盖相应投入。</p><figure class="plate" id="G29" aria-label="顾客终身价值时间轴"><figcaption><b>G29</b>顾客终身价值时间轴<button class="larger">放大</button></figcaption><div class="art"><svg class="plot seven" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 348"><path d="M18 18V93" class=""/><path d="M18 93V160" class="dash"/><circle cx="18" cy="18" r="4" class="dot"/><text x="36" y="23" class="left bold">期初　获客成本</text><text x="36" y="48" class="left sub">若已单列，后续不再扣除</text><circle cx="18" cy="86" r="4" class="dot"/><text x="36" y="91" class="left bold">首次交易　收入与成本</text><text x="36" y="116" class="left sub">首次购买的利润只反映这一次交易</text><circle cx="18" cy="154" r="4" class="dot"/><text x="36" y="159" class="left bold">关系若延续　后续交易仍有不确定性</text><text x="36" y="184" class="left sub">还要考虑联系、配送与服务成本</text><text x="36" y="227" class="left bold">同一期间　即使没有成交</text><text x="36" y="252" class="left sub">也可能发生维护费用</text><path d="M10 274H330" class=""/><text x="170" y="303" class="bold">各期预期净收益折算到同一时点</text><text x="170" y="330" class="hi">顾客终身价值（CLV）</text></svg><div class="legend">虚线表示关系可能延续。已计入的继续购买概率不重复计算，未来收入能否覆盖投入仍需估计。</div></div><div class="foot"><a href="#s14-6" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 14.6</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>顾客还可能通过推荐、反馈和参与改进为企业创造价值。前面的货币估计只覆盖已计入收支的部分。若没有可靠依据把这些间接贡献折成金额，就需要单独说明，尤其要避免把同一笔新顾客收益既完整记给购买者，又完整记给推荐者。</p>
 <h4 id="s14-7">14.7　五种增长结果</h4>
-<p>了解顾客关系的长期价值以后，还要追问哪些行为的变化影响了这项价值。<strong>AARRR</strong> 把增长结果分为五类。统计潜客时，先要约定哪些行为表明一个人进入了企业能够继续接触的范围。</p>
+<p class="sample">了解顾客关系的长期价值以后，还要追问哪些行为的变化影响了这项价值。<strong class="penB m214">AARRR</strong> 把增长结果分为五类。统计潜客时，先要约定哪些行为表明一个人进入了企业能够继续接触的范围。</p>
 <table>
 <thead>
 <tr class="header">
@@ -3495,7 +3647,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>本节的三个 R 依次指销售变现（Revenue）、留存（Retention）和推荐（Referral）。一个顾客何时推荐、是否重复购买，要看实际行为，表中的排列没有规定所有人都要走完同一条路径。</p>
+<p class="sample">本节的三个 R 依次指销售变现（Revenue）、留存（Retention）和推荐（Referral）。<span class="penA m215">一个顾客何时推荐、是否重复购买，要看实际行为，表中的排列没有规定所有人都要走完同一条路径。</span></p><figure class="plate" id="G30" aria-label="AARRR 五种增长结果"><figcaption><b>G30</b>AARRR 五种增长结果<button class="larger">放大</button></figcaption><div class="art"><svg class="plot seven" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280"><text x="15" y="32" class="cap">A</text><text x="37" y="25" class="left bold">获取潜客</text><text x="37" y="44" class="left sub">Acquisition</text><text x="137" y="34" class="left">进入可继续接触的范围</text><path d="M3 55H337" class="guide"/><text x="15" y="88" class="cap">A</text><text x="37" y="81" class="left bold">激活</text><text x="37" y="100" class="left sub">Activation</text><text x="137" y="90" class="left">开始有实际意义的参与</text><path d="M3 111H337" class="guide"/><text x="15" y="144" class="cap">R</text><text x="37" y="137" class="left bold">销售变现</text><text x="37" y="156" class="left sub">Revenue</text><text x="137" y="146" class="left">付费购买，产生销售收入</text><path d="M3 167H337" class="guide"/><text x="15" y="200" class="cap">R</text><text x="37" y="193" class="left bold">留存</text><text x="37" y="212" class="left sub">Retention</text><text x="137" y="202" class="left">后续继续使用或购买</text><path d="M3 223H337" class="guide"/><text x="15" y="256" class="cap">R</text><text x="37" y="249" class="left bold">推荐</text><text x="37" y="268" class="left sub">Referral</text><text x="137" y="258" class="left">向他人推荐</text></svg><div class="legend">五行分别描述一种结果。推荐和重复购买何时发生，取决于顾客的实际行为。</div></div><div class="foot"><a href="#s14-7" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 14.7</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>购买和推荐会在不同模型中出现。选用哪个模型，取决于手头的问题。</p>
 <table>
 <thead>
@@ -3554,7 +3706,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>试验得到的结论还会改变下一轮问题。某项改动使更多人开始体验，后续购买却没有变化，原来关于初次参与的判断可能得到支持，关于成交的判断仍需另找依据。把两种结果分开，才知道哪些认识可以保留。</p>
+<p class="sample">试验得到的结论还会改变下一轮问题。<span class="penC m216">某项改动使更多人开始体验，后续购买却没有变化，原来关于初次参与的判断可能得到支持，关于成交的判断仍需另找依据。</span>把两种结果分开，才知道哪些认识可以保留。</p><figure class="plate" id="G31" aria-label="增长试验机制"><figcaption><b>G31</b>增长试验机制<button class="larger">放大</button></figcaption><div class="art"><svg class="plot seven" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 312"><path d="M17 18V224" class=""/><path d="M17 224V298H321V18H131" class="dash"/><path d="M138 13L131 18L138 23" class="accent"/><circle cx="18" cy="18" r="4" class="dot"/><text x="36" y="23" class="left bold">提出想法</text><text x="36" y="48" class="left sub">改变什么，可能影响哪类行为？</text><circle cx="18" cy="86" r="4" class="dot"/><text x="36" y="91" class="left bold">排定优先级</text><text x="36" y="116" class="left sub">资源有限，先检验哪个想法？</text><circle cx="18" cy="154" r="4" class="dot"/><text x="36" y="159" class="left bold">快速测试</text><text x="36" y="184" class="left sub">实施改动，观察相应结果</text><text x="36" y="227" class="left bold">分析与迭代</text><text x="36" y="252" class="left sub">对照预期，保留、调整或放弃想法</text><text x="173" y="289" class="hi">下一轮问题</text></svg><div class="legend">虚线表示试验结果为下一轮提供依据。更多人开始体验，不能据此认定后续购买也增加了。</div></div><div class="foot"><a href="#s14-8" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 14.8</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
 <p>一种可以检验的想法，是改变取得潜客以后联系他的方式。若顾客需要时间了解产品，可以先保持联系，持续提供相关内容和体验机会，再观察后续有多少人购买。这样既能考察潜客培育对转化的影响，也提醒企业区分两项工作。广告可以带来新的接触，增长试验则能检查从接触到购买的各个环节。</p>
 <p>增长试验常常跨越部门。最早发现顾客在何处离开的人，可能掌握数据却无法改变产品。能够改变产品的人，又未必了解顾客购买时最常提出的疑问。营销、产品、技术、销售和服务人员分别掌握解释问题、实施改变和观察后果所需的一部分条件。共同工作可以缩短从发现问题到取得反馈的时间。</p>
 <p>一种组织方式是由营销负责人牵头，取得公司高层对跨部门调配人员、资金和资源的支持。即使设有专门的增长团队，产品、销售和服务等部门也仍能提出并验证各自环节的改进想法。</p>
@@ -3597,13 +3749,13 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>绩效指标需要兼顾短期经营结果和品牌资产的变化。当期收入上升，可能来自更多顾客形成偏好，也可能来自提前购买。两种情况对未来需求的意义不同。只保留当期收入，就会失去辨别这种差别所需的信息。</p>
 <p>营销组合模型把不同时期或不同市场的价格、推广、媒介投入、分销和销售表现联系起来。企业希望借此了解各项活动的作用，进而考虑费用怎样分配。若几项活动总是一同增减，就很难从已有记录中区分它们各自的影响。</p>
-<p>这类模型较容易围绕已有销售基础之上的变化展开，对长期品牌积累、顾客满意度以及多项活动怎样相互配合，解释能力可能有限。竞争者行动、渠道推广和销售队伍投入如果没有被记录，也会影响结论。</p>
+<p class="sample"><span class="penC m217">这类模型较容易围绕已有销售基础之上的变化展开，对长期品牌积累、顾客满意度以及多项活动怎样相互配合，解释能力可能有限。</span>竞争者行动、渠道推广和销售队伍投入如果没有被记录，也会影响结论。</p>
 <p>营销仪表板既能呈现已经取得的业绩，也能显示较早发出预警的指标。观察这些指标时，可以沿着四条路径追踪变化。</p>
 <ul>
-<li><strong>顾客路径</strong>追踪从认知、偏好到试用、复购的变化，并观察顾客体验怎样影响价值判断。</li>
-<li><strong>单位路径</strong>比较产品线、地区和渠道的销量，以及每售出一个单位承担的营销费用。</li>
-<li><strong>现金流路径</strong>观察投入何时取得回报，必要时比较预期利润的现值。</li>
-<li><strong>品牌路径</strong>结合顾客对品牌的评价与品牌财务价值，观察较长期的变化。</li>
+<li><strong class="penB m218">顾客路径</strong>追踪从认知、偏好到试用、复购的变化，并观察顾客体验怎样影响价值判断。</li>
+<li><strong class="penB m219">单位路径</strong>比较产品线、地区和渠道的销量，以及每售出一个单位承担的营销费用。</li>
+<li><strong class="penB m220">现金流路径</strong>观察投入何时取得回报，必要时比较预期利润的现值。</li>
+<li><strong class="penB m221">品牌路径</strong>结合顾客对品牌的评价与品牌财务价值，观察较长期的变化。</li>
 </ul>
 <p>同一项营销活动可能很快改变顾客路径上的认知，却要到下一次购买机会出现才影响销量。把两者放到一起，才能分辨结果尚未出现，还是前一环节根本没有改变。</p>
 <h4 id="s15-2">15.2　结果与过程</h4>
@@ -3633,14 +3785,14 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>品牌搜索增加表示主动查找变多，搜索的原因既可能是兴趣，也可能是疑问。满意度通常来自有过相关体验的人，认知度则可能面向整个目标群体。把这些指标并排列出时，仍要保留各自调查的是谁、观察了什么。</p>
 <p>流量指标常画成漏斗。曝光以后可能发生点击，点击后页面可能尚未成功打开，到达页面的人又只有一部分留下资料。分开记录这些环节，企业才能分辨人数是在进入页面之前减少，还是在了解内容之后减少。</p>
-<p>这里有一个容易忽略的条件。曝光常按次数统计，访问可以按人或访问次数统计，潜客可能按去重后的联系方式统计。图形从宽到窄，并不能保证相邻两项相除就是一个人进入下一步的概率。</p>
+<p class="sample">这里有一个容易忽略的条件。曝光常按次数统计，访问可以按人或访问次数统计，潜客可能按去重后的联系方式统计。<span class="penA m222">图形从宽到窄，并不能保证相邻两项相除就是一个人进入下一步的概率。</span></p>
 <h4 id="s15-3">15.3　媒介接触量</h4>
 <p><a href="#ch13">第 13 章</a>从安排媒介的角度介绍了覆盖范围、频率和影响力。到了效果衡量阶段，同一组关系还能帮助解释为什么投放增加了，接触到的不同顾客却没有明显增加。</p>
-<p>设 R 为统计期内至少接触一次的不同人数，f 为这些人平均接触的次数，I 为在统一尺度下衡量的平均影响力。这里用小写 f 表示接触频率，以区别于<a href="#s11-4">第 11.4 节</a>的固定成本。按人数计算时，E 的单位是人次。覆盖人数为零时，无法用曝光人次反推平均频率。</p>
+<p class="sample">设 R 为统计期内至少接触一次的不同人数，f 为这些人平均接触的次数，I 为在统一尺度下衡量的平均影响力。这里用小写 f 表示接触频率，以区别于<a href="#s11-4">第 11.4 节</a>的固定成本。按人数计算时，E 的单位是人次。<span class="penC m223">覆盖人数为零时，无法用曝光人次反推平均频率。</span></p>
 <div class="eq">曝光总量 E = <wbr>R × f</div><div class="eq">加权曝光量 WE = <wbr>R × f × I</div>
 <p>曝光总量增加可以来自两种变化。原来没有接触过的人第一次接触，覆盖人数扩大。原来已经接触过的人再次接触，重复次数增多。两者对建立初步知晓和帮助记忆的作用可能不同。</p>
 <p>如果几种媒介触达了相同的人，分别加总每种媒介的覆盖人数会重复计算。计算总覆盖时，同一个人只计一次。计算总曝光时，这个人发生的多次接触则需要保留。用曝光总量除以去重后的总覆盖人数，才得到这些受众跨媒介的平均接触频率。</p>
-<p>阅读媒介报表时，还会遇到<strong>毛评点（GRP，也译为总收视率）</strong>。它把覆盖和重复接触放在一起考察。比较报表前，先看覆盖范围按人数还是家庭户数统计。本节上式中的 R 采用去重人数，所得曝光人次不能直接当作去重人数。</p>
+<p class="sample">阅读媒介报表时，还会遇到<strong class="penB m224">毛评点（GRP，也译为总收视率）</strong>。它把覆盖和重复接触放在一起考察。比较报表前，先看覆盖范围按人数还是家庭户数统计。<span class="penC m225">本节上式中的 R 采用去重人数，所得曝光人次不能直接当作去重人数。</span></p>
 <p>加权曝光量进一步考虑媒介环境给一次接触带来的相对价值。若不同方案的影响力权重采用不同尺度，算出的数就不能直接比较。即使权重相同，平均频率也可能掩盖接触分布的差异。少数人反复接触和多数人均匀接触，可以得到同一个平均数。</p>
 <h4 id="s15-4">15.4　传播效果与销售效果</h4>
 <p>企业买到了展示机会，目标受众是否记住信息？记住信息以后，购买行为又有没有变化？这两个问题需要不同的证据。</p>
@@ -3675,7 +3827,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>历史记录中，需求旺盛的时期可能同时出现较高广告支出和较高销售。企业如果预见旺季将至，便可能主动增加支出。此时两个数字同向变化，既可能包含广告的作用，也包含企业对市场的预判。</p>
-<p><a href="#ch05">第 05 章</a>所说的实验研究试图排除这些相互竞争的解释。组别能否比较、除研究条件外还发生了什么、观察到的差异能否与随机波动区分，都会影响结论。实验观察的如果只是回忆率，结论也应停留在回忆这一层。</p>
+<p class="sample"><a href="#ch05">第 05 章</a>所说的实验研究试图排除这些相互竞争的解释。组别能否比较、除研究条件外还发生了什么、观察到的差异能否与随机波动区分，都会影响结论。<span class="penA m226">实验观察的如果只是回忆率，结论也应停留在回忆这一层。</span></p>
 <h4 id="s15-5">15.5　指标的统计层级</h4>
 <p>当销售低于计划，管理者可能先想知道全年进度受到多大影响。投放人员关心哪些媒介发生变化，负责内容的人还要知道相同媒介下不同素材的表现。三方讨论的是同一项结果，所需的统计范围却不一样。</p>
 <p>这些信息可以整理成六类报表。前两类面向总体进度，后四类用于追查变化来自哪里。</p>
@@ -3721,22 +3873,22 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tbody>
 </table>
 <p>F 表和 P 表有一组共同的观察项，包括市场花费、新增潜客数、订单数、销售金额、潜客成本、转化率、获客成本、投入产出比和平均客单价。它们分别描述投入、规模与效率。两张表的区别主要在于用多长时间观察进度。</p>
-<p><strong>潜客成本</strong>（CPL）回答取得一名潜客平均花了多少钱。这套报表将能直接互动并带来流量的支出归为直接响应类花费（DRA）。计算这类投放的潜客成本时，用直接响应类花费除以对应的新增潜客人数。若把集中投放的品牌费用也算进去，品牌广告投放月份的潜客成本就可能陡增，难以看清直接投放的效率。</p>
-<p><strong>获客成本</strong>关注取得一名新顾客的花费。用相应的获客费用除以与之对应的首次购买人数，按人去重。一位潜客可能到下个月才购买。费用和购买发生在同一个月，不能保证两者来自同一批顾客。</p>
+<p class="sample"><strong class="penB m227">潜客成本</strong>（CPL）回答取得一名潜客平均花了多少钱。这套报表将能直接互动并带来流量的支出归为直接响应类花费（DRA）。计算这类投放的潜客成本时，用直接响应类花费除以对应的新增潜客人数。若把集中投放的品牌费用也算进去，品牌广告投放月份的潜客成本就可能陡增，难以看清直接投放的效率。</p>
+<p class="sample"><strong class="penB m228">获客成本</strong>关注取得一名新顾客的花费。用相应的获客费用除以与之对应的首次购买人数，按人去重。一位潜客可能到下个月才购买。<span class="penC m229">费用和购买发生在同一个月，不能保证两者来自同一批顾客。</span></p>
 <p>媒体、分类和创意是观察同一批业务的不同角度。某笔销售可以同时属于一个城市、一条产品线和某个媒体来源。把三个角度的合计再相加，同一销售就会被重复记录。基础活动量则用于解释执行条件。销售人员到岗情况和能够完成的联系次数发生变化，即使潜客数量不变，后续结果也可能不同。</p>
 <h4 id="s15-6">15.6　转化率与投入产出比</h4>
-<p>本章开头的转化率问题，可以先用一句话说明分子和分母的关系。<strong>分子里的每一位购买者，都应当能在分母那批潜客中找到。</strong></p>
+<p class="sample">本章开头的转化率问题，可以先用一句话说明分子和分母的关系。<span class="penA m230">分子里的每一位购买者，都应当能在分母那批潜客中找到。</span></p>
 <div class="eq">潜客购买转化率 = <wbr>该批潜客在观察期内至少购买一次的人数 ÷ 该批潜客总人数 × 100%</div>
-<p>分母必须大于零。一位潜客在观察期内购买多次，计算是否完成购买时只计一人。订单数则可以记录他的多次购买。若把订单数填入购买人数的位置，重复购买也会被算成新的人完成转化。</p>
-<p>这也解释了<a href="#s15-5">第 15.5 节</a>中的<strong>潜客成本</strong>和<strong>获客成本</strong>为什么要分开看。前者关注取得潜在顾客所需的花费，后者关注取得新顾客所需的花费。一批潜客中只有一部分人首次购买。若把老顾客的复购也计作新增顾客，就会低估取得一位新顾客的成本。</p>
+<p class="sample"><span class="penC m231">分母必须大于零。一位潜客在观察期内购买多次，计算是否完成购买时只计一人。</span>订单数则可以记录他的多次购买。若把订单数填入购买人数的位置，重复购买也会被算成新的人完成转化。</p>
+<p class="sample">这也解释了<a href="#s15-5">第 15.5 节</a>中的<strong class="penB m232">潜客成本</strong>和<strong class="penB m233">获客成本</strong>为什么要分开看。前者关注取得潜在顾客所需的花费，后者关注取得新顾客所需的花费。一批潜客中只有一部分人首次购买。若把老顾客的复购也计作新增顾客，就会低估取得一位新顾客的成本。</p>
 <p>同样的区别还影响客单价。销售金额除以订单数，得到每笔订单的平均金额。销售金额除以去重购买人数，得到每位购买者在该期间的平均购买金额。存在复购时，两者不再相同。</p>
-<p>要判断每花一元市场费用对应多少销售收入，可以计算<strong>销售额口径的投入产出比</strong>。</p>
+<p class="sample">要判断每花一元市场费用对应多少销售收入，可以计算<strong class="penB m234">销售额口径的投入产出比</strong>。</p>
 <div class="eq">销售额口径的投入产出比 = <wbr>对应的销售金额 ÷ 对应的市场花费金额</div>
-<p>这个比值表示每一单位市场花费对应多少销售收入。分母要大于零，并说明统计中包括哪些市场费用。分子尚未扣除产品、交付和服务等成本，因而无法直接读出利润。市场花费的范围如果还包含其他营销活动，也不能把它解释成只计算广告费用的结果。仅凭这个比值，也无法确定有多少销售是这次投入额外带来的。</p>
+<p class="sample">这个比值表示每一单位市场花费对应多少销售收入。分母要大于零，并说明统计中包括哪些市场费用。<span class="penC m235">分子尚未扣除产品、交付和服务等成本，因而无法直接读出利润。</span>市场花费的范围如果还包含其他营销活动，也不能把它解释成只计算广告费用的结果。<span class="penC m236">仅凭这个比值，也无法确定有多少销售是这次投入额外带来的。</span></p>
 <p>转化率与投入产出比可能向不同方向变化。更多人购买，若平均购买金额下降或取得这批潜客的费用上升，销售额与费用之比仍可能降低。反过来，少量大额订单也可能提高投入产出比，却没有使更多潜客成为顾客。</p>
 <h4 id="s15-7">15.7　时间错位与追踪累计</h4>
 <p>现在回到月末那四个数字。如果要回答本月收到了多少订单，所有本月成交的订单都应该纳入，无论顾客最初什么时候来。如果要回答本月新增潜客有多少人最终购买，后续月份才发生的购买也与这个问题有关。</p>
-<p><strong>简单累计</strong>把当月新增购买顾客数除以当月新增潜客数。它能很快给出当期进度的参考，但当月首次购买的人可能来自更早的月份。潜客数量快速变化时，这个比值尤其容易偏离同批潜客实际完成购买的比例。</p>
+<p class="sample"><strong class="penB m237">简单累计</strong>把当月新增购买顾客数除以当月新增潜客数。它能很快给出当期进度的参考，但当月首次购买的人可能来自更早的月份。潜客数量快速变化时，这个比值尤其容易偏离同批潜客实际完成购买的比例。</p>
 <table>
 <thead>
 <tr class="header">
@@ -3768,11 +3920,11 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>以表中第二行的潜客转化为例，<strong>追踪累计</strong>要先固定同一批潜客，再逐期更新其中已经购买的人数。进入当期首次购买的人先计入分子。以后每期只加入该批中此前尚未购买、当期首次购买的人。已经计过的人再次下单，销售金额可以继续增加，累计购买人数保持不变。</p>
-<p>按照这种口径，在名单固定、记录没有更正时，同一批人的累计购买转化率只会增加或保持不变。如果看到它下降，需要先核对分母是否改变，或所看的是单期新增转化而非累计转化。</p>
-<p>比较不同批次时，较早进入的一批天然拥有更长的成交时间。只比较截至今天的累计结果，会把多出来的观察时间也算进表现差异。较新的批次尚未走到某个观察时点，那一格代表结果尚不可见，填成零就等于把未来还可能发生的购买提前判定为没有发生。</p>
-<p>日常跟进需要及时反馈，月报和年报则更关心同一批人的后续结果。若不想等到整月结束，还可以分别比较各批潜客进入后 1 天、3 天和 7 天内的累计购买比例。这些时间点是观察窗口的示例。</p>
-<p>最后还要区分两件事。追踪累计使购买者与原来的潜客对应起来，解决了先后期间错位的问题。至于这些购买有多少是由某项营销活动额外带来的，仍需回到<a href="#s15-4">第 15.4 节</a>所讨论的证据。</p>
+<p class="sample">以表中第二行的潜客转化为例，<strong class="penB m238">追踪累计</strong>要先固定同一批潜客，再逐期更新其中已经购买的人数。进入当期首次购买的人先计入分子。以后每期只加入该批中此前尚未购买、当期首次购买的人。已经计过的人再次下单，销售金额可以继续增加，累计购买人数保持不变。</p>
+<p class="sample"><span class="penC m239">按照这种口径，在名单固定、记录没有更正时，同一批人的累计购买转化率只会增加或保持不变。</span>如果看到它下降，需要先核对分母是否改变，或所看的是单期新增转化而非累计转化。</p>
+<p class="sample">比较不同批次时，较早进入的一批天然拥有更长的成交时间。只比较截至今天的累计结果，会把多出来的观察时间也算进表现差异。<span class="penC m240">较新的批次尚未走到某个观察时点，那一格代表结果尚不可见，填成零就等于把未来还可能发生的购买提前判定为没有发生。</span></p>
+<p>日常跟进需要及时反馈，月报和年报则更关心同一批人的后续结果。若不想等到整月结束，还可以分别比较各批潜客进入后 1 天、3 天和 7 天内的累计购买比例。这些时间点是观察窗口的示例。</p><figure class="plate" id="G32" aria-label="时间错位与追踪累计"><figcaption><b>G32</b>时间错位与追踪累计<button class="larger">放大</button></figcaption><div class="art"><div class="track"><div class="pair"><b>成交日期</b>看当期销售<b>进入日期</b>看同批潜客后续转化</div><div class="matrix"><span>进入批次</span><button type="button" data-col="0" aria-pressed="false">1 天内</button><button type="button" data-col="1" aria-pressed="false">3 天内</button><button type="button" data-col="2" aria-pressed="false">7 天内</button><button type="button" data-row="0" aria-pressed="false">较早一批</button><span data-r="0" data-c="0" class="seen">已观察</span><span data-r="0" data-c="1" class="seen">已观察</span><span data-r="0" data-c="2" class="seen">已观察</span><button type="button" data-row="1" aria-pressed="false">中间一批</button><span data-r="1" data-c="0" class="seen">已观察</span><span data-r="1" data-c="1" class="seen">已观察</span><span data-r="1" data-c="2" class="future">未到期</span><button type="button" data-row="2" aria-pressed="false">较新一批</button><span data-r="2" data-c="0" class="seen">已观察</span><span data-r="2" data-c="1" class="future">未到期</span><span data-r="2" data-c="2" class="future">未到期</span></div><div class="key">窗口自进入时起算。点批次横看，点天数纵比，再点取消。</div><div class="pair"><b>已观察</b>示意窗口已满，未列实际人数<b>0 人</b>仅在已观察且无人首次购买时填写<b>斜线</b>窗口未满，结果尚不可见</div><div class="pair"><b>单期新增</b>本期首次购买的人，复购不重计<b>累计人数</b>从进入起至窗口末，按人去重<b>累计比例</b>累计首次购买人数除以该批固定的潜客总人数（须大于零）</div></div><div class="legend">比较不同批次时，选同一列看累计购买比例。追踪能确认购买者属于哪一批，活动额外带来的购买仍需另找证据。</div></div><div class="foot"><a href="#s15-7" style="margin-right:auto;font-size:14px;color:var(--gold)">§ 15.7</a><button class="switch">重点阅读</button><button class="pick">图示速览</button></div></figure>
+<p class="sample">最后还要区分两件事。<span class="penA m241">追踪累计使购买者与原来的潜客对应起来，解决了先后期间错位的问题。至于这些购买有多少是由某项营销活动额外带来的，仍需回到<a href="#s15-4">第 15.4 节</a>所讨论的证据。</span></p>
 <p>同一笔订单，按成交日期能说明当期销售，按潜客进入日期能说明较早一批顾客的后续表现。接下来还有第三种用途。企业能否根据它判断营销人员和销售人员各自做得怎样？</p>
 
 
@@ -3827,7 +3979,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>产品经理可以非常清楚某项功能的竞争位置，地区负责人却可能更了解当地顾客为什么不愿购买。产品经理希望尽快统一推出，地区负责人希望先调整服务条件。组织形式决定了这两类信息会在哪里汇合，也决定了出现分歧时谁有权采取行动。</p>
 <p>产品或品牌型组织还有一个时间上的问题。经理任期较短，市场份额却可以按月观察，长期顾客关系的变化就可能在任期以外才显现。<a href="#ch14">第 14 章</a>讨论的顾客终身价值，到这里也涉及经理承担多长时间的责任。</p>
-<p>以顾客为导向的组织需要让研发、生产、销售和服务人员都能了解顾客怎样使用产品。营销部门即使准确识别了需要，如果这些信息无法进入产品设计、供应和服务决策，顾客仍然感受不到相应变化。</p>
+<p class="sample">以顾客为导向的组织需要让研发、生产、销售和服务人员都能了解顾客怎样使用产品。营销部门即使准确识别了需要，如果这些信息无法进入产品设计、供应和服务决策，顾客仍然感受不到相应变化。</p>
 <h4 id="s16-2">16.2　团队分工与销售队伍</h4>
 <p>组织形式确定了主要按什么分工。再往下看，一项营销计划究竟需要哪些人参与？</p>
 <p>组织结构确定后，还要把品牌与流量相关的工作落实到具体岗位。按它们主要解决的问题，可以把相关工作放在一起理解。</p>
@@ -3867,7 +4019,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>同一项职能可以由一名人员兼任，也可以细分给多个岗位。工作量增加、媒介变化、原由外部机构承担的工作转到内部，都会改变团队规模。外部采购费用下降时，内部人员和管理投入可能同时增加，因此比较两种安排还要把接手工作的资源算进去。</p>
+<p class="sample">同一项职能可以由一名人员兼任，也可以细分给多个岗位。工作量增加、媒介变化、原由外部机构承担的工作转到内部，都会改变团队规模。外部采购费用下降时，内部人员和管理投入可能同时增加，因此比较两种安排还要把接手工作的资源算进去。</p>
 <p>顾客表现出购买可能以后，销售队伍还要决定把时间用在哪里。销售队伍的工作包括收集信息、确定重点顾客、传递供应品信息、促成交易、提供服务，以及在供应有限时分配产品。销售人员在接触中获得的需求和竞争信息，还会反过来影响产品与市场决策。</p>
 <p>按地域组织销售队伍，便于明确谁负责当地客户，减少重复往返。产品复杂时，按产品组织有助于积累专业知识。购买流程因行业或顾客类型而差异很大时，按客户组织便于理解对方的决策条件。不同安排也会改变同一客户需要接触多少位销售人员。</p>
 <p>销售队伍规模可以从工作量推算。先按购买规模等条件把客户分组，为各组确定一年需要联系多少次。每组客户数乘以相应的联系频率，汇总后得到年度联系总量。</p>
@@ -3905,12 +4057,12 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>把营销团队的评价延伸到销售结果，意味着团队还要关心潜客交给销售以后发生了什么。销售人员了解哪些潜客难以联系、哪些条件使交易停下来，营销人员了解潜客最初看到了什么信息、带着怎样的预期进入。双方需要把这些信息接起来，才有可能解释成交差异。</p>
 <p>人数、金额和比值不能直接相加。先分别计算三项目标的达成率，再按权重合成。下式中的 w₁、w₂、w₃ 依次对应潜客数量、销售额和市场投入产出比。</p>
 <div class="eq">综合达成率 = <wbr>潜客数量达成率 × w₁ <wbr>+ 销售额达成率 × w₂ <wbr>+ 市场投入产出比达成率 × w₃</div>
-<p>对这些目标值为正、数值越高表示完成程度越高的指标，单项达成率按实际值除以目标值计算。三个权重之和为 1。例如，三项权重可以依次取 34%、33%、33%。企业可以根据实际情况和发展阶段调整权重。</p>
+<p class="sample"><span class="penC m242">对这些目标值为正、数值越高表示完成程度越高的指标，单项达成率按实际值除以目标值计算。三个权重之和为 1。</span>例如，三项权重可以依次取 34%、33%、33%。企业可以根据实际情况和发展阶段调整权重。</p>
 <p>分解目标时，人数、金额和比值还要区别处理。不同子团队的潜客可能重合，合计人数前要处理重复。销售额需要明确同一笔销售归入哪里。在各项收支互不重复、统计范围一致时，整体投入产出比等于销售金额合计除以市场花费合计。各组花费不同，直接平均各组比值会让小额投入与大额投入取得同样影响。</p>
 <p>团队层面的共同结果还要联系个人实际承担的工作。营销负责人协调总体资源，子团队负责特定来源或业务范围，个人可能只负责其中一项工作。能够清楚分解的结果可以逐层比较，较难立即从销售额单独辨认的品牌、研究和创意工作，还涉及专业质量及其对后续工作的支持。</p>
-<p>回到开头，如果顾客已经决定购买，却因缺货未能成交，销售差额依然存在。判断责任还需要知道谁掌握库存信息、谁能调整供货，以及问题在什么时候被发现。一个结果指标可以让参与者注意到共同问题，具体改进仍要依据过程证据。</p>
+<p class="sample">回到开头，如果顾客已经决定购买，却因缺货未能成交，销售差额依然存在。判断责任还需要知道谁掌握库存信息、谁能调整供货，以及问题在什么时候被发现。一个结果指标可以让参与者注意到共同问题，具体改进仍要依据过程证据。</p>
 <h4 id="s16-4">16.4　控制与审计</h4>
-<p><a href="#ch02">第 02 章</a>的 G-STIC 把目标、战略、战术、执行与控制连成一项行动计划。计划开始执行后，控制要持续回答两个问题。实际表现是否接近预期？制定计划时依据的市场条件是否仍然成立？</p>
+<p class="sample"><a href="#ch02">第 02 章</a>的 G-STIC 把目标、战略、战术、执行与控制连成一项行动计划。计划开始执行后，控制要持续回答两个问题。实际表现是否接近预期？制定计划时依据的市场条件是否仍然成立？</p>
 <p>绩效基准包含数量和时间。一个目标若只规定希望达到的销售额，没有说明什么时候达到，就很难判断目前的进度是否足够。顾客知晓、初次试用和再次购买发生的时间也可能不同，各自需要相称的观察期限。</p>
 <table>
 <thead>
@@ -3944,11 +4096,11 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </table>
 <p>绩效比较把差距显现出来。环境监测则观察顾客需求、竞争强度和外部条件有没有变化。两者合起来，还能发现另一种容易忽视的情况。企业达到了原定销售目标，市场却扩大得更快，原计划可能已经低估了机会。</p>
 <p>修订计划要追溯到原来作决定的层次。目标市场发生变化，可能需要重新判断为谁提供什么价值。目标顾客没有变，购买受阻却来自价格或分销，则要检查供应品的具体条件。条件已经确定而实际交付未能达到要求，问题可能集中在执行过程。记录方法本身遗漏了关键变化时，控制方式也需要调整。</p>
-<p><strong>营销审计</strong>把这些判断放回整套营销活动中检查。计划从未来目标出发安排工作，审计则借助已经发生和正在发生的事实，判断现有方向还有哪些依据，哪些地方需要修订。</p>
-<p>用<a href="#s2-6">第 2.6 节</a>的四项要求检查章首的销售差额，<strong>全面</strong>意味着把潜客质量、跟进时间和库存一起查。<strong>系统</strong>意味着从目标和计划逐层追到执行记录。要做到<strong>公正</strong>，就要让评价者能独立判断各方提供的证据。<strong>定期</strong>检查这些环节，企业才有机会在销售差额扩大以前发现问题。</p>
+<p class="sample"><strong class="penB m243">营销审计</strong>把这些判断放回整套营销活动中检查。计划从未来目标出发安排工作，审计则借助已经发生和正在发生的事实，判断现有方向还有哪些依据，哪些地方需要修订。</p>
+<p class="sample">用<a href="#s2-6">第 2.6 节</a>的四项要求检查章首的销售差额，<strong class="penB m244">全面</strong>意味着把潜客质量、跟进时间和库存一起查。<strong class="penB m245">系统</strong>意味着从目标和计划逐层追到执行记录。要做到<strong class="penB m246">公正</strong>，就要让评价者能独立判断各方提供的证据。<strong class="penB m247">定期</strong>检查这些环节，企业才有机会在销售差额扩大以前发现问题。</p>
 <h4 id="s16-5">16.5　企业社会责任</h4>
 <p>若一份营销计划完成了销售、顾客满意度和利润目标，企业是否已经看清了它产生的全部后果？</p>
-<p>一件产品在工作场所被生产出来，依靠社区中的设施和人员完成运输与服务，使用以后还可能留下需要处理的材料。参与购买的人只占受到这些活动影响的一部分。企业社会责任把观察范围扩展到了员工、社区和更广泛的公众。</p>
+<p class="sample">一件产品在工作场所被生产出来，依靠社区中的设施和人员完成运输与服务，使用以后还可能留下需要处理的材料。参与购买的人只占受到这些活动影响的一部分。企业社会责任把观察范围扩展到了员工、社区和更广泛的公众。</p>
 <p>在工作场所，薪酬是否公平，员工能否兼顾工作与生活，不同背景的人是否获得平等机会，劳动环境是否有利于安全与健康，以及企业是否支持员工发展，都是日常经营的一部分。企业对外承诺的服务水平，也依赖实际承担服务的人所处的工作条件。</p>
 <p>在社区层面，企业可以捐助资金和物资，提供专业能力，也可以调整产品、价格与分销方式，使原来较难获得服务的低收入群体能够使用。前一种安排涉及企业把什么资源投入社区，后一种还涉及原有经营方式怎样影响获得服务的机会。</p>
 <p>企业慈善、善因营销和社会营销都可能使公众受益，三者的区别可以从公益目标与交易之间的关系看出来。</p>
@@ -3978,9 +4130,9 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 </tr>
 </tbody>
 </table>
-<p>善因营销中，顾客需要了解自己的购买与公益支持之间究竟有何关系。企业销售增加了多少，与公益项目实际获得多少帮助，应当分别说明。社会营销则把公众行为的改变放在中心。传播引起关注，只能说明更多人接触到了主张，实际行为是否改变还要继续观察。</p>
+<p class="sample">善因营销中，顾客需要了解自己的购买与公益支持之间究竟有何关系。<span class="penC m248">企业销售增加了多少，与公益项目实际获得多少帮助，应当分别说明。</span>社会营销则把公众行为的改变放在中心。传播引起关注，只能说明更多人接触到了主张，实际行为是否改变还要继续观察。</p>
 <h4 id="s16-6">16.6　可持续发展与伦理</h4>
-<p>企业能够长期提供某种利益，还取决于它为了提供这项利益消耗了什么，以及由谁承担这些消耗的后果。可持续发展把时间范围延伸到未来，考察今天满足需要的方式是否损害后来者满足需要的条件。</p>
+<p class="sample">企业能够长期提供某种利益，还取决于它为了提供这项利益消耗了什么，以及由谁承担这些消耗的后果。可持续发展把时间范围延伸到未来，考察今天满足需要的方式是否损害后来者满足需要的条件。</p>
 <p>产品使用的原料、制造过程、包装、运输、使用和废弃处理都可能影响环境。只看到其中一项材料减少，还需要知道其他环节有没有增加消耗。一项局部改善可以按它实际覆盖的范围说明。把局部变化宣传成整个产品都对环境无害，就可能使顾客形成超出证据的印象。这种借助误导性信息营造环保形象的做法称为“洗绿”。</p>
 <p>社会责任与盈利有时能够相互支持。减少浪费可能节省费用，改善工作环境可能增强人员稳定性，诚实沟通有助于维持信任。两者也可能在时间和受益对象上分离。企业今天承担的成本，可能在很久以后才显出效果，也可能主要使交易以外的人受益。当期利润无法单独反映这些后果。</p>
 <p>沟通伦理同样涉及顾客最后形成了怎样的理解。性能是在什么条件下取得的，比较双方采用的产品规格和数量是否相当，广告中让人感兴趣的选择能否按所说条件实际买到，都会影响顾客的判断。即使某个数字单独看是准确的，省略比较所需的条件，也可能让人得出错误结论。</p>
@@ -3991,7 +4143,7 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <p>顾客有某种需要，可以用不同方式满足。企业先要认识他的处境，理解他拿哪些选择作比较，再决定愿意为哪一群人解决什么问题。产品、服务、品牌、价格、激励、沟通和分销，使这个决定变成顾客真正能够接受或放弃的一项选择。</p>
 <p>购买发生时，企业看见了一笔交易。顾客在使用过程中，才逐渐知道当初的判断是否正确。他以后还愿不愿意选择，愿不愿意把经验讲给别人，又会改变企业下一次面对的市场。</p>
 <p>对企业而言，这段经历留下了销售、成本、反馈和关系延续的记录。组织如何分工、用什么指标评价、怎样发现并纠正偏差，会影响下一次提供给顾客的东西。对于没有参与购买却受到生产、交付和使用影响的人，交易记录还留下了许多没有回答的问题。</p>
-<p>这也让我们重新回到营销最初的问题。<strong>谁的需要得到了满足，谁为此付出了什么，这样的交换能否持续下去？</strong></p>
+<p class="sample">这也让我们重新回到营销最初的问题。<span class="penA m249">谁的需要得到了满足，谁为此付出了什么，这样的交换能否持续下去？</span></p>
 
 
 <footer><a href="#intro">回到导读</a><a href="https://yanghao.click/#knowledge">返回工具箱</a></footer></article>
@@ -4011,7 +4163,7 @@ for(const heading of all('article>h3')){
 }
 function focusMode(v){root.classList.toggle('focus',v);id('focusBtn').textContent=v?'退出重点阅读':'重点阅读';id('focusBtn').setAttribute('aria-pressed',v);save('focus',v)}
 focusMode(read('focus',false));id('focusBtn').onclick=()=>focusMode(!root.classList.contains('focus'))
-function layout(){let small=compact.matches||tablet;root.classList.toggle('small',small);if(!small&&drawer.open)drawer.close();const dest=small?drawer:$('aside');if(toc.parentNode!==dest)dest.append(toc)}
+function layout(){root.classList.toggle('review-tablet',tablet);let small=compact.matches||tablet;root.classList.toggle('small',small);if(!small&&drawer.open)drawer.close();const dest=small?drawer:$('aside');if(toc.parentNode!==dest)dest.append(toc)}
 layout();compact.onchange=()=>{layout();reflow()}
 const link=(k,t)=>{let a=el('a');a.href='#'+k;a.textContent=t;return a}
 const items={},heads=all('article>h2,article>h3,article>h4'),selectors=[id('intro')];let group,part,chapter,sub,unit,partNo=0
@@ -4037,7 +4189,7 @@ for(const t of all('.openT')){
 drawer.addEventListener('close',()=>all('.openT').forEach(x=>x.setAttribute('aria-expanded','false')))
 const bar=$('.sheet-top')
 let drag
-bar.onpointerdown=e=>{if(!drawer.open||innerWidth>=744||e.target.closest('button'))return;drag=e.clientY;bar.setPointerCapture(e.pointerId)}
+bar.onpointerdown=e=>{if(!drawer.open||(innerWidth>=744&&(tablet||innerHeight>520))||e.target.closest('button'))return;drag=e.clientY;bar.setPointerCapture(e.pointerId)}
 bar.onpointermove=e=>{if(drag!=null)drawer.style.transform='translateY('+Math.max(0,e.clientY-drag)+'px)'}
 bar.onpointercancel=bar.onpointerup=e=>{if(drag!=null&&e.type==='pointerup'&&e.clientY-drag>80)drawer.close();drag=null;drawer.style.transform=''}
 tree.addEventListener('click',e=>{if(drawer.open&&e.target.closest('a.current')){e.preventDefault();e.stopPropagation();drawer.close()}})
@@ -4053,25 +4205,40 @@ for(let n of all('article h2,article h3,article h4,article h5,article p,article 
  let source=!!n.closest('#books'),name=source?'参考书目':path||'导读'
  index.push({n,text,section,name,source,key:norm(text),heading:n.matches('h2,h3,h4')})
 }
+let gridFrame=0
+function measureGrids(){
+ if(gridFrame)return
+ gridFrame=requestAnimationFrame(()=>{
+  gridFrame=0
+  const boxes=all('article .grid .scroll')
+  const more=boxes.map(sc=>sc.scrollLeft+sc.clientWidth<sc.scrollWidth-3)
+  boxes.forEach((sc,i)=>sc.classList.toggle('more',more[i]))
+ })
+}
 const grids=all('article table').map((t,i)=>{
  const wrap=el('div','grid'),sc=el('div','scroll'),rows=el('div','rows'),tools=el('div','tools'),labels=[...t.tHead.rows[0].cells].map(c=>c.textContent),data=[...t.tBodies[0].rows],m=labels.length,ref=t.closest('details')||t.tHead.textContent.includes('原章')
- t.before(wrap);wrap.append(tools,sc,rows);sc.append(t);t.className='wide'+m
+ if(t.id==='G28'){t.removeAttribute('id');wrap.id='G28'}t.before(wrap);wrap.append(tools,sc,rows);sc.append(t);t.className='wide'+m
  data.forEach(tr=>{let dl=el('dl');[...tr.cells].forEach((c,j)=>{let dt=el('dt'),dd=el('dd');dt.textContent=labels[j];dd.innerHTML=c.innerHTML;dl.append(dt,dd)});tr.alt=dl;rows.append(dl)})
  function show(v){rows.hidden=!v;sc.hidden=v;b.textContent=v?'返回表格':'逐行阅读';tools.hidden=m<3&&!v;b.setAttribute('aria-pressed',String(v))}
  const b=btn('逐行阅读',()=>{const j=Math.max(0,(rows.hidden?data:[...rows.children]).findIndex(r=>r.getBoundingClientRect().bottom>80)),pos=wrap.getBoundingClientRect().top;show(modes[i]=rows.hidden);save('bodyModes',modes);if(j&&pos<0)(rows.hidden?data[j]:rows.children[j]).scrollIntoView();sc.onscroll();update()})
  tools.append(data.length+' 行 · '+m+' 列',b)
- function apply(){show(modes[i]??((m===4||ref)&&innerWidth<744));sc.onscroll=()=>sc.classList.toggle('more',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-3);sc.onscroll()}
+ function apply(){show(modes[i]??((m===4||ref)&&innerWidth<744));sc.onscroll=()=>sc.classList.toggle('more',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-3);measureGrids()}
  apply();return apply
 })
 all('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)grids.forEach(f=>f());update()}))
-let points=all('article>section,article>h2,article>h3,article>h4,article>h5,article>p,article>.grid,article>.eq,article>ul,article>ol')
-function nearest(nodes){let lo=0,hi=nodes.length;while(lo+1<hi){let mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().top<=105)lo=mid;else hi=mid}return lo}
+let points=all('article>figure,article>section,article>h2,article>h3,article>h4,article>h5,article>p,article>.grid,article>.eq,article>ul,article>ol')
+let inset=0
+function readInset(){inset=Math.max(0,document.querySelector('header.review').offsetHeight-56)}
+readInset()
+addEventListener('resize',readInset)
+function nearest(nodes){let lo=0,hi=nodes.length;while(lo+1<hi){let mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().top<=105+inset)lo=mid;else hi=mid}return lo}
 function visibleRows(n){return all('.scroll:not([hidden]) tbody tr,.rows:not([hidden]) dl',n)}
+const oldPoints=points.filter(node=>!node.matches('figure'))
 function snapshot(){
- const p=nearest(points),n=points[p],st={rev:2,p,dy:n.getBoundingClientRect().top,k:active,w:innerWidth,fold:[id('books').open]}
+ const p=nearest(points),n=points[p],st={rev:3,p,dy:n.getBoundingClientRect().top,k:active,w:innerWidth,fold:[id('books').open]}
  if(n.matches('.grid')){
   const r=visibleRows(n),j=nearest(r)
-  if(r[j]&&r[j].getBoundingClientRect().top<=105){st.row=j;st.rowDy=r[j].getBoundingClientRect().top;st.asList=r[j].matches('dl')}
+  if(r[j]&&r[j].getBoundingClientRect().top<=105+inset){st.row=j;st.rowDy=r[j].getBoundingClientRect().top;st.asList=r[j].matches('dl')}
  }
  return st
 }
@@ -4080,27 +4247,34 @@ function position(st){
  if(!n)return
  if(st.row!=null&&n.matches('.grid')){
   let r=visibleRows(n)[st.row]
-  if(r){n=r;dy=st.asList===n.matches('dl')?st.rowDy:90}
+  if(r){n=r;dy=st.asList===n.matches('dl')?st.rowDy:90+inset}
  }
  if(n===id('intro')&&st.dy>0){scrollTo(0,0);return}
- let offset=st.w===innerWidth&&Number.isFinite(dy)?dy:90
+ let offset=st.w===innerWidth&&Number.isFinite(dy)?dy:90+inset
  scrollBy(0,n.getBoundingClientRect().top-offset)
 }
 function remember(){
  if(!ready||lock||drawer.open||finder.open)return
- let st=snapshot();history.replaceState(st,'',location.href)
+ let st=snapshot();{try{history.replaceState(st,'',location.href)}catch{}}
  if(active&&active!=='intro'&&!all('article details[open]').some(d=>d.getBoundingClientRect().top<160&&d.getBoundingClientRect().bottom>65))save('resume',st)
 }
 function restore(st){
  if(!st)return
- if(st.rev!==2||!points[st.p]){jump(id(st.k)||id('intro'),false,false);return}
+ if(st.rev===2)st={...st,rev:3,p:points.indexOf(oldPoints[st.p])}
+ if(st.rev!==3||!points[st.p]){jump(id(st.k)||id('intro'),false,false);return}
  lock=true;clearTimeout(timer);id('books').open=!!st.fold?.[0]
  requestAnimationFrame(()=>{position(st);lock=false;manual=0;update()})
 }
 let anchor,timer,frame,prev=0
-function update(){frame=false;let k=selectors[nearest(selectors)].id
+function update(){frame=false;let idx=nearest(selectors),k=selectors[idx].id;const next=selectors[idx+1];if(next?.matches('#ch06,#ch09,#ch14')&&next.previousElementSibling?.matches('h2')&&next.previousElementSibling.getBoundingClientRect().top<=105+inset)k=next.id
  if(active!==k){items[active]?.classList.remove('current');items[active]?.removeAttribute('aria-current');active=k;items[k]?.classList.add('current');items[k]?.setAttribute('aria-current','location');if(!root.classList.contains('small')&&Date.now()>manual)reveal(k,true)}
- id('float').hidden=scrollY<350
+ const fab=id('float')
+ fab.hidden=scrollY<350
+ if(!fab.hidden&&root.classList.contains('small')){
+  fab.classList.remove('idle')
+  clearTimeout(fab.hideTimer)
+  fab.hideTimer=setTimeout(()=>fab.classList.add('idle'),1400)
+ }
  if(!lock&&ready&&width===innerWidth)anchor=snapshot();prev=scrollY;clearTimeout(timer);timer=setTimeout(remember,280)
 }
 addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true})
@@ -4109,16 +4283,16 @@ function jump(n,flash=false,push=true){
  if(drawer.open)drawer.close();if(finder.open)finder.close();if(push)remember()
  let d=n.closest('details');if(d)d.open=true
  let target=n.id||d?.id||index.find(x=>x.n===n)?.section||'intro'
- if(push)history.pushState(null,'','#'+encodeURIComponent(target))
+ if(push){try{history.pushState(null,'','#'+encodeURIComponent(target))}catch{}}
  if(n===id('intro'))scrollTo(0,0)
  else {if(n.alt&&n.closest('.scroll').hidden)n=n.alt;n.scrollIntoView({block:'start'});if(flash){n.classList.add('hit');setTimeout(()=>n.classList.remove('hit'),2000)}}
  if(n.tabIndex<0)n.setAttribute('tabindex','-1')
  n.focus({preventScroll:true})
  update();if(!root.classList.contains('small'))reveal(active,true);remember()
 }
-document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();jump(id(decodeURIComponent(a.hash.slice(1))))})
+document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(a?.closest('#view04')){originReset();id('view04').close()}if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();jump(id(decodeURIComponent(a.hash.slice(1))))})
 history.scrollRestoration='manual';onpopstate=e=>e.state?restore(e.state):jump(id(location.hash.slice(1)||'intro'),false,false)
-if(prior&&id(prior.k)){resume.hidden=false;resume.textContent='继续阅读 · '+id(prior.k).textContent;resume.onclick=()=>{remember();history.pushState(prior,'','#'+prior.k);restore(prior)}}
+if(prior&&id(prior.k)){resume.hidden=false;resume.textContent='继续阅读 · '+id(prior.k).textContent;resume.onclick=()=>{remember();{try{history.pushState(prior,'','#'+prior.k)}catch{}};restore(prior)}}
 const alias={'roi':'s15-6','原始数据':'s5-2','赚得媒体':'s13-3','整合营销沟通':'s13-5','潜客成本':'s15-5','cpl':'s15-5','顾客终身价值':'s14-6'}
 function run(){
  let v=norm(query.value.trim());matches.replaceChildren();matches.scrollTop=0;id('search-status').textContent=''
@@ -4208,4 +4382,68 @@ document.addEventListener('readframe',({detail:{value}})=>{id('pct').textContent
   }
   paint()
 })()
+</script><dialog id="view04" aria-label="图示浏览"><div class="vbar"><b></b><button>关闭</button></div><div class="canvas"></div></dialog><template id="list04"><a href="#G01"><b>1.2</b>行业与市场的四种流动</a><a href="#G03"><b>1.5</b>顾客导向组织层次</a><a href="#G04"><b>2.3</b>市场价值地图</a><a href="#G06"><b>2.5</b>G-STIC 行动计划</a><a href="#G07"><b>3.1</b>5C 市场关系</a><a href="#G08"><b>3.3</b>五力模型</a><a href="#G10"><b>4.1</b>消费者行为模型</a><a href="#G11"><b>4.4</b>购买决策的五个阶段</a><a href="#G12"><b>4.4</b>品牌选择集合</a><a href="#G14"><b>5.5</b>市场需求、预测与潜量</a><a href="#G15"><b>6.3</b>多维市场细分网格</a><a href="#G16"><b>6.6</b>市场覆盖方式</a><a href="#G17"><b>7.1</b>顾客价值的两层比较</a><a href="#G18"><b>7.4</b>共同点与差异点</a><a href="#G19"><b>8.4</b>品牌层级与组合</a><a href="#G20"><b>8.6</b>品牌定位靶盘</a><a href="#G21"><b>9.3</b>4P 与 7T 映射关系</a><a href="#G22"><b>10.5</b>服务质量差距模型</a><a href="#G23"><b>10.6</b>新供应品开发与门径管理</a><a href="#G24"><b>10.8</b>产品生命周期</a><a href="#G25"><b>11.4</b>盈亏平衡图</a><a href="#G26"><b>12.1</b>分销渠道层级</a><a href="#G27"><b>13.1</b>九要素沟通模型</a><a href="#G28"><b>14.1</b>产品与市场增长矩阵</a><a href="#G29"><b>14.6</b>顾客终身价值时间轴</a><a href="#G30"><b>14.7</b>AARRR 五种增长结果</a><a href="#G31"><b>14.8</b>增长试验机制</a><a href="#G32"><b>15.7</b>时间错位与追踪累计</a></template><script>;(()=>{
+const d=id('view04'),c=d.querySelector('.canvas'),title=d.querySelector('b'),close=d.querySelector('button')
+let origin
+window.originReset=()=>{origin=null}
+close.onclick=()=>d.close()
+d.onclose=()=>{if(d.open)return;c.replaceChildren();origin?.focus({preventScroll:true})}
+function sync(){all('.switch').forEach(b=>{b.textContent=root.classList.contains('focus')?'退出重点阅读':'重点阅读';b.setAttribute('aria-pressed',root.classList.contains('focus'))})}
+sync()
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-read]')
+ if(!t)return
+ const rev=t.dataset.read==='1',f=id('G20')
+ for(const box of [f,...(d.open?[c]:[])]){
+ const l=box.querySelector('.layers')
+ const lines=box.querySelectorAll('.six>text')
+ lines[0].textContent=rev?'顾客　外圈 → 第三圈 → 第二圈 → 靶心':'企业　靶心 → 第二圈 → 第三圈 → 外圈'
+ lines[1].textContent=rev?'顾客往往先接触名称与表现，再理解承诺':'顾客往往从外圈向内理解品牌'
+ const buttons=all('button',l).sort((a,b)=>(a.dataset.k-b.dataset.k)*(rev?-1:1))
+ buttons.forEach(b=>l.append(b))
+ all('[data-read]',box).forEach(b=>b.setAttribute('aria-pressed',b.dataset.read===t.dataset.read))
+ }
+ f.dataset.sel='';select(f,rev?'3':'0')
+})
+function select(fig,k){
+ const key=fig.id, val=fig.dataset.sel===k?'':k
+ fig.dataset.sel=val
+ for(const box of [fig,...(d.open?[c]:[])]){
+ all('[data-k]',box).forEach(n=>n.setAttribute('aria-pressed',n.dataset.k===val))
+ let line=box.querySelector('.relation')
+ if(key==='G04')line.innerHTML=[
+ '顾客的需要决定哪些参与者与业务有关。<a href="#目标市场与-5c">回看目标市场与 5C</a>',
+ '顾客、合作者和公司各自能获得什么价值？<a href="#s2-4">阅读 2.4 价值的三个主体</a>',
+ '七项战术把价值主张落实为具体安排。<a href="#s9-2">阅读 9.2 7T 的决策范围</a>'
+ ][val]||'点选上方节点，查看对应关系与原文。'
+ }
+
+}
+document.addEventListener('click',e=>{
+ let t=e.target.closest('button,[data-k],a')
+ if(!t)return
+
+ if(t.matches('.switch'))id('focusBtn').click()
+ if(t.matches('#focusBtn'))sync()
+ if(t.matches('.pick,.larger')){
+ origin=t
+ let f=t.closest('figure'),zoom=t.matches('.larger')
+ title.textContent=zoom?f.querySelector('figcaption').textContent.replace('放大','')+(innerWidth<640?' · 左右滑动查看':''):'图示速览'
+ c.replaceChildren(zoom?f.querySelector('.art').cloneNode(true):id('list04').content.cloneNode(true))
+ d.style.maxWidth=zoom?'96vw':'390px';d.showModal();c.scrollTo(0,0)
+ }
+ if(t.hasAttribute('data-k'))select((d.open?origin:t).closest('figure'),t.dataset.k)
+})
+document.addEventListener('keydown',e=>{if(e.target.matches('g[data-k]')&&[' ','Enter'].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
+})()
+</script><script>
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.matrix button');if(!b)return
+ const k=b.hasAttribute('data-row')?'row':'col',v=b.dataset[k],sel=b.getAttribute('aria-pressed')==='false'
+ document.querySelectorAll('.matrix').forEach(m=>{
+ m.querySelectorAll('[data-'+k+']').forEach(t=>t.setAttribute('aria-pressed',String(sel&&t.dataset[k]===v)))
+ const r=m.querySelector('[data-row][aria-pressed=true]')?.dataset.row,c=m.querySelector('[data-col][aria-pressed=true]')?.dataset.col
+ m.querySelectorAll('[data-r]').forEach(t=>{let x=t.dataset.r===r,y=t.dataset.c===c;t.classList.toggle('on',x||y);t.classList.toggle('both',x&&y)})
+ })
+})
 </script></body></html>
