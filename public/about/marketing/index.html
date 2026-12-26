@@ -224,8 +224,9 @@ html.small body header.review.top button.quick{display:inline-flex;align-items:c
 .reading-actions :is(button,a):hover,#resume:hover{background:var(--raised)}
 html body>header.review.top{position:fixed!important;left:0;right:0}
 body{padding-top:var(--top)}
-.reading-actions #focusBtn{padding:9px 14px}
-#focusBtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.reading-actions #focusBtn{padding:9px 14px;background:transparent}
+.reading-actions #focusBtn:hover{background:var(--raised)}
+.reading-actions #focusBtn[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 @media(max-width:1000px){#intro{padding-bottom:24px}#intro+h2{padding-top:6px;border:0}}
 </style><script>(()=>{
   const root=document.documentElement, key='yanghao-c02-theme';
@@ -581,14 +582,14 @@ aside .sheet-close{display:none}
 @media(max-width:350px){#reader-chapters .sheet-top{padding-inline:10px}#reader-chapters #chapter-title{font-size:16px}}
 </style><style id="reading-details">
 article{--brush:#ffdb4e;--soft:color-mix(in srgb,var(--ink) 4.5%,var(--bg));--tab:16px}
-[data-theme=dark] article{--brush:#80630b}
+[data-theme=dark] article{--brush:#916f09}
 @media(max-width:1050px){article{--tab:15px}}
 .focus article>p:not(.hit){color:var(--muted)}
-.focus article :is(strong,h3>span){
+.focus article :is(.penA,.penB,.penC,h3>span):not(figure *){
  color:var(--ink);background:linear-gradient(transparent 62%,var(--brush) 62% 91%,transparent 91%);
  -webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:0
 }
-.focus article>h4{box-shadow:inset 3px 0 var(--brush);padding-left:10px}
+.focus article>h4{border-left:3px solid var(--brush);padding-left:10px}
 article .grid{margin:8px 0 20px}
 article .scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;touch-action:pan-y pan-x pinch-zoom;overscroll-behavior-y:auto}
 article table{border-collapse:separate;border-spacing:0;min-width:100%}
@@ -610,10 +611,6 @@ article .eq.hit,article tr.hit>* ,article dl.hit{background:var(--mark);color:va
 <style>:root{--wire:#797568;--pig:#d7ae39}
 :root[data-theme=dark]{--wire:#ada999;--pig:#d4ad42}
 :root[data-theme=paper]{--wire:#82735e;--pig:#c49a35}
-.focus article>p.sample:not(.hit),.focus article .sample strong{color:var(--ink);background:none}
-.focus .penA,.focus article .sample strong:has(.penA){font-weight:inherit;color:inherit}
-.focus .penA{background:linear-gradient(transparent 57%,color-mix(in srgb,var(--pig) 34%,transparent) 57% 93%,transparent 93%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.focus .penC{text-decoration:underline 1px var(--gold);text-underline-offset:.23em}
 .lit .m151,.lit .m152,.lit .qzero{background:var(--mark);color:var(--ink)}
 .plate,#view04{font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);text-align:left;letter-spacing:normal}
 .plate{margin:2.3rem 0 2rem;border-block:1px solid var(--line);padding:9px 0 3px;scroll-margin-top:12px;container-type:inline-size}
@@ -679,8 +676,6 @@ html:has(#view04[open]){overflow:hidden}
 @media(max-width:600px){.plate .foot{justify-content:flex-start}}
 .target button b{white-space:nowrap;flex:none}.plate .art .target button{line-height:1.65}
 
-.focus article strong.penB{background:none;color:var(--ink)}
-.focus article strong:has(.m036){font-weight:inherit}
 .plate figcaption b,.plate .larger,.vbar button{flex:none}
 .plate .foot{padding-right:0}
 html.small .plate .foot{padding-right:94px;gap:10px;justify-content:flex-start}
@@ -749,12 +744,9 @@ article p:has(.m249){margin-block:2.6em 4em}
 .track .matrix .both{outline:2px solid var(--gold);outline-offset:-2px}
 .track .key{font-size:14px;color:var(--muted);padding:12px 0}
 </style><style>
-article>h4,.focus article>h4{padding-left:0}
-.focus article>h4{box-shadow:-6px 0 var(--bg),-9px 0 var(--brush)}
 .plate .foot{flex-wrap:wrap}
 .foot .switch{min-width:6.2em}
-.reading-actions #focusBtn{min-width:116px}
-@media(max-width:410px){.reading-actions{gap:6px}.reading-actions :is(button,a),.reading-actions #focusBtn{padding-inline:6px}.reading-actions #focusBtn{min-width:100px}}
+@media(max-width:410px){.reading-actions{gap:6px}.reading-actions :is(button,a){padding-inline:6px}}
 @media(orientation:landscape){body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}header.top{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}}
 </style><style>html.small body #float.idle:not(:focus):not(:hover){visibility:hidden!important;pointer-events:none}</style><style>
 :root{--top:calc(56px + env(safe-area-inset-top,0px))}
@@ -4161,8 +4153,8 @@ for(const heading of all('article>h3')){
  title.append(...heading.childNodes)
  heading.append(title)
 }
-function focusMode(v){root.classList.toggle('focus',v);id('focusBtn').textContent=v?'退出重点阅读':'重点阅读';id('focusBtn').setAttribute('aria-pressed',v);save('focus',v)}
-focusMode(read('focus',false));id('focusBtn').onclick=()=>focusMode(!root.classList.contains('focus'))
+function focusMode(v){root.classList.toggle('focus',v);id('focusBtn').textContent=v?'退出重点阅读':'重点阅读';id('focusBtn').setAttribute('aria-pressed',v)}
+focusMode(false);id('focusBtn').onclick=()=>focusMode(!root.classList.contains('focus'))
 function layout(){root.classList.toggle('review-tablet',tablet);let small=compact.matches||tablet;root.classList.toggle('small',small);if(!small&&drawer.open)drawer.close();const dest=small?drawer:$('aside');if(toc.parentNode!==dest)dest.append(toc)}
 layout();compact.onchange=()=>{layout();reflow()}
 const link=(k,t)=>{let a=el('a');a.href='#'+k;a.textContent=t;return a}
