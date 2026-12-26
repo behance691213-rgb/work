@@ -751,7 +751,8 @@ article p:has(.m249){margin-block:2.6em 4em}
 </style><style>html.small body #float.idle:not(:focus):not(:hover){visibility:hidden!important;pointer-events:none}</style><style>
 :root{--top:calc(56px + env(safe-area-inset-top,0px))}
 html body>header.review.top{padding-top:env(safe-area-inset-top,0px)!important;height:var(--top)!important;max-height:var(--top)!important}
-</style></head>
+</style><link rel="stylesheet" href="/toc-position.css?v=1">
+</head>
 <body><header class="review top"><div class="shell"><a class="rv" id="back" href="https://yanghao.click/#knowledge">← 返回工具箱</a><div class="top-actions"><button class="compact quick openT">目录</button><button type="button" class="detail-theme" aria-label="切换主题"></button><button id="show-search" type="button" aria-label="搜索全文" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-dialog"></button></div></div><span id="progress" class="reading-progress" aria-hidden="true"></span></header>
 <main><article>
 <section id="intro" class="hero"><small class="kicker">市场营销　顾客价值　增长管理</small><h1>营销总论与基础框架</h1><p>一笔交易为什么会发生？从顾客这一侧看，他在几个选择之间权衡，决定自己愿意付出什么。从企业这一侧看，产品、价格、渠道和沟通早在成交以前就已经影响了这次选择。交易以后，顾客的实际体验又会改变下一次决定。</p>
@@ -4172,11 +4173,19 @@ function reveal(k,follow=false){let v=id(k)?.path;if(v){if(follow){for(let b of 
 let a=items[k];if(a){let y=a.getBoundingClientRect().top-tree.getBoundingClientRect().top;if(y<0||y>tree.clientHeight-44)tree.scrollTop+=y-tree.clientHeight/3}}
 let manual=0;for(let type of ['wheel','touchstart','click'])tree.addEventListener(type,()=>manual=Date.now()+4500,{passive:true})
 tree.tabIndex=-1
-const locate=()=>{reveal(active||'intro',true);let a=items[active]||items.intro;tree.scrollTop+=a.getBoundingClientRect().top-tree.getBoundingClientRect().top-tree.clientHeight*.33;a.focus({preventScroll:true})}
+function locate(event){
+ reveal(active||'intro',true)
+ const a=items[active]||items.intro
+ const offset=a.getBoundingClientRect().top-tree.getBoundingClientRect().top-(tree.clientHeight-a.offsetHeight)/2
+ const smooth=event.currentTarget.matches('.sheet-locate')&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ tree.scrollBy({top:offset,behavior:smooth?'smooth':'instant'})
+ if(event.detail===0)a.focus({preventScroll:true})
+}
 $('.sheet-locate').onclick=locate
+drawer.addEventListener('keydown',()=>drawer.classList.remove('pointer-open'),true)
 for(const t of all('.openT')){
  t.setAttribute('aria-haspopup','dialog');t.setAttribute('aria-controls',drawer.id);t.setAttribute('aria-expanded','false')
- t.onclick=()=>{drawer.showModal();all('.openT').forEach(x=>x.setAttribute('aria-expanded','true'));locate()}
+ t.onclick=event=>{drawer.classList.toggle('pointer-open',event.detail>0);drawer.showModal();all('.openT').forEach(x=>x.setAttribute('aria-expanded','true'));locate(event)}
 }
 drawer.addEventListener('close',()=>all('.openT').forEach(x=>x.setAttribute('aria-expanded','false')))
 const bar=$('.sheet-top')

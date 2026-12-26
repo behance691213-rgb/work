@@ -6,6 +6,7 @@ window.createChapterDrawer=function(){
  launcher.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5h1m4 0h11M2 10h1m4 0h11M2 15h1m4 0h11"/></svg>目录'
  launcher.hidden=true
  const drawer=document.createElement('dialog')
+ drawer.addEventListener('keydown',()=>drawer.classList.remove('pointer-open'),true)
  drawer.className='reader-modal reader-drawer'
  drawer.id='reader-chapters'
  drawer.setAttribute('aria-labelledby','chapter-title')
@@ -40,16 +41,17 @@ window.createChapterDrawer=function(){
    for(const btn of root.querySelectorAll(controls))setOpen(btn,short||!!(link&&btn.closest('li').contains(link)))
  }
  window.tocFollow=follow
- function position(nav,link){
+ function position(nav,link,smooth=false){
    if(!link){nav.scrollTop=0;return}
-   nav.scrollTop+=link.getBoundingClientRect().top-nav.getBoundingClientRect().top-(nav.clientHeight-link.offsetHeight)*.33
+   const top=link.getBoundingClientRect().top-nav.getBoundingClientRect().top-(nav.clientHeight-link.offsetHeight)/2
+   nav.scrollBy({top,behavior:smooth&&!reduce.matches?'smooth':'instant'})
  }
- function reveal(){
+ function reveal(smooth=false){
    const nav=tree()
    if(!nav)return
    follow(nav)
    locate.hidden=!active()
-   position(nav,active())
+   position(nav,active(),smooth)
  }
  const go=document.createElement('button')
  go.type='button';go.className='locate-desktop';go.innerHTML=locate.innerHTML
@@ -71,7 +73,7 @@ window.createChapterDrawer=function(){
  })
  const x=drawer.querySelector('.sheet-close')
  x.onclick=hide
- locate.onclick=()=>{reveal();active()?.focus({preventScroll:true})}
+ locate.onclick=e=>{reveal(true);if(e.detail===0)active()?.focus({preventScroll:true})}
  drawer.addEventListener('click',e=>{
    if(e.target!==drawer)return
    const r=drawer.getBoundingClientRect()
@@ -141,7 +143,7 @@ window.createChapterDrawer=function(){
      e.preventDefault()
      if(drawer.open||!compact.matches)return
      drawer.classList.remove('leaving','dragging');drawer.style.translate=''
-     drawer.showModal()
+     drawer.classList.toggle('pointer-open',e.detail>0);drawer.showModal()
      triggers.forEach(t=>t.setAttribute('aria-expanded','true'))
      afterOpen();reveal()
      if(e.detail===0&&active())active().focus({preventScroll:true})
