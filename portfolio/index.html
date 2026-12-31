@@ -334,6 +334,14 @@ html{scrollbar-gutter:stable}
 #surface .site-head .header-grid{width:min(976px,calc(100% - 2 * var(--gutter)))}
 #surface #site-nav a{font-weight:600}
 #surface #page-content{padding-top:40px}
+@media (min-width:701px) and (min-height:501px), (min-width:701px) and (pointer:fine){
+ #surface:is([data-page="knowledge"],[data-page="projects"],[data-page="observations"],[data-page="experiments"]) #page-content:not(.detail){
+  width:min(976px,calc(100% - 2 * var(--gutter)));
+ }
+ #surface:is([data-page="knowledge"],[data-page="projects"],[data-page="observations"],[data-page="experiments"]) #page-content:not(.detail) :is(#view-intro,.entry>*){
+  max-width:46rem;
+ }
+}
 @media (max-width:1199px),(pointer:coarse){#surface #page-content{padding-top:32px}}
 @media (max-width:700px){
  #surface .site-head .header-grid,#surface #page-content,#surface .site-foot .inner{width:calc(100% - 40px)}

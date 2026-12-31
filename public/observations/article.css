@@ -46,7 +46,10 @@ nav{display:flex;gap:14px;font-size:.95rem;font-weight:600;margin-right:auto;whi
 .entry{position:relative;padding:23px 0}.entry h3 a:after{content:'';position:absolute;inset:0}.summary{margin-top:10px;line-height:1.65}
 .tags button{min-height:31px;position:relative}.tags{margin-top:5px}
 
-.back{font-weight:600;margin-right:auto}h1{font:650 clamp(1.8rem,5vw,2.65rem)/1.32 var(--prose);margin:42px 0 12px}
+.back{font-weight:600}
+header>.back{padding-inline:.3em;margin-inline:-.3em}
+header>.back+.theme{margin-inline-start:auto;flex:none}
+h1{font:650 clamp(1.8rem,5vw,2.65rem)/1.32 var(--prose);margin:42px 0 12px}
 time,small{font-size:.87rem;color:var(--muted)}.story{margin-top:28px;line-height:1.88}.story p{white-space:pre-wrap}
 blockquote{margin:0 0 1.6em;border-left:3px solid var(--rule);padding:5px 0 5px 1em;font-weight:600}
 h2{margin:2.2em 0 1.3em;padding-top:1.35em;border-top:1px solid var(--rule);font:700 1.15em/1.65 var(--prose)}
