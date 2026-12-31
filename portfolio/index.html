@@ -341,6 +341,14 @@ html{scrollbar-gutter:stable}
  #surface:is([data-page="knowledge"],[data-page="projects"],[data-page="observations"],[data-page="experiments"]) #page-content:not(.detail) :is(#view-intro,.entry>*){
   max-width:46rem;
  }
+ #surface[data-page="observations"] #page-content:not(.detail) #listing .entry>.entry-head{
+  max-width:none;
+  flex-wrap:nowrap;
+ }
+ #surface[data-page="observations"] #page-content:not(.detail) .entry-head>h3{
+  min-width:0;
+  overflow-wrap:anywhere;
+ }
 }
 @media (max-width:1199px),(pointer:coarse){#surface #page-content{padding-top:32px}}
 @media (max-width:700px){
